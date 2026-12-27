@@ -6,7 +6,18 @@
     "speaking": "Conferencias",
     "insights": "Análisis",
     "contact": "Contacto",
-    "getInTouch": "Contácteme"
+    "getInTouch": "Contácteme",
+    "aboutChristianas": "About Christiana",
+    "board": "Board & Advisory",
+    "transformation": "Transformation Projects",
+    "industries": "Industries",
+    "media": "Media & Content",
+    "thoughtLeadership": "Thought Leadership",
+    "blog": "Blog",
+    "podcast": "Podcast",
+    "videos": "Video Library",
+    "investors": "Investor Relations",
+    "reports": "Impact Reports"
   },
   "hero": {
     "subtitle": "Ejecutiva Corporativa • Estratega de Crecimiento • Líder de Consejo",
@@ -19,7 +30,14 @@
     "mission": "Transforming Businesses. Scaling Industries. Building Sustainable Growth.",
     "viewProfile": "Ver Perfil",
     "exploreProjects": "Explorar Proyectos",
-    "connect": "Conectar"
+    "connect": "Conectar",
+    "headline": "Christiana Akua Feyie Yeboaa Okyere",
+    "cta1": "Explore My Journey",
+    "cta2": "Explore My Journey",
+    "connectCta": "Connect",
+    "startConversation": "Start a conversation",
+    "emailNote": "Replies by email or WhatsApp",
+    "portraitRole": "Group COO · Growth Strategist"
   },
   "snapshot": {
     "label": "Resumen Ejecutivo",
@@ -28,18 +46,35 @@
     "years": "Años de Experiencia",
     "industries": "Industrias",
     "organizations": "Organizaciones Transformadas",
-    "value": "Valor Creado (USD)"
+    "value": "Valor Creado (USD)",
+    "intro": "Having built and led businesses across multiple sectors while also serving in senior executive leadership roles, she brings a practical understanding of growth, transformation, governance, and operational excellence.",
+    "focus": "Today, her work focuses on helping organizations unlock growth, improve performance, strengthen leadership, and create sustainable long-term value."
   },
   "philosophy": {
     "label": "Filosofía de Liderazgo",
     "title": "Los Cinco Pilares de la Excelencia Ejecutiva",
     "intro": "Christiana cree que el crecimiento sostenible se logra cuando la visión, las personas, los sistemas y la ejecución trabajan juntos hacia un propósito común.",
     "subtitle": "Su filosofía de liderazgo se basa en cinco principios:",
-    "strategic": { "title": "Visión Estratégica", "desc": "Crear claridad en la complejidad." },
-    "operational": { "title": "Excelencia Operativa", "desc": "Convertir la estrategia en resultados medibles." },
-    "people": { "title": "Desarrollo de Personas", "desc": "Construir líderes sólidos y equipos de alto rendimiento." },
-    "value": { "title": "Creación de Valor", "desc": "Impulsar el crecimiento empresarial sostenible." },
-    "legacy": { "title": "Legado", "desc": "Crear instituciones y oportunidades que perduren." }
+    "strategic": {
+      "title": "Visión Estratégica",
+      "desc": "Crear claridad en la complejidad."
+    },
+    "operational": {
+      "title": "Excelencia Operativa",
+      "desc": "Convertir la estrategia en resultados medibles."
+    },
+    "people": {
+      "title": "Desarrollo de Personas",
+      "desc": "Construir líderes sólidos y equipos de alto rendimiento."
+    },
+    "value": {
+      "title": "Creación de Valor",
+      "desc": "Impulsar el crecimiento empresarial sostenible."
+    },
+    "legacy": {
+      "title": "Legado",
+      "desc": "Crear instituciones y oportunidades que perduren."
+    }
   },
   "expertise": {
     "label": "Áreas de Especialización",
@@ -65,7 +100,10 @@
       "growthDesc": "Identificar oportunidades y crear caminos para el crecimiento sostenible.",
       "industrial": "Operaciones Industriales",
       "comms": "Comunicaciones Estratégicas",
-      "supplyChain": "Cadena de Suministro y Logística"
+      "supplyChain": "Cadena de Suministro y Logística",
+      "operations": "Operational Excellence",
+      "change": "Change Management",
+      "stakeholder": "Stakeholder Management"
     }
   },
   "timeline": {
@@ -74,24 +112,92 @@
     "description": "From creative beginnings in communications and branding to executive leadership across multiple industries, Christiana's journey has been defined by continuous growth, learning, and transformation.",
     "footer": "Her career reflects a commitment to building organizations, developing people, and creating meaningful impact through leadership and entrepreneurship.",
     "milestones": {
-      "creative": { "phase": "Creative Foundation", "title": "Creative Foundation", "period": "Early Career", "desc": "Christiana's professional journey began in communications, design, branding, and marketing. These early experiences developed the strategic thinking, creativity, and communication skills that continue to influence her leadership approach today." },
-      "entrepreneur": { "phase": "Entrepreneurial Builder", "title": "Entrepreneurial Builder", "period": "Growth Phase", "desc": "Driven by a passion for creating solutions and opportunities, she established businesses that served clients across multiple industries. Through entrepreneurship, she gained firsthand experience in business growth, leadership, customer engagement, and organizational development." },
-      "executive": { "phase": "Executive Leader", "title": "Executive Leader", "period": "Executive Phase", "desc": "Over time, her responsibilities evolved beyond entrepreneurship into broader executive leadership roles focused on strategic execution, growth, operational excellence, and organizational transformation." },
-      "strategist": { "phase": "Growth Strategist", "title": "Growth Strategist", "period": "Today", "desc": "Today, Christiana combines entrepreneurial insight with executive leadership experience to support organizations in navigating complexity, unlocking growth opportunities, and building sustainable futures." },
-      "groupCOO": { "title": "COO del Grupo", "org": "McDan Group", "desc": "Supervisando operaciones multiempresariales y crecimiento estratégico." },
-      "execDirector": { "title": "Directora Ejecutiva", "org": "Eagle Salt", "desc": "Liderando la expansión de producción y crecimiento regional." },
-      "boardAdvisor": { "title": "Asesora de Consejo", "org": "Múltiples Organizaciones", "desc": "Sirviendo en consejos directivos y proporcionando asesoría estratégica." }
+      "creative": {
+        "phase": "Creative Foundation",
+        "title": "Creative Foundation",
+        "period": "Early Career",
+        "desc": "Christiana's professional journey began in communications, design, branding, and marketing. These early experiences developed the strategic thinking, creativity, and communication skills that continue to influence her leadership approach today."
+      },
+      "entrepreneur": {
+        "phase": "Entrepreneurial Builder",
+        "title": "Entrepreneurial Builder",
+        "period": "Growth Phase",
+        "desc": "Driven by a passion for creating solutions and opportunities, she established businesses that served clients across multiple industries. Through entrepreneurship, she gained firsthand experience in business growth, leadership, customer engagement, and organizational development."
+      },
+      "executive": {
+        "phase": "Executive Leader",
+        "title": "Executive Leader",
+        "period": "Executive Phase",
+        "desc": "Over time, her responsibilities evolved beyond entrepreneurship into broader executive leadership roles focused on strategic execution, growth, operational excellence, and organizational transformation."
+      },
+      "strategist": {
+        "phase": "Growth Strategist",
+        "title": "Growth Strategist",
+        "period": "Today",
+        "desc": "Today, Christiana combines entrepreneurial insight with executive leadership experience to support organizations in navigating complexity, unlocking growth opportunities, and building sustainable futures."
+      },
+      "groupCOO": {
+        "title": "COO del Grupo",
+        "org": "McDan Group",
+        "desc": "Supervisando operaciones multiempresariales y crecimiento estratégico."
+      },
+      "execDirector": {
+        "title": "Directora Ejecutiva",
+        "org": "Eagle Salt",
+        "desc": "Liderando la expansión de producción y crecimiento regional."
+      },
+      "boardAdvisor": {
+        "title": "Asesora de Consejo",
+        "org": "Múltiples Organizaciones",
+        "desc": "Sirviendo en consejos directivos y proporcionando asesoría estratégica."
+      }
     }
   },
   "portfolio": {
     "label": "Portafolio de Liderazgo",
     "title": "Organizaciones de Impacto",
     "viewAll": "Ver Portafolio Completo",
-    "viewFull": "Ver Portafolio Completo"
+    "viewFull": "Ver Portafolio Completo",
+    "companies": {
+      "0": {
+        "name": "McDan Group",
+        "sector": "Industrial Operations & Logistics"
+      },
+      "1": {
+        "name": "Eagle Salt",
+        "sector": "Manufacturing & Production"
+      },
+      "2": {
+        "name": "Moonlight Shipping",
+        "sector": "Logistics & Supply Chain"
+      },
+      "3": {
+        "name": "SMIC360",
+        "sector": "Industrial Operations"
+      },
+      "4": {
+        "name": "Phoenix Enclave",
+        "sector": "Real Estate Development"
+      },
+      "5": {
+        "name": "Osabusquare",
+        "sector": "Trade & Distribution"
+      }
+    }
   },
   "industries": {
     "label": "A Través de las Industrias",
-    "title": "Un Legado de Liderazgo"
+    "title": "Un Legado de Liderazgo",
+    "items": {
+      "0": "Business Services",
+      "1": "Strategic Communications",
+      "2": "Logistics & Supply Chain",
+      "3": "Industrial Operations",
+      "4": "Trade & Distribution",
+      "5": "Real Estate Development",
+      "6": "Manufacturing",
+      "7": "Hospitality"
+    }
   },
   "impact": {
     "label": "Impacto Transformador",
@@ -167,7 +273,21 @@
       "teamDesc": "Construyendo equipos de alto rendimiento y cultivando talento de liderazgo.",
       "thought": "Liderazgo de Pensamiento",
       "thoughtDesc": "Conferencista y escritora sobre transformación empresarial, gobierno corporativo y empresa africana."
-    }
+    },
+    "introduction": "Christiana Akua Feyie Yeboaa Okyere is a Corporate Executive, Entrepreneur, and Growth Strategist with more than two decades of experience leading businesses, driving organizational transformation, and creating sustainable growth across multiple industries.",
+    "journey": "The Journey",
+    "creativeFoundation": "Creative Foundation",
+    "creativeDesc": "Christiana's professional journey began in communications, design, branding, and marketing. These early experiences developed the strategic thinking, creativity, and communication skills that continue to influence her leadership approach today.",
+    "entrepreneurialBuilder": "The Entrepreneurial Builder",
+    "entrepreneurialDesc": "Driven by a passion for creating solutions and opportunities, she established businesses that served clients across multiple industries. Through entrepreneurship, she gained firsthand experience in business growth, leadership, customer engagement, and organizational development.",
+    "executiveLeader": "The Executive Leader",
+    "executiveDesc": "Over time, her responsibilities evolved beyond entrepreneurship into broader executive leadership roles focused on strategic execution, growth, operational excellence, and organizational transformation.",
+    "growthStrategist": "The Growth Strategist",
+    "strategistDesc": "Today, Christiana combines entrepreneurial insight with executive leadership experience to support organizations in navigating complexity, unlocking growth opportunities, and building sustainable futures.",
+    "education": "Education",
+    "emba": "Executive MBA, Ghana Institute of Management and Public Administration (GIMPA)",
+    "ba": "Bachelor of Arts, Kwame Nkrumah University of Science and Technology (KNUST)",
+    "biography": "Full Biography"
   },
   "speaking": {
     "label": "Conferencias",
@@ -198,7 +318,42 @@
     "keynotes": "Conferencias Magistrales",
     "panels": "Paneles de Conferencia",
     "awards": "Premios y Reconocimientos",
-    "videos": "Aspectos Destacados"
+    "videos": "Aspectos Destacados",
+    "intro": "Christiana speaks on leadership, entrepreneurship, business growth, transformation, governance, and the future of African enterprise.",
+    "subtitle": "Her presentations combine practical experience, strategic insight, and real-world lessons from leadership and entrepreneurship.",
+    "topicsIntro": "Signature Keynotes",
+    "availableFor": "Available For",
+    "conferences": "Conferences",
+    "forums": "Executive Forums",
+    "retreats": "Leadership Retreats",
+    "corporate": "Corporate Events",
+    "university": "University Engagements",
+    "speakingTopics": {
+      "0": {
+        "title": "Leadership in Times of Change",
+        "desc": "Navigating uncertainty and leading organizations through transformation with confidence and clarity."
+      },
+      "1": {
+        "title": "Building Sustainable Growth",
+        "desc": "Creating lasting value through strategic planning, operational excellence, and stakeholder alignment."
+      },
+      "2": {
+        "title": "Entrepreneurship and Value Creation",
+        "desc": "From venture creation to scaling businesses—lessons from two decades of entrepreneurial leadership."
+      },
+      "3": {
+        "title": "Women in Leadership",
+        "desc": "Breaking barriers and navigating the path to executive leadership as a woman in African business."
+      },
+      "4": {
+        "title": "Governance and Organizational Effectiveness",
+        "desc": "Building boards and organizations that drive value, ensure accountability, and deliver results."
+      },
+      "5": {
+        "title": "Turning Strategy into Execution",
+        "desc": "Practical frameworks for bridging the gap between strategic vision and operational reality."
+      }
+    }
   },
   "insights": {
     "label": "Liderazgo de Pensamiento",
@@ -233,7 +388,8 @@
       "industrial": "Desarrollo Industrial",
       "transformation": "Transformación",
       "entrepreneurship": "Emprendimiento"
-    }
+    },
+    "intro": "Perspectives on leadership, transformation, and African enterprise"
   },
   "contact": {
     "label": "Conectemos",
@@ -250,15 +406,80 @@
       "speaking": "Conferencia",
       "partnership": "Alianza Estratégica",
       "media": "Entrevistas de Medios",
-      "general": "Consulta General"
-    }
+      "general": "Consulta General",
+      "advisory": "Strategic Advisory",
+      "collaboration": "Professional Collaborations"
+    },
+    "intro": "Whether you are exploring board opportunities, speaking engagements, strategic collaborations, or professional conversations, I welcome the opportunity to connect.",
+    "areas": "Areas of Inquiry",
+    "formNote": "Please select an area of inquiry"
   },
   "language": {
     "en": "English",
     "es": "Español",
     "fr": "Français",
     "de": "Deutsch"
+  },
+  "transformation": {
+    "label": "Transformation Impact",
+    "title": "Transformation Projects",
+    "description": "Case studies demonstrating measurable impact through strategic transformation and operational excellence.",
+    "cases": {
+      "0": {
+        "title": "Eagle Salt Scale-Up",
+        "challenge": "Scaling production and expanding regional market presence",
+        "approach": "Strategic planning, operational optimization, market expansion",
+        "execution": "Implemented new systems, trained teams, expanded distribution",
+        "results": "300% production increase, regional market leadership",
+        "lessons": "Scalable systems are foundation for sustainable growth"
+      },
+      "1": {
+        "title": "Electrochem Restructuring",
+        "challenge": "Organizational restructuring and operational efficiency",
+        "approach": "Process optimization, team realignment, governance improvement",
+        "execution": "Implemented lean processes, restructured teams, strengthened governance",
+        "results": "40% cost reduction, improved efficiency",
+        "lessons": "Governance and clear systems drive organizational performance"
+      }
+    }
+  },
+  "leadership": {
+    "label": "Leadership",
+    "title": "Leadership",
+    "leadingWithPurpose": "Leading with Purpose",
+    "purpose": "Throughout her career, Christiana has led organizations through periods of growth, change, and transformation. Her leadership experience spans private enterprise, entrepreneurship, strategic projects, and executive management across multiple industries.",
+    "themes": "Leadership Themes",
+    "executive": "Executive Leadership - Providing strategic direction and organizational leadership.",
+    "growth": "Growth Strategy - Creating pathways for sustainable business expansion.",
+    "transformation": "Transformation - Driving organizational improvement and performance enhancement.",
+    "entrepreneurship": "Entrepreneurship - Building ventures and creating opportunities.",
+    "governance": "Governance - Strengthening accountability and long-term value creation.",
+    "industries": "Industry Experience",
+    "portfolio": "Leadership Portfolio",
+    "portfolioDesc": "Leading organizations across multiple sectors",
+    "projects": "Transformation Projects",
+    "projectsDesc": "Delivering measurable impact through strategic transformation"
+  },
+  "board": {
+    "label": "Board & Advisory",
+    "title": "Board & Advisory",
+    "overview": "Christiana brings a unique blend of entrepreneurial experience, executive leadership, operational insight, and growth strategy to board and advisory roles.",
+    "intro": "Her experience across multiple industries enables her to contribute strategic perspectives that support sustainable growth, governance, organizational effectiveness, and long-term value creation.",
+    "areas": "Areas of Contribution",
+    "strategy": "Strategy - Supporting organizations in defining and executing growth strategies.",
+    "governance": "Governance - Strengthening oversight, accountability, and organizational effectiveness.",
+    "growthArea": "Growth - Identifying opportunities and unlocking sustainable expansion.",
+    "transformationArea": "Transformation - Supporting organizations through change and performance improvement.",
+    "entrepreneurshipArea": "Entrepreneurship - Bringing practical experience in business creation and development.",
+    "interests": "Board Interests",
+    "boards": {
+      "0": "Corporate Boards",
+      "1": "Advisory Boards",
+      "2": "Growth-Oriented Organizations",
+      "3": "Development Institutions",
+      "4": "Social Impact Enterprises",
+      "5": "Family Businesses"
+    },
+    "inquiry": "Interested in Board Opportunities?"
   }
 }
-
-
