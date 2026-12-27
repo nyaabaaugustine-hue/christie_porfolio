@@ -5,6 +5,7 @@ import { pagePaths, pathToPage, pageMeta, notFoundMeta } from "./routes";
 import NotFoundPage from "./pages/NotFoundPage";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import PremiumNewsCard from "./components/PremiumNewsCard";
 import VideoInterview from "./components/VideoInterview";
 import LeadershipPhilosophy from "./components/LeadershipPhilosophy";
 import AreasOfExpertise from "./components/AreasOfExpertise";
@@ -342,6 +343,7 @@ export default function App() {
               <PageTransition key="home">
                 <main role="main" id="main-content">
                   <Hero onNavigate={handleNavigate} />
+                  <PremiumNewsCard onNavigate={handleNavigate} />
                   <VideoInterview />
                   <LeadershipPhilosophy />
                   <AreasOfExpertise />
