@@ -295,7 +295,7 @@ export default function App() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="font-serif text-5xl sm:text-6xl text-[#F4EFE6] tracking-wide mb-8"
           >
-            Christiana (Akua Feyie)
+            Christiana - Akua Feyie
           </motion.p>
 
           <div className="flex flex-col items-center gap-3">

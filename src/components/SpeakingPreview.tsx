@@ -94,7 +94,7 @@ export default function SpeakingPreview({ onNavigate }: SpeakingPreviewProps) {
                 <div className="w-10 h-10 rounded-full bg-[#CDA65C]/20 flex items-center justify-center">
                   <span className="text-[#CDA65C] text-sm font-semibold">CO</span>
                 </div>
-                <p className="text-white font-medium text-sm">Christiana (Akua Feyie)</p>
+                <p className="text-white font-medium text-sm">Christiana - Akua Feyie</p>
               </div>
             </div>
           </motion.div>

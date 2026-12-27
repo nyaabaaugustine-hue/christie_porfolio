@@ -58,7 +58,7 @@ export default function ExecutiveSnapshot() {
             transition={{ duration: 0.6, delay: 0.9 }}
             className="text-white/70 text-lg max-w-2xl mx-auto mb-4"
           >
-            Christiana (Akua Feyie) is a seasoned corporate executive, entrepreneur, and growth strategist whose career reflects a unique combination of entrepreneurial agility and executive leadership.
+            Christiana - Akua Feyie is a seasoned corporate executive, entrepreneur, and growth strategist whose career reflects a unique combination of entrepreneurial agility and executive leadership.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

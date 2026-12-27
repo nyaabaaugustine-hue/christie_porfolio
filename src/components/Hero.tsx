@@ -211,14 +211,14 @@ export default function Hero({ onNavigate }: HeroProps) {
             <figure className="relative rounded-[1.5rem] overflow-hidden border border-[#EACF95]/25 shadow-2xl bg-[#0D2942]">
               <img
                 src="/images/portrait-christiana.webp"
-                alt="Portrait of Christiana (Akua Feyie), Group Chief Operating Officer"
+                alt="Portrait of Christiana - Akua Feyie, Group Chief Operating Officer"
                 width={800}
                 height={1000}
                 decoding="async"
                 className="w-full h-auto object-cover"
               />
               <figcaption className="flex items-baseline justify-between gap-3 px-5 py-4 bg-[#07182B]/95 border-t border-[#EACF95]/20">
-                <span className="font-serif text-2xl text-[#F4EFE6]">Christiana (Akua Feyie)</span>
+                <span className="font-serif text-2xl text-[#F4EFE6]">Christiana - Akua Feyie</span>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#B2BDCA] text-right">
                   <AnimatedRole text={t("hero.portraitRole", "Group COO · Growth Strategist")} />
                 </span>

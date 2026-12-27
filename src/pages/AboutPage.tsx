@@ -104,7 +104,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                   Introduction
                 </p>
                 <p className="text-white/70 text-lg leading-relaxed mb-4">
-                  Christiana (Akua Feyie) is a Corporate Executive, Entrepreneur, and Growth Strategist
+                  Christiana - Akua Feyie is a Corporate Executive, Entrepreneur, and Growth Strategist
                   with more than twenty years of experience leading businesses, driving organizational transformation,
                   and creating sustainable growth across multiple industries.
                 </p>
@@ -150,7 +150,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
               <figure className="relative rounded-[1.75rem] overflow-hidden border border-[#CDA65C]/30 shadow-2xl shadow-[#07182B]/20 bg-[#0D2942]">
                 <img
                   src="https://res.cloudinary.com/dx1nrew3h/image/upload/v1798368020/Screen-Shot-2022-11-14-at-5.20.51-PM_hovyca.png"
-                  alt="Christiana (Akua Feyie)"
+                  alt="Christiana - Akua Feyie"
                   width={800}
                   height={1000}
                   loading="lazy"
@@ -158,7 +158,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                   className="w-full h-auto object-cover"
                 />
                 <figcaption className="flex items-baseline justify-between gap-3 px-5 py-4 bg-[#07182B]/95 border-t border-[#EACF95]/20">
-                  <span className="font-serif text-2xl text-[#F4EFE6]">Christiana (Akua Feyie)</span>
+                  <span className="font-serif text-2xl text-[#F4EFE6]">Christiana - Akua Feyie</span>
                   <span className="text-[10px] uppercase tracking-[0.2em] text-[#B2BDCA] text-right">
                     Corporate Executive · Entrepreneur · Strategist
                   </span>
@@ -200,7 +200,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
               </div>
               <div className="space-y-5 text-gray-600 leading-relaxed">
                 <p className="text-lg text-gray-800">
-                  Christiana (Akua Feyie) is a Corporate Executive, Entrepreneur, and Growth Strategist
+                  Christiana - Akua Feyie is a Corporate Executive, Entrepreneur, and Growth Strategist
                   with more than twenty years of experience leading businesses, driving organizational transformation,
                   and creating sustainable growth across multiple industries.
                 </p>
@@ -396,7 +396,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             </blockquote>
             <div className="w-12 h-px bg-[#CDA65C]/50 mx-auto" />
             <p className="text-[#CDA65C] text-sm tracking-widest uppercase mt-6 font-medium">
-              Christiana (Akua Feyie)
+              Christiana - Akua Feyie
             </p>
           </motion.div>
         </div>

@@ -110,7 +110,7 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
                 <figure className="group relative rounded-2xl overflow-hidden border border-[#CDA65C]/25 shadow-[0_18px_50px_-18px_rgba(7,24,43,0.35)] bg-[#0D2942]">
                   <img
                     src="https://res.cloudinary.com/dx1nrew3h/image/upload/v1798374128/1795105549364_qcclnj.jpg"
-                    alt="Christiana (Akua Feyie) at Salt Forum 2026 in Cannes, France"
+                    alt="Christiana - Akua Feyie at Salt Forum 2026 in Cannes, France"
                     width={1000}
                     height={750}
                     loading="lazy"

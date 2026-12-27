@@ -118,7 +118,7 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
                 className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover object-top ring-1 ring-[#EACF95]/50"
               />
               <span className="flex flex-col leading-none text-left">
-                <span className="font-serif text-2xl sm:text-[1.7rem] text-[#F4EFE6] tracking-wide">Christiana (Akua Feyie)</span>
+                <span className="font-serif text-2xl sm:text-[1.7rem] text-[#F4EFE6] tracking-wide">Christiana - Akua Feyie</span>
                 <span className="text-[9px] uppercase tracking-[0.16em] text-[#B2BDCA] mt-1 whitespace-nowrap">Executive · Entrepreneur · Strategist</span>
               </span>
             </motion.button>
