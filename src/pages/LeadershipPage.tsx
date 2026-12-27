@@ -103,9 +103,31 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
                 <p className="text-gray-600 text-lg leading-relaxed mb-4">
                   Throughout her career, Christiana has led organizations through periods of growth, change, and transformation.
                 </p>
-                <p className="text-gray-600 text-lg leading-relaxed">
+                <p className="text-gray-600 text-lg leading-relaxed mb-8">
                   Her leadership experience spans private enterprise, entrepreneurship, strategic projects, and executive management across multiple industries.
                 </p>
+
+                <figure className="group relative rounded-2xl overflow-hidden border border-[#CDA65C]/25 shadow-[0_18px_50px_-18px_rgba(7,24,43,0.35)] bg-[#0D2942]">
+                  <img
+                    src="https://res.cloudinary.com/dx1nrew3h/image/upload/v1798374128/1795105549364_qcclnj.jpg"
+                    alt="Christiana Okyere at Salt Forum 2026 in Cannes, France"
+                    width={1000}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full aspect-[4/3] object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#07182B]/75 via-transparent to-transparent pointer-events-none"
+                  />
+                  <figcaption className="absolute bottom-0 left-0 right-0 flex items-center gap-3 px-5 py-4">
+                    <span className="h-px w-6 bg-[#CDA65C]" aria-hidden="true" />
+                    <span className="text-[11px] uppercase tracking-[0.18em] text-[#F4EFE6] font-medium">
+                      Salt Forum 2026 · Cannes, France
+                    </span>
+                  </figcaption>
+                </figure>
               </div>
             </motion.div>
 

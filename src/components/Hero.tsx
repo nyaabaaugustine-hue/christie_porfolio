@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useState, useEffect } from "react";
 
 type Page = 'home' | 'about' | 'leadership' | 'board' | 'speaking' | 'contact' | 'insights' | 'transformation' | 'industries' | 'blog';
 
@@ -48,8 +49,56 @@ function AnimatedRole({ text }: { text: string }) {
 export default function Hero({ onNavigate }: HeroProps) {
   const { t } = useTranslation();
 
+  const sliderImages = [
+    "/images/hero-banner.jpg",
+    "/images/background-pattern.jpg",
+    "/images/send-quote.jpg",
+    "/images/partners.jpg",
+    "/images/covers/cover-1.jpg",
+    "/images/covers/cover-2.jpg",
+    "/images/covers/cover-3.jpg",
+    "/images/linkedin/delegation.jpg",
+    "/images/linkedin/saltforum-1.jpg",
+    "/images/linkedin/saltforum-2.jpg",
+    "/images/linkedin/saltforum-3.jpg",
+    "/images/linkedin/saltforum-4.jpg",
+    "/images/linkedin/ai-learning.jpg",
+    "/images/linkedin/leadership-order.jpg",
+    "/images/portrait-christiana.webp",
+  ];
+
+  const [slideIndex, setSlideIndex] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlideIndex((i) => (i + 1) % sliderImages.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [sliderImages.length]);
+
   return (
     <section className="relative min-h-[100svh] flex items-center overflow-hidden bg-[#07182B] text-[#F4EFE6]">
+      {/* Modern image slider background */}
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+        <AnimatePresence mode="sync">
+          <motion.img
+            key={slideIndex}
+            src={sliderImages[slideIndex]}
+            alt=""
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.02 }}
+            transition={{ opacity: { duration: 1.1, ease: "easeInOut" }, scale: { duration: 6, ease: "linear" } }}
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+            decoding="async"
+          />
+        </AnimatePresence>
+        {/* Readability overlays */}
+        <div className="absolute inset-0 bg-[#07182B]/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07182B]/90 via-[#07182B]/70 to-[#07182B]/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07182B]/85 via-transparent to-[#07182B]/50" />
+      </div>
+
       {/* Soft gold glow, like the maintenance page */}
       <div
         aria-hidden="true"
@@ -123,6 +172,18 @@ export default function Hero({ onNavigate }: HeroProps) {
               {t("hero.exploreProjects")}
               <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </motion.button>
+
+            {/* Slide indicators */}
+            <div className="mt-6 flex items-center gap-1.5" aria-hidden="true">
+              {sliderImages.map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-1 rounded-full transition-all duration-500 ${
+                    i === slideIndex ? "w-6 bg-[#CDA65C]" : "w-1.5 bg-[#F4EFE6]/30"
+                  }`}
+                />
+              ))}
+            </div>
 
             <motion.p
               initial={{ opacity: 0 }}
