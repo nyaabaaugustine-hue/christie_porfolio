@@ -25,7 +25,7 @@ const articles: Article[] = [
     date: "June 2026",
     readTime: "5 min read",
     featured: true,
-    image: "/images/covers/cover-1.jpg",
+    image: "https://res.cloudinary.com/dx1nrew3h/image/upload/v1798374130/1781976083392_iasdzy.png",
     content: [
       "Recently, I had the privilege of spending time in Canmore, Banff, and Lake Louise with my daughter and nephew. What was intended as a family outing became much more than a sightseeing trip. It became a profound reminder of the beauty of creation and the greatness of God.",
       "As we journeyed through the Canadian Rockies, I found myself continually in awe. The towering mountains stood like ancient monuments, their peaks reaching toward the heavens. The crystal-clear lakes reflected the surrounding landscape with such perfection that it often felt like looking into a painting rather than reality. Everywhere we turned, there was another breathtaking view that left us speechless.",
