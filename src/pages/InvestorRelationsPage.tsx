@@ -35,17 +35,17 @@ export default function InvestorRelationsPage({ onNavigate }: InvestorRelationsP
   const [expandedPriority, setExpandedPriority] = useState<number | null>(null);
 
   return (
-    <main className="page pt-20">
+    <main className="pt-20">
       {/* Hero */}
       <section className="relative h-[400px] lg:h-[500px] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781182454/hero_image_christiana_x6uiuj.png"
+            src="/images/hero-banner.jpg"
             alt="Investor relations background"
             className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/80 via-[#07182B]/60 to-[#07182B]/90" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
           <motion.div
@@ -68,11 +68,11 @@ export default function InvestorRelationsPage({ onNavigate }: InvestorRelationsP
             </p>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F5F6F7] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F4EFE6] to-transparent" />
       </section>
 
       {/* Highlights */}
-      <section ref={ref} className="py-16 lg:py-24 bg-[#F5F6F7]">
+      <section ref={ref} className="py-16 lg:py-24 bg-[#F4EFE6]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -197,7 +197,7 @@ export default function InvestorRelationsPage({ onNavigate }: InvestorRelationsP
 
       {/* Governance */}
       <section className="py-16 lg:py-24 bg-[#07182B] relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div
@@ -267,7 +267,7 @@ export default function InvestorRelationsPage({ onNavigate }: InvestorRelationsP
                 onClick={() => onNavigate("contact")}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-8 py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#E0BC79] transition-colors inline-flex items-center gap-2"
+                className="px-8 py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#EACF95] transition-colors inline-flex items-center gap-2"
               >
                 <Mail size={18} />
                 Contact Us

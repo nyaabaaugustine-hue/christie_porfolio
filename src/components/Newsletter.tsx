@@ -19,22 +19,23 @@ export default function Newsletter() {
   };
 
   return (
-    <section ref={ref} className="relative py-16 lg:py-20 bg-[rgb(var(--c-paper))] grain border-y border-[rgb(var(--c-line))]">
-      <div className="wrap">
+    <section ref={ref} className="py-16 lg:py-20 bg-[#04111F]">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="relative bg-[rgb(var(--c-cream))] border border-[rgb(var(--c-line))] p-7 sm:p-10 lg:p-12 overflow-hidden"
+          className="bg-[#0D2942] rounded-[1.5rem] p-8 lg:p-12 border border-[#EACF95]/20"
         >
-          <div className="absolute left-0 top-0 w-1 h-full bg-[rgb(var(--c-gold))]" aria-hidden="true" />
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="max-w-xl">
-              <p className="eyebrow mb-4">{t("newsletter.label")}</p>
-              <h3 className="text-2xl lg:text-[2rem] font-serif text-[rgb(var(--c-ink))] mb-3 leading-snug">
+            <div className="max-w-lg">
+              <p className="text-[#EACF95] text-xs tracking-[0.22em] uppercase mb-3 font-medium">
+                {t("newsletter.label")}
+              </p>
+              <h3 className="text-3xl lg:text-4xl font-serif text-[#F4EFE6] mb-3">
                 {t("newsletter.title")}
               </h3>
-              <p className="text-[rgb(var(--c-muted))] text-sm leading-relaxed">
+              <p className="text-[#B2BDCA] text-sm leading-relaxed">
                 {t("newsletter.description")}
               </p>
             </div>
@@ -42,11 +43,11 @@ export default function Newsletter() {
             <div className="flex-shrink-0 w-full lg:w-auto">
               {submitted ? (
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-3 text-[rgb(var(--c-ink))] border border-[rgb(var(--c-line))] bg-[rgb(var(--c-paper))] px-5 py-4"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex items-center gap-3 text-[#F4EFE6]"
                 >
-                  <CheckCircle size={18} className="text-[rgb(var(--c-gold-deep))]" />
+                  <CheckCircle size={20} className="text-[#EACF95]" />
                   <span className="text-sm font-medium">{t("newsletter.thanks")}</span>
                 </motion.div>
               ) : (
@@ -56,17 +57,19 @@ export default function Newsletter() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t("newsletter.placeholder")}
-                    required
                     aria-label={t("newsletter.placeholder")}
-                    className="px-4 py-3.5 bg-[rgb(var(--c-paper))] border border-[rgb(var(--c-line))] text-sm text-[rgb(var(--c-ink))] placeholder:text-[rgb(var(--c-muted))]/70 focus:outline-none focus:border-[rgb(var(--c-gold))] transition-colors w-full sm:w-72"
+                    required
+                    className="px-5 py-3.5 bg-[#07182B] border border-[#EACF95]/25 rounded-full text-sm text-[#F4EFE6] placeholder:text-[#7D8DA0] focus:outline-none focus:border-[#CDA65C] transition-colors w-full sm:w-72"
                   />
-                  <button
+                  <motion.button
                     type="submit"
-                    className="btn btn-ink"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="px-6 py-3.5 bg-[#CDA65C] text-[#07182B] font-semibold text-sm rounded-full hover:bg-[#EACF95] transition-colors flex items-center justify-center gap-2"
                   >
                     {t("newsletter.subscribe")}
                     <Send size={14} />
-                  </button>
+                  </motion.button>
                 </form>
               )}
             </div>

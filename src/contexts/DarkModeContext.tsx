@@ -7,26 +7,29 @@ interface DarkModeContextType {
 
 const DarkModeContext = createContext<DarkModeContextType | undefined>(undefined);
 
+function readInitialMode(): boolean {
+  // The site opens in the deep navy look by default. Light mode stays as an option.
+  try {
+    const stored = localStorage.getItem("darkMode");
+    return stored === null ? true : stored !== "false";
+  } catch {
+    return true;
+  }
+}
+
 export function DarkModeProvider({ children }: { children: React.ReactNode }) {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => readInitialMode());
 
   useEffect(() => {
-    const storedPreference = localStorage.getItem('darkMode');
-    if (storedPreference !== null) {
-      setIsDarkMode(storedPreference === 'true');
-    } else {
-      // Check system preference
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setIsDarkMode(prefersDark);
+    try {
+      localStorage.setItem("darkMode", isDarkMode.toString());
+    } catch {
+      // Ignore storage errors (private mode and such).
     }
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem('darkMode', isDarkMode.toString());
     if (isDarkMode) {
-      document.documentElement.classList.add('dark');
+      document.documentElement.classList.add("dark");
     } else {
-      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.remove("dark");
     }
   }, [isDarkMode]);
 

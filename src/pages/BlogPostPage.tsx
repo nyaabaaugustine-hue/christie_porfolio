@@ -16,7 +16,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
 
   if (!post) {
     return (
-      <main className="page pt-20 min-h-screen flex items-center justify-center bg-[#F5F6F7] dark:bg-[#07182B]">
+      <main className="pt-20 min-h-screen flex items-center justify-center bg-[#F4EFE6] dark:bg-[#07182B]">
         <div className="text-center">
           <h1 className="text-3xl font-serif text-[#07182B] dark:text-white mb-4">Article not found</h1>
           <button onClick={onBack} className="text-[#CDA65C] hover:underline">Back to Blog</button>
@@ -31,7 +31,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
   };
 
   return (
-    <main className="page page-article pt-20">
+    <main className="pt-20">
       {/* Hero */}
       <section className="relative h-[440px] lg:h-[560px] overflow-hidden">
         <div className="absolute inset-0">
@@ -179,7 +179,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
 
       {/* Related Articles */}
       {relatedPosts.length > 0 && (
-        <section className="py-16 lg:py-20 bg-[#F5F6F7] dark:bg-[#04111F]">
+        <section className="py-16 lg:py-20 bg-[#F4EFE6] dark:bg-[#04111F]">
           <div className="max-w-7xl mx-auto px-6 lg:px-16">
             <div className="mb-10">
               <p className="text-[#CDA65C] text-xs tracking-[0.25em] uppercase font-medium">

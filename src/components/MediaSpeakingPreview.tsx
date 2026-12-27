@@ -21,61 +21,58 @@ export default function MediaSpeakingPreview({ onNavigate }: Props) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="section-deep on-deep relative py-20 lg:py-28 overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 blueprint" />
-        <div className="absolute bottom-[-25%] right-[-10%] w-[520px] h-[520px] rounded-full bg-[#CDA65C]/[0.08] blur-3xl" />
+    <section ref={ref} className="py-20 lg:py-28 bg-[#07182B] relative overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.03]">
+        <div className="absolute top-0 left-0 w-full h-full" style={{
+          backgroundImage: `radial-gradient(circle at 2px 2px, #CDA65C 1px, transparent 0)`,
+          backgroundSize: '40px 40px'
+        }} />
       </div>
 
-      <div className="relative wrap">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 lg:mb-16"
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.8 }}
+          className="flex flex-col md:flex-row md:items-end md:justify-between mb-12"
         >
           <div>
-            <p className="eyebrow eyebrow-light mb-5">{t("speaking.label")}</p>
-            <h2 className="text-4xl lg:text-5xl font-serif text-[#F4EFE6] leading-[1.05] tracking-[-0.02em]">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
+              {t("speaking.label")}
+            </p>
+            <h2 className="text-4xl lg:text-5xl font-serif text-white leading-tight">
               {t("speaking.title")}
             </h2>
           </div>
           <button
             onClick={() => onNavigate("speaking")}
-            className="link-more link-more-light shrink-0 group"
+            className="mt-6 md:mt-0 inline-flex items-center gap-2 text-white font-medium hover:text-[#CDA65C] transition-colors text-sm group"
           >
             {t("speaking.viewPortfolio")}
-            <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </button>
         </motion.div>
 
-        <div className="border-t border-white/10">
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {topicKeys.map((topic, index) => {
             const Icon = topic.icon;
             return (
               <motion.div
                 key={topic.titleKey}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-                className="group grid lg:grid-cols-12 gap-3 lg:gap-8 items-baseline border-b border-white/10 py-7 lg:py-8 hover:border-[#EACF95]/40 transition-colors duration-500"
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-white/[0.05] border border-white/10 rounded-2xl p-8 hover:bg-white/[0.08] transition-colors group"
               >
-                <div className="lg:col-span-1 flex items-center gap-3">
-                  <span className="font-mono text-[11px] tracking-[0.24em] text-[#EACF95]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                <div className="w-12 h-12 rounded-xl bg-[#CDA65C]/10 flex items-center justify-center mb-6 group-hover:bg-[#CDA65C]/20 transition-colors">
+                  <Icon size={22} className="text-[#CDA65C]" />
                 </div>
-                <h3 className="lg:col-span-5 text-2xl lg:text-[1.75rem] font-serif text-[#F4EFE6] leading-snug group-hover:text-[#EACF95] transition-colors duration-300 text-balance">
+                <h3 className="text-lg font-semibold text-white mb-3">
                   {t(topic.titleKey)}
                 </h3>
-                <p className="lg:col-span-5 text-white/55 text-sm lg:text-[15px] leading-relaxed">
+                <p className="text-white/60 text-sm leading-relaxed">
                   {t(topic.descKey)}
                 </p>
-                <div className="lg:col-span-1 flex lg:justify-end">
-                  <span className="w-10 h-10 border border-white/10 text-[#EACF95] flex items-center justify-center group-hover:border-[#EACF95]/50 group-hover:bg-[#EACF95]/10 transition-colors duration-500">
-                    <Icon size={18} strokeWidth={1.6} />
-                  </span>
-                </div>
               </motion.div>
             );
           })}

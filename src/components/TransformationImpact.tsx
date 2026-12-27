@@ -86,7 +86,7 @@ export default function TransformationImpact() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   return (
-    <section ref={sectionRef} className="py-20 lg:py-28 xl:py-32 bg-[#F5F6F7]">
+    <section ref={sectionRef} className="py-20 lg:py-28 xl:py-32 bg-[#F4EFE6]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <motion.div
           initial={{ opacity: 0 }}

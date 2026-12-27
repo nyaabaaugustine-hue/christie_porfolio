@@ -21,17 +21,17 @@ export default function ImpactReportsPage({ onNavigate }: ImpactReportsPageProps
   };
 
   return (
-    <main className="page pt-20">
+    <main className="pt-20">
       {/* Hero */}
       <section className="relative h-[400px] lg:h-[500px] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781182454/hero_image_christiana_x6uiuj.png"
+            src="/images/hero-banner.jpg"
             alt="Impact reports background"
             className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/80 via-[#07182B]/60 to-[#07182B]/90" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
           <motion.div
@@ -53,11 +53,11 @@ export default function ImpactReportsPage({ onNavigate }: ImpactReportsPageProps
             </p>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F5F6F7] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F4EFE6] to-transparent" />
       </section>
 
       {/* Coming Soon */}
-      <section className="py-20 lg:py-32 bg-[#F5F6F7]">
+      <section className="py-20 lg:py-32 bg-[#F4EFE6]">
         <div className="max-w-3xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -91,20 +91,20 @@ export default function ImpactReportsPage({ onNavigate }: ImpactReportsPageProps
                   <p className="text-[#07182B] font-medium text-sm">Thank you! We'll notify you when reports are available.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
+                <form onSubmit={handleSubscribe} className="flex gap-3">
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
                     required
-                    className="flex-1 min-w-0 w-full px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#CDA65C] focus:outline-none transition-colors text-sm"
+                    className="flex-1 px-4 py-3 bg-[#F4EFE6] rounded-lg border border-transparent focus:border-[#CDA65C] focus:outline-none transition-colors text-sm"
                   />
                   <motion.button
                     type="submit"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full sm:w-auto shrink-0 whitespace-nowrap px-6 py-3 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#E0BC79] transition-colors text-sm"
+                    className="px-6 py-3 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#EACF95] transition-colors text-sm"
                   >
                     Notify Me
                   </motion.button>
@@ -117,7 +117,7 @@ export default function ImpactReportsPage({ onNavigate }: ImpactReportsPageProps
 
       {/* CTA */}
       <section className="py-16 lg:py-24 bg-[#07182B] relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
         <div className="relative max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -139,7 +139,7 @@ export default function ImpactReportsPage({ onNavigate }: ImpactReportsPageProps
                 onClick={() => onNavigate("leadership")}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-8 py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#E0BC79] transition-colors"
+                className="px-8 py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#EACF95] transition-colors"
               >
                 View Profile
               </motion.button>

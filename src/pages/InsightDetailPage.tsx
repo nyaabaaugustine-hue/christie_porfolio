@@ -28,7 +28,7 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
   };
 
   return (
-    <main className="page page-article pt-20">
+    <main className="pt-20">
       {/* Hero */}
       <section className="relative h-[440px] lg:h-[560px] overflow-hidden">
         <div className="absolute inset-0">
@@ -39,7 +39,7 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07182B] via-[#07182B]/70 to-[#07182B]/40" />
         </div>
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
         <div className="absolute bottom-0 left-0 right-0 pb-14 lg:pb-20">
           <div className="max-w-4xl mx-auto px-6 lg:px-16">
             <motion.div

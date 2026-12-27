@@ -20,7 +20,7 @@ export const blogPosts: BlogPost[] = [
     date: "June 20, 2026",
     readTime: "4 min read",
     featured: true,
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781991906/1765796132846_z7v45k.jpg",
+    image: "/images/covers/cover-2.jpg",
     content: [
       "I woke up this morning with a simple but striking thought:\nThe fear of the unknown has crippled more dreams than failure ever did.",
       "So many people are sitting on powerful ideas, clear visions, and burning desires, but they never take the first step. Not because they can\u2019t, but because they are afraid of what they don\u2019t know.",

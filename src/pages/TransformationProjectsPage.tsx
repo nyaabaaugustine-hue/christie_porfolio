@@ -58,12 +58,12 @@ export default function TransformationProjectsPage({ onNavigate }: Transformatio
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   return (
-    <main className="page pt-20">
+    <main className="pt-20">
       {/* ── Hero ── */}
       <section className="relative h-[380px] lg:h-[460px] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781182454/hero_image_christiana_x6uiuj.png"
+            src="/images/hero-banner.jpg"
             alt="Transformation background"
             className="w-full h-full object-cover object-center"
           />
@@ -162,7 +162,7 @@ export default function TransformationProjectsPage({ onNavigate }: Transformatio
                               {project.title}
                             </h2>
                             {!isOpen && (
-                              <p className="text-gray-500 text-sm mt-1.5 leading-relaxed line-clamp-2 sm:line-clamp-1">
+                              <p className="text-gray-500 text-sm mt-1.5 leading-relaxed line-clamp-1">
                                 {project.results}
                               </p>
                             )}
@@ -199,13 +199,13 @@ export default function TransformationProjectsPage({ onNavigate }: Transformatio
                         className="overflow-hidden"
                       >
                         {/* Stat banner */}
-                        <div className="bg-[#CDA65C]/10 border-t border-[#CDA65C]/20 px-7 lg:px-9 py-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-                          <div className="flex items-baseline gap-x-2 shrink-0">
-                            <span className="text-2xl font-serif font-medium text-[#07182B] leading-none whitespace-nowrap">{project.stat}</span>
-                            <span className="text-[11px] text-gray-500 uppercase tracking-[0.14em]">{project.statLabel}</span>
+                        <div className="bg-[#CDA65C]/10 border-t border-[#CDA65C]/20 px-7 lg:px-9 py-4 flex items-center gap-6">
+                          <div>
+                            <span className="text-2xl font-bold text-[#07182B] leading-none">{project.stat}</span>
+                            <span className="text-xs text-gray-500 uppercase tracking-wider ml-2">{project.statLabel}</span>
                           </div>
-                          <div className="hidden sm:block w-px h-6 bg-gray-300 shrink-0" />
-                          <p className="text-gray-600 text-sm leading-relaxed min-w-0">{project.results}</p>
+                          <div className="w-px h-6 bg-gray-200" />
+                          <p className="text-gray-600 text-sm leading-relaxed">{project.results}</p>
                         </div>
 
                         {/* Sections grid */}

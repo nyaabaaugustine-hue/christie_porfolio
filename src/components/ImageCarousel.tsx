@@ -13,7 +13,7 @@ const logos = [
   { src: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777196963/1_j6fe4u.jpg", label: "Industry Partner" },
   { src: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777114247/kkkl_nhdczf.avif", label: "Industry Partner" },
   { src: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777111208/WhatsApp-Image-2025-08-18-at-14.16.35_e93040d9l_gwfnmu.jpg", label: "Industry Partner" },
-  { src: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778496968/xcz_o35zcw.jpg", label: "XCZ" },
+  { src: "/images/partners.jpg", label: "XCZ" },
   { src: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778495883/sd_akkqko.jpg", label: "SD" },
   { src: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064863/ju6_p08ldl.jpg", label: "Industry Partner" },
   { src: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1778064863/iu6_sfym1g.jpg", label: "Industry Partner" },

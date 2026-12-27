@@ -41,17 +41,17 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <main className="page pt-20">
+    <main className="pt-20">
       {/* Hero Section */}
       <section className="relative h-[400px] lg:h-[500px] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781182454/hero_image_christiana_x6uiuj.png"
+            src="/images/hero-banner.jpg"
             alt="Leadership background"
             className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/80 via-[#07182B]/60 to-[#07182B]/90" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
           <motion.div
@@ -75,11 +75,11 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
         </div>
 
         {/* Decorative bottom fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F5F6F7] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F4EFE6] to-transparent" />
       </section>
 
       {/* Leadership Overview */}
-      <section ref={ref} className="relative py-16 lg:py-24 bg-[#F5F6F7]">
+      <section ref={ref} className="relative py-16 lg:py-24 bg-[#F4EFE6]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
             {/* Left — Description */}
@@ -146,7 +146,7 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
       {/* CTA Section */}
       <section className="relative py-20 lg:py-28 bg-[#07182B] overflow-hidden">
         {/* Background effects */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-[#CDA65C]/[0.06] rounded-full" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] border border-[#CDA65C]/[0.08] rounded-full" />
 
@@ -166,9 +166,9 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
             </p>
             <motion.button
               onClick={() => onNavigate('contact')}
-              whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(200,161,74,0.3)" }}
+              whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(205,166,92,0.3)" }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-3 px-10 py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-xl hover:bg-[#E0BC79] transition-colors text-lg"
+              className="inline-flex items-center gap-3 px-10 py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-xl hover:bg-[#EACF95] transition-colors text-lg"
             >
               Get in Touch
               <ArrowRight size={20} strokeWidth={2} />

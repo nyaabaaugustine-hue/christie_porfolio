@@ -2,7 +2,6 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Briefcase, Target, RefreshCw, Lightbulb, Shield, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import portraitImg from "../assets/portrait.webp";
 
 type Page = 'home' | 'about' | 'leadership' | 'board' | 'speaking' | 'contact' | 'insights' | 'blog';
 
@@ -70,12 +69,12 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <main className="page pt-20">
+    <main className="pt-20">
       {/* Hero Section */}
       <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781182454/hero_image_christiana_x6uiuj.png"
+            src="/images/hero-banner.jpg"
             alt="About background"
             className="w-full h-full object-cover"
           />
@@ -139,14 +138,11 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6 }}
             >
-              <div className="relative">
-                <div className="absolute -inset-3 rounded-[32px] border border-[#cda65c]/25 pointer-events-none" aria-hidden="true" />
-                <img
-                  src={portraitImg}
-                  alt="Christiana Akua Feyie Yeboaa Okyere"
-                  className="relative w-full aspect-[4/5] object-cover object-[50%_12%] rounded-[26px] shadow-2xl ring-1 ring-[#cda65c]/25"
-                />
-              </div>
+              <img
+                src="/images/portrait-christiana.webp"
+                alt="Christiana Akua Feyie Yeboaa Okyere"
+                className="w-full rounded-2xl shadow-2xl"
+              />
             </motion.div>
 
             <motion.div
@@ -214,7 +210,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* The Journey */}
-      <section className="py-16 lg:py-20 xl:py-24 bg-[#F5F6F7]">
+      <section className="py-16 lg:py-20 xl:py-24 bg-[#F4EFE6]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -345,7 +341,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
 
       {/* Featured Quote */}
       <section className="py-16 lg:py-20 xl:py-24 bg-[#07182B] relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-[#CDA65C]/[0.06] rounded-full" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center relative">
           <motion.div
@@ -367,7 +363,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* Areas of Expertise */}
-      <section className="py-16 lg:py-20 xl:py-24 bg-[#F5F6F7]">
+      <section className="py-16 lg:py-20 xl:py-24 bg-[#F4EFE6]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -504,7 +500,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* CTA */}
-      <section className="py-16 lg:py-20 xl:py-24 bg-[#F5F6F7]">
+      <section className="py-16 lg:py-20 xl:py-24 bg-[#F4EFE6]">
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

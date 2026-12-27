@@ -23,17 +23,17 @@ const item = {
 
 export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPageProps) {
   return (
-    <main className="page pt-20">
+    <main className="pt-20">
       {/* Hero */}
       <section className="relative h-[420px] lg:h-[500px] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781182454/hero_image_christiana_x6uiuj.png"
+            src="/images/hero-banner.jpg"
             alt=""
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/85 via-[#07182B]/65 to-[#07182B]/90" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-16 h-full flex items-center">
           <motion.div
@@ -55,11 +55,11 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
             </p>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F5F6F7] dark:from-[#04111F] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F4EFE6] dark:from-[#04111F] to-transparent" />
       </section>
 
       {/* Articles */}
-      <section className="py-16 lg:py-24 bg-[#F5F6F7] dark:bg-[#07182B]">
+      <section className="py-16 lg:py-24 bg-[#F4EFE6] dark:bg-[#07182B]">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <motion.div
             variants={container}
@@ -115,7 +115,7 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
 
       {/* Newsletter */}
       <section className="py-20 lg:py-28 bg-[#07182B] relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
         <div className="relative max-w-3xl mx-auto px-6 lg:px-16 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -142,7 +142,7 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-8 py-3.5 bg-[#CDA65C] text-[#07182B] font-semibold rounded-xl text-sm hover:bg-[#E0BC79] transition-colors"
+                className="px-8 py-3.5 bg-[#CDA65C] text-[#07182B] font-semibold rounded-xl text-sm hover:bg-[#EACF95] transition-colors"
               >
                 Subscribe
               </motion.button>

@@ -52,12 +52,12 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
   const { t } = useTranslation();
 
   return (
-    <main className="page pt-20">
+    <main className="pt-20">
       {/* Hero Section */}
       <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781182454/hero_image_christiana_x6uiuj.png"
+            src="/images/hero-banner.jpg"
             alt="Board advisory background"
             className="w-full h-full object-cover"
           />
@@ -75,7 +75,7 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
         </div>
       </section>
 
-      <section className="relative py-16 lg:py-20 xl:py-24 bg-[#F5F6F7]">
+      <section className="relative py-16 lg:py-20 xl:py-24 bg-[#F4EFE6]">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
           <div className="rounded-2xl border border-white/20 bg-[#07182B] shadow-2xl shadow-black/10 p-10 lg:p-14">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
@@ -142,7 +142,7 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-[#F5F6F7] rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow"
+                className="bg-[#F4EFE6] rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow"
               >
                 <div className="w-16 h-16 bg-[#CDA65C]/10 rounded-xl flex items-center justify-center mb-6">
                   <Icon className="text-[#CDA65C]" size={32} />
@@ -202,14 +202,14 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
       <section className="py-16 lg:py-24 bg-[#07182B] relative overflow-hidden border-t border-[#CDA65C]/10">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781390223/bacck_jtcnfj.png"
+            src="/images/background-pattern.jpg"
             alt=""
             className="w-full h-full object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
           <div className="absolute inset-0 bg-[#07182B]/80" />
         </div>
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:64px_64px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.03)_1px,transparent_1px)] bg-[length:64px_64px]" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

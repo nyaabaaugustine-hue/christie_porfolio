@@ -6,9 +6,9 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variants = {
-  default: "bg-[#0B1F3A] text-white",
-  gold: "bg-[#B8923F] text-[#0B1F3A]",
-  navy: "bg-[#0B1F3A] text-white",
+  default: "bg-[#07182B] text-white",
+  gold: "bg-[#B8923F] text-[#07182B]",
+  navy: "bg-[#07182B] text-white",
   success: "bg-green-100 text-green-800",
   outline: "border-2 border-[#B8923F] text-[#B8923F] bg-transparent",
 };

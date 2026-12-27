@@ -23,7 +23,7 @@ const articles: Article[] = [
     date: "June 2026",
     readTime: "5 min read",
     featured: true,
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781992319/1781976650074_smvcst.jpg",
+    image: "/images/covers/cover-1.jpg",
     content: [
       "Recently, I had the privilege of spending time in Canmore, Banff, and Lake Louise with my daughter and nephew. What was intended as a family outing became much more than a sightseeing trip. It became a profound reminder of the beauty of creation and the greatness of God.",
       "As we journeyed through the Canadian Rockies, I found myself continually in awe. The towering mountains stood like ancient monuments, their peaks reaching toward the heavens. The crystal-clear lakes reflected the surrounding landscape with such perfection that it often felt like looking into a painting rather than reality. Everywhere we turned, there was another breathtaking view that left us speechless.",
@@ -43,7 +43,7 @@ const articles: Article[] = [
     date: "June 2026",
     readTime: "4 min read",
     featured: true,
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781991906/1765796132846_z7v45k.jpg",
+    image: "/images/covers/cover-2.jpg",
     content: [
       "I woke up this morning with a simple but striking thought:\nThe fear of the unknown has crippled more dreams than failure ever did.",
       "So many people are sitting on powerful ideas, clear visions, and burning desires, but they never take the first step. Not because they can\u2019t, but because they are afraid of what they don\u2019t know.",
@@ -65,7 +65,7 @@ const articles: Article[] = [
     date: "December 2025",
     readTime: "7 min read",
     featured: true,
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1782012576/1766434170271_ypuqct.jpg",
+    image: "/images/covers/cover-3.jpg",
     content: [
       "In recent times, the word alignment has gained significant attention in executive conversations. Beyond being a buzzword, alignment represents the delicate balance between an organization\u2019s culture and an individual\u2019s goals, ethics, and ambition. For professionals, the critical question becomes: How do you know if an organization\u2019s culture aligns with who you are and what you aspire to achieve?",
       "The answer begins with clarity. Professionals must have a well-defined sense of their own values, long-term goals, and ethical boundaries. Without this foundation, it becomes difficult to evaluate whether an environment supports or stifles growth.",
@@ -87,7 +87,7 @@ const articles: Article[] = [
     date: "June 2026",
     readTime: "8 min read",
     featured: true,
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1782012318/leadership_nrne6k.jpg",
+    image: "/images/covers/cover-1.jpg",
     content: [
       "I haven\u2019t written in a while, not because I had nothing to say, but because I was in the middle of rebuilding something.",
       "There is a particular kind of tension that comes with stepping into an environment that lacks structure, especially when you are wired for order. You see gaps immediately. You see inefficiencies. You see what should exist. And the instinct is to fix everything quickly, decisively, completely.",
@@ -113,7 +113,7 @@ const articles: Article[] = [
     date: "December 2025",
     readTime: "14 min read",
     featured: true,
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1782012442/lnm_aygmdr.jpg",
+    image: "/images/covers/cover-2.jpg",
     content: [
       "As we enter the final month of the year, I want to share a 3-part reflection series inspired by my experiences, challenges, and lessons from 2025. These three articles, centered on journey, courage, and alignment, invite you to look at where you\u2019ve been, what has been holding you back, and where you want to go next.",
       "A Journey Through Scandinavia: Four Cities, Three Countries, Fourteen Days",
@@ -150,12 +150,12 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
   const featuredArticles = articles.filter((article) => article.featured);
 
   return (
-    <main className="page pt-20">
+    <main className="pt-20">
       {/* Hero */}
       <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781182454/hero_image_christiana_x6uiuj.png"
+            src="/images/hero-banner.jpg"
             alt="Insights background"
             className="w-full h-full object-cover"
           />
@@ -184,7 +184,7 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
                 className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
                   activeCategory === category
                     ? "bg-[#07182B] text-white shadow-md"
-                    : "bg-[#F5F6F7] text-gray-600 hover:bg-gray-200"
+                    : "bg-[#F4EFE6] text-gray-600 hover:bg-gray-200"
                 }`}
               >
                 {category}
@@ -198,7 +198,7 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
               placeholder="Search articles..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-[#F5F6F7] rounded-full text-sm text-[#07182B] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#CDA65C]/30 transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#F4EFE6] rounded-full text-sm text-[#07182B] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#CDA65C]/30 transition-all"
             />
           </div>
         </div>
@@ -232,7 +232,7 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
                   className="group cursor-pointer"
                   onClick={() => onViewArticle?.(article)}
                 >
-                  <div className="bg-[#F5F6F7] rounded-2xl overflow-hidden h-full hover:bg-[#07182B] transition-all duration-500 group">
+                  <div className="bg-[#F4EFE6] rounded-2xl overflow-hidden h-full hover:bg-[#07182B] transition-all duration-500 group">
                     <div className="relative h-48 overflow-hidden">
                       <img
                         src={article.image}
@@ -275,15 +275,15 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
       )}
 
       {/* All Articles */}
-      <section ref={ref} className="py-16 lg:py-20 bg-[#F5F6F7] relative overflow-hidden">
+      <section ref={ref} className="py-16 lg:py-20 bg-[#F4EFE6] relative overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781390223/bacck_jtcnfj.png"
+            src="/images/background-pattern.jpg"
             alt="Insights background"
             className="w-full h-full object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
-          <div className="absolute inset-0 bg-[#F5F6F7]/80" />
+          <div className="absolute inset-0 bg-[#F4EFE6]/80" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 z-10">
           <motion.div

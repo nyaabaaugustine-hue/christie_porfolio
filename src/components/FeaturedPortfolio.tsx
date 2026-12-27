@@ -16,7 +16,6 @@ const portfolioCompanies = [
     sector: "Industrial & Logistics",
     description: "As Group COO, Christiana oversees multi-business operations across logistics, manufacturing, and industrial services — driving operational excellence and strategic cohesion across 5+ business units.",
     impact: "Operational excellence across 5+ business units",
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781134493/MACDAN_zjki8k.jpg",
   },
   {
     name: "Eagle Salt",
@@ -24,7 +23,6 @@ const portfolioCompanies = [
     sector: "Salt Production & Commodities",
     description: "Led a comprehensive scale-up of Ghana's leading salt producer — restructuring operations, driving a 300% capacity increase, and positioning Eagle Salt as a regional export leader.",
     impact: "300% production capacity increase; export market entry",
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781134079/EAGLE-LOGO_ylwlgk.jpg",
   },
   {
     name: "Moonlight Shipping",
@@ -32,7 +30,6 @@ const portfolioCompanies = [
     sector: "Logistics & Maritime",
     description: "Providing strategic guidance for maritime logistics and shipping operations, including fleet optimization, route efficiency, and operational governance.",
     impact: "Fleet optimization and route efficiency",
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781119515/Moonlight-logo_feemhr.jpg",
   },
   {
     name: "SMIC360",
@@ -40,7 +37,6 @@ const portfolioCompanies = [
     sector: "Industrial Services",
     description: "Providing governance and strategic direction for industrial maintenance services — supporting market expansion across West Africa through sound advisory leadership.",
     impact: "Market expansion across West Africa",
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781119515/SMIC360-LOGO_ebuzdi.jpg",
   },
   {
     name: "Phoenix Enclave",
@@ -48,7 +44,6 @@ const portfolioCompanies = [
     sector: "Real Estate Development",
     description: "Led the strategic planning, governance framework, and cross-disciplinary execution of a premium mixed-use real estate development positioned for long-term value creation.",
     impact: "Premium development portfolio — long-term value creation",
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781134364/PHOENIX-LOGO_xhbqul.jpg",
   },
   {
     name: "Osabusquare",
@@ -56,7 +51,6 @@ const portfolioCompanies = [
     sector: "Trade & Distribution",
     description: "Executed a full business turnaround — diagnosing root causes, restructuring management, optimizing pricing, and restoring profitability within 12 months.",
     impact: "Profitability restored within 12 months",
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781134180/Osabusquare-LOGO_ke7n5x.jpg",
   },
 ];
 
@@ -84,7 +78,7 @@ export default function FeaturedPortfolio({ onNavigate }: FeaturedPortfolioProps
   const company = portfolioCompanies[currentIndex];
 
   return (
-    <section ref={sectionRef} className="py-16 lg:py-20 xl:py-24 bg-[#F5F6F7]">
+    <section ref={sectionRef} className="py-16 lg:py-20 xl:py-24 bg-[#F4EFE6]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -122,13 +116,12 @@ export default function FeaturedPortfolio({ onNavigate }: FeaturedPortfolioProps
               className="bg-white rounded-2xl overflow-hidden shadow-lg"
             >
               <div className="flex flex-col md:flex-row">
-                <div className="relative w-full md:w-[45%] h-56 md:h-auto overflow-hidden bg-[#F5F6F7]">
-                  <img
-                    src={company.image}
-                    alt={company.name}
-                    className="w-full h-full object-contain p-8 md:p-12"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#07182B]/60 to-transparent" />
+                <div className="relative w-full md:w-[45%] h-56 md:h-auto overflow-hidden bg-[#F4EFE6]">
+                  <div className="w-full h-full flex items-center justify-center p-8 md:p-12">
+                    <span className="font-serif text-3xl md:text-4xl text-[#EACF95] tracking-wide text-center leading-tight">
+                      {company.name}
+                    </span>
+                  </div>
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 bg-[#CDA65C] text-[#07182B] text-xs font-semibold rounded-full">
                       {company.sector}

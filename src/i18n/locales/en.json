@@ -33,7 +33,10 @@
     "mission": "Transforming Businesses. Scaling Industries. Building Sustainable Growth.",
     "viewProfile": "View Profile",
     "exploreProjects": "Explore Projects",
-    "connect": "Connect"
+    "connect": "Connect",
+    "startConversation": "Start a conversation",
+    "emailNote": "Replies by email or WhatsApp",
+    "portraitRole": "Group COO · Growth Strategist"
   },
   "snapshot": {
     "label": "Executive Introduction",

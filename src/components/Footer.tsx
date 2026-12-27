@@ -4,9 +4,8 @@ import { ArrowUpRight, ArrowUp, Mail } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { socialLinks } from "../data/social";
 import LanguageSwitcher from "./LanguageSwitcher";
-import avatarImg from "../assets/avatar.png";
 
-type Page = 'home' | 'about' | 'leadership' | 'board' | 'speaking' | 'contact' | 'insights' | 'blog' | 'podcast' | 'videos' | 'investors' | 'reports' | 'transformation' | 'industries';
+type Page = 'home' | 'about' | 'leadership' | 'board' | 'speaking' | 'contact' | 'insights' | 'blog' | 'podcast' | 'videos' | 'investors' | 'reports' | 'transformation' | 'industries' | 'privacy' | 'terms';
 
 interface FooterProps {
   onNavigate: (page: Page) => void;
@@ -59,63 +58,68 @@ export default function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#04111F] text-white relative on-deep">
+    <footer className="bg-[#07182B] text-[#F4EFE6] relative border-t border-[#EACF95]/15">
       {/* Back to top */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
+            exit={{ opacity: 0, y: 20 }}
             onClick={scrollToTop}
+            className="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-[#CDA65C] text-[#07182B] flex items-center justify-center shadow-lg hover:bg-[#EACF95] transition-colors"
             aria-label="Back to top"
-            className="fixed hidden lg:flex bottom-8 right-8 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-[#f3dcab] via-[#d5ae67] to-[#bb914d] text-[#07182B] items-center justify-center shadow-[0_18px_36px_-12px_rgba(0,0,0,0.65)] ring-1 ring-[#eacf95]/50 hover:-translate-y-0.5 transition-all"
           >
-            <ArrowUp size={17} />
+            <ArrowUp size={18} />
           </motion.button>
         )}
       </AnimatePresence>
 
       {/* Top decorative section */}
-      <div className="relative overflow-hidden border-b border-[#eacf95]/15">
-        <div className="absolute inset-0 blueprint opacity-60 pointer-events-none" />
-        <div className="absolute right-[-8%] top-[-60%] w-[420px] h-[420px] rounded-full bg-[#CDA65C]/[0.07] blur-3xl pointer-events-none" />
-        <div className="relative wrap py-14 lg:py-20">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="max-w-2xl">
-              <p className="eyebrow eyebrow-light mb-5">
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.02)_1px,transparent_1px)] bg-[length:40px_40px]" />
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-12 py-12 lg:py-16">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div>
+              <p className="text-[#CDA65C] text-[11px] tracking-[0.25em] uppercase font-semibold mb-2">
                 Let's Work Together
               </p>
-              <h3 className="text-2xl sm:text-3xl lg:text-[2.35rem] font-serif text-[#F4EFE6] leading-[1.2] text-balance">
-                Interested in Board Opportunities,<br className="hidden sm:block" />{" "}Speaking Engagements, or Strategic Advisory?
+              <h3 className="text-2xl lg:text-3xl font-serif text-white">
+                Interested in Board Opportunities,<br />Speaking Engagements, or Strategic Advisory?
               </h3>
             </div>
-            <button
+            <motion.button
               onClick={() => onNavigate("contact")}
-              className="btn btn-gold shrink-0 group"
+              whileHover={{ y: -2 }}
+              whileTap={{ y: 0 }}
+              className="inline-flex items-center gap-3 px-8 py-4 bg-[#CDA65C] text-[#07182B] font-semibold text-sm tracking-wide rounded-full hover:bg-[#EACF95] transition-colors flex-shrink-0"
             >
-              <Mail size={15} />
+              <Mail size={16} />
               Get in Touch
-              <ArrowUpRight size={15} className="arrow" />
-            </button>
+            </motion.button>
           </div>
         </div>
+        <div className="h-px bg-gradient-to-r from-transparent via-[#CDA65C]/20 to-transparent" />
       </div>
 
       {/* Main content */}
-      <div className="wrap py-14 lg:py-16">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 mb-14">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 mb-16">
           {/* Brand column */}
-          <div className="lg:col-span-3">
-            <button onClick={() => onNavigate("home")} className="brand-mark mb-6" aria-label="Christiana Okyere">
-              <span className="brand-avatar !w-11 !h-11">
-                <img src={avatarImg} alt="" />
-              </span>
-              <span className="brand-name text-[#F4EFE6] !text-[1.85rem] leading-none">
-                Christiana <span className="italic text-[#eacf95] font-medium">Okyere</span>
+          <div className="lg:col-span-4">
+            <button onClick={() => onNavigate("home")} className="inline-flex items-center gap-3 mb-6 text-left">
+              <img
+                src="/images/logo.png"
+                alt=""
+                aria-hidden="true"
+                className="w-12 h-12 rounded-full object-cover object-top ring-1 ring-[#EACF95]/50"
+              />
+              <span className="inline-flex flex-col items-start leading-none">
+                <span className="font-serif text-3xl text-[#F4EFE6] tracking-wide">Christiana</span>
+                <span className="text-[10px] uppercase tracking-[0.22em] text-[#B2BDCA] mt-1.5">Executive · Entrepreneur · Strategist</span>
               </span>
             </button>
-            <p className="text-white/50 text-sm leading-relaxed mb-8 max-w-sm">
+            <p className="text-[#B2BDCA] text-sm leading-relaxed mb-8 max-w-sm">
               Corporate Executive, Entrepreneur, and Growth Strategist — one of Ghana's emerging industrial and corporate leaders, driving business transformation and building sustainable enterprises across Africa.
             </p>
             <div className="flex items-center gap-2.5">
@@ -127,8 +131,8 @@ export default function Footer({ onNavigate }: FooterProps) {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="w-9 h-9 rounded-full bg-[#EACF95]/[0.06] border border-[#EACF95]/15 flex items-center justify-center hover:bg-[#EACF95]/15 hover:border-[#CDA65C]/50 transition-all duration-300 text-[#B2BDCA] hover:text-[#EACF95]"
                     aria-label={link.label}
-                    className="w-10 h-10 rounded-full border border-[#eacf95]/20 bg-white/[0.03] flex items-center justify-center hover:border-[#eacf95]/60 hover:bg-[#cda65c] hover:text-[#07182B] transition-all duration-300 text-white/60"
                   >
                     <Icon size={14} />
                   </a>
@@ -140,7 +144,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           {/* Link columns */}
           {footerColumns.map((col) => (
             <div key={col.title} className="lg:col-span-2">
-              <h4 className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#EACF95] font-semibold mb-6">
+              <h4 className="text-[10px] tracking-[0.25em] uppercase text-[#CDA65C] font-semibold mb-6">
                 {col.title}
               </h4>
               <ul className="space-y-3.5">
@@ -148,10 +152,11 @@ export default function Footer({ onNavigate }: FooterProps) {
                   <li key={link.page}>
                     <button
                       onClick={() => onNavigate(link.page)}
-                      className="text-white/50 hover:text-[#F4EFE6] text-[13px] transition-colors duration-300 inline-flex items-center text-left gap-1.5 group"
+                      className="text-[#B2BDCA] hover:text-[#EACF95] text-sm transition-all duration-300 inline-flex items-center gap-1.5 group"
                     >
-                      <span className="w-0 group-hover:w-2 h-px bg-[#EACF95]/70 transition-all duration-300" />
+                      <span className="w-0 group-hover:w-2 h-px bg-[#CDA65C]/60 transition-all duration-300" />
                       {link.label}
+                      <ArrowUpRight size={10} className="opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300" />
                     </button>
                   </li>
                 ))}
@@ -160,22 +165,22 @@ export default function Footer({ onNavigate }: FooterProps) {
           ))}
 
           {/* Contact column */}
-          <div className="lg:col-span-3">
-            <h4 className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#EACF95] font-semibold mb-6">
+          <div className="lg:col-span-2">
+            <h4 className="text-[10px] tracking-[0.25em] uppercase text-[#CDA65C] font-semibold mb-6">
               Contact
             </h4>
-            <ul className="space-y-3.5 text-sm text-white/50">
+            <ul className="space-y-3.5 text-sm text-[#B2BDCA]">
               <li className="flex items-start gap-2.5">
-                <span className="w-1 h-1 bg-[#EACF95]/70 mt-2 flex-shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#CDA65C]/30 mt-1.5 flex-shrink-0" />
                 Accra, Ghana
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="w-1 h-1 bg-[#EACF95]/70 mt-2 flex-shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#CDA65C]/30 mt-1.5 flex-shrink-0" />
                 +233 24 478 3099
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="w-1 h-1 bg-[#EACF95]/70 mt-2 flex-shrink-0" />
-                <a href="mailto:christie@smic360.com" className="hover:text-[#F4EFE6] transition-colors break-words min-w-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#CDA65C]/30 mt-1.5 flex-shrink-0" />
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=christie%40smic360.com&su=Hello%20Christiana" target="_blank" rel="noopener noreferrer" className="hover:text-[#EACF95] transition-colors">
                   christie@smic360.com
                 </a>
               </li>
@@ -188,22 +193,23 @@ export default function Footer({ onNavigate }: FooterProps) {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-[#eacf95]/10">
-        <div className="wrap py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/40 text-xs">
+      <div className="border-t border-[#EACF95]/10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-6 pb-28 lg:pb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-[#7D8DA0] text-xs">
             &copy; {new Date().getFullYear()} Christiana Akua Feyie Yeboaa Okyere. {t("footer.rights")}
           </p>
           <div className="flex items-center gap-6">
-            <button className="text-white/40 hover:text-[#EACF95] text-xs transition-colors">
+            <button onClick={() => onNavigate("privacy")} className="text-[#7D8DA0] hover:text-[#EACF95] text-xs transition-colors">
               {t("footer.privacy")}
             </button>
-            <span className="w-px h-3 bg-white/15" aria-hidden="true" />
-            <button className="text-white/40 hover:text-[#EACF95] text-xs transition-colors">
+            <span className="text-[#7D8DA0]/40 text-[10px]">|</span>
+            <button onClick={() => onNavigate("terms")} className="text-[#7D8DA0] hover:text-[#EACF95] text-xs transition-colors">
               {t("footer.terms")}
             </button>
           </div>
         </div>
       </div>
+
     </footer>
   );
 }

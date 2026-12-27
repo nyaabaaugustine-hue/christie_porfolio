@@ -46,17 +46,17 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <main className="page pt-20">
+    <main className="pt-20">
       {/* Hero */}
       <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1782008714/send_s1v3hw.png"
-            alt="Speaking background"
-            className="w-full h-full object-cover"
+            src="/images/send-quote.jpg"
+            alt=""
+            className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#07182B]/90 via-[#07182B]/60 to-[#07182B]/40" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.04)_1px,transparent_1px)] bg-[length:48px_48px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.04)_1px,transparent_1px)] bg-[length:48px_48px]" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
           <div>
@@ -70,7 +70,7 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
       </section>
 
       {/* Peeking Cards Section */}
-      <section className="relative py-16 lg:py-20 xl:py-24 bg-[#F5F6F7]">
+      <section className="relative py-16 lg:py-20 xl:py-24 bg-[#F4EFE6]">
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <div className="relative">
             {/* Back card — peeking from behind */}
@@ -133,15 +133,15 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
       </section>
 
       {/* Speaking Topics */}
-      <section ref={ref} className="py-16 lg:py-20 xl:py-24 bg-[#F5F6F7] relative overflow-hidden">
+      <section ref={ref} className="py-16 lg:py-20 xl:py-24 bg-[#F4EFE6] relative overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781390223/bacck_jtcnfj.png"
+            src="/images/background-pattern.jpg"
             alt="Topics background"
             className="w-full h-full object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
-          <div className="absolute inset-0 bg-[#F5F6F7]/80" />
+          <div className="absolute inset-0 bg-[#F4EFE6]/80" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 z-10">
           <motion.div
@@ -215,17 +215,17 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative bg-white/[0.04] backdrop-blur-sm rounded-2xl p-8 border border-white/10 before:content-[''] before:absolute before:top-0 before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#CDA65C]/70 before:to-transparent"
+              className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10"
             >
-              <h3 className="font-serif text-2xl text-white mb-4">Book Christiana</h3>
-              <p className="text-white/60 mb-7 leading-relaxed">
+              <h3 className="text-xl font-semibold text-white mb-6">Book Christiana</h3>
+              <p className="text-white/60 mb-6">
                 For speaking inquiries, please share event details and Christiana's team will respond within 48 hours.
               </p>
               <motion.button
                 onClick={() => onNavigate("contact")}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#B88B45] transition-colors"
+                className="w-full py-4 bg-white/10 text-white font-semibold rounded-lg hover:bg-white/20 transition-colors"
               >
                 Submit Speaking Inquiry
               </motion.button>

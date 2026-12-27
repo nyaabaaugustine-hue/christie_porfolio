@@ -24,7 +24,7 @@ function AccordionItem({ title, children, defaultOpen = false, className = "" }:
         className="w-full flex items-center justify-between gap-4 p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8923F] rounded-xl bg-white/50 backdrop-blur-sm hover:bg-white/70 transition-colors"
         aria-expanded={isOpen}
       >
-        <span className="font-semibold text-[#0B1F3A] text-base">{title}</span>
+        <span className="font-semibold text-[#07182B] text-base">{title}</span>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}

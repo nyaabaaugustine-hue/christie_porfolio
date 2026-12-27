@@ -8,33 +8,23 @@ export default function FeaturedQuote() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="section-deep on-deep relative py-20 lg:py-28 xl:py-32 overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 blueprint" />
-        <div className="absolute inset-0 adinkra opacity-[0.06] mix-blend-screen" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full border border-[#EACF95]/[0.08]" />
-        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[58%] font-serif text-[24rem] lg:text-[34rem] leading-none text-transparent [-webkit-text-stroke:1px_rgba(214,178,108,0.12)] select-none pointer-events-none" aria-hidden="true">
-          &ldquo;
-        </span>
-      </div>
-
-      <div className="relative max-w-4xl mx-auto px-6 lg:px-12 text-center">
+    <section ref={ref} className="py-16 lg:py-20 xl:py-24 bg-[#07182B] relative overflow-hidden">
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-[#CDA65C]/[0.06] rounded-full" />
+      <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center relative">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
         >
-          <span className="inline-block w-1.5 h-1.5 bg-[#EACF95] rotate-45 mb-8" aria-hidden="true" />
-          <blockquote className="font-serif italic text-[1.7rem] sm:text-3xl lg:text-[2.5rem] text-[#F4EFE6] leading-[1.35] mb-9 text-balance">
+          <span className="text-[#CDA65C] text-5xl lg:text-7xl font-serif leading-none block mb-6">"</span>
+          <blockquote className="text-2xl lg:text-3xl font-serif text-white leading-relaxed mb-8">
             {t("quote.text")}
           </blockquote>
-          <div className="flex items-center justify-center gap-4">
-            <span className="w-10 h-px bg-[#EACF95]/60" aria-hidden="true" />
-            <p className="font-mono text-[#EACF95] text-[10px] sm:text-[11px] tracking-[0.24em] uppercase font-medium">
-              {t("quote.author")}
-            </p>
-            <span className="w-10 h-px bg-[#EACF95]/60" aria-hidden="true" />
-          </div>
+          <div className="w-12 h-px bg-[#CDA65C]/50 mx-auto" />
+          <p className="text-[#CDA65C] text-sm tracking-widest uppercase mt-6 font-medium">
+            {t("quote.author")}
+          </p>
         </motion.div>
       </div>
     </section>

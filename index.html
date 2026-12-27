@@ -2,36 +2,98 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
+    <!-- Set the colour mode before first paint so the page does not flash -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("darkMode");
+          if (stored === null || stored !== "false") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>html.dark { background-color: #07182B; }</style>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon.png" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Christiana Akua Feyie Yeboaa Okyere | Corporate Executive | Entrepreneur | Growth Strategist</title>
+    <meta name="theme-color" content="#07182B" />
     <meta name="description" content="Christiana Akua Feyie Yeboaa Okyere – Corporate Executive, Entrepreneur, and Growth Strategist. One of Ghana's emerging industrial and corporate leaders, driving business transformation across Africa." />
     <meta name="keywords" content="Business Transformation Ghana, COO Ghana, Industrial Operations Executive, Corporate Governance Ghana, Women Business Leaders Africa, Corporate Executive Ghana, Entrepreneur Ghana" />
-    <meta name="theme-color" content="#07182B" />
+    <title>Christiana Akua Feyie Yeboaa Okyere | Corporate Executive | Entrepreneur | Growth Strategist</title>
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
-
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.akuafeyie.com/" />
+    <link rel="canonical" href="https://www.akuafeyie.com/" />
     <meta property="og:site_name" content="Christiana Akua Feyie Yeboaa Okyere" />
-    <meta property="og:url" content="https://christie-porfolio.vercel.app/" />
     <meta property="og:title" content="Christiana Akua Feyie Yeboaa Okyere | Corporate Executive | Entrepreneur | Growth Strategist" />
     <meta property="og:description" content="One of Ghana's emerging industrial and corporate leaders — driving business transformation, building sustainable enterprises, and creating growth across Africa." />
-    <meta property="og:image" content="https://christie-porfolio.vercel.app/og-image.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image" content="https://res.cloudinary.com/dwsl2ktt2/image/upload/b_rgb:0B1F3A,c_pad,w_1200,h_630,bo_60px_solid_rgb:0B1F3A/v1781146089/favicon-transparent_vytjrg.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Christiana Akua Feyie Yeboaa Okyere" />
+    <meta property="og:image:type" content="image/png" />
 
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Christiana Akua Feyie Yeboaa Okyere | Corporate Executive | Entrepreneur | Growth Strategist" />
     <meta name="twitter:description" content="One of Ghana's emerging industrial and corporate leaders — driving business transformation and building sustainable enterprises across Africa." />
-    <meta name="twitter:image" content="https://christie-porfolio.vercel.app/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Christiana Akua Feyie Yeboaa Okyere" />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dwsl2ktt2/image/upload/b_rgb:0B1F3A,c_pad,w_1200,h_630,bo_60px_solid_rgb:0B1F3A/v1781146089/favicon-transparent_vytjrg.png" />
 
-    <link rel="preconnect" href="https://res.cloudinary.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- MAINTENANCE OVERLAY -->
+    <!-- <div id="maintenance-overlay" style="
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7, 24, 43, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    ">
+      <div style="
+        text-align: center;
+        color: #ffffff;
+        padding: 48px 40px;
+        max-width: 480px;
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 16px;
+        background: rgba(7, 24, 43, 0.55);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 8px 48px rgba(0,0,0,0.35);
+      ">
+        <div style="font-size: 40px; margin-bottom: 20px;">🛠️</div>
+        <h1 style="
+          font-family: 'Cormorant Garamond', serif;
+          font-size: 28px;
+          font-weight: 600;
+          letter-spacing: 0.04em;
+          margin: 0 0 12px;
+          color: #ffffff;
+        ">Site Under Maintenance</h1>
+        <p style="
+          font-family: 'Inter', sans-serif;
+          font-size: 15px;
+          font-weight: 300;
+          color: rgba(255,255,255,0.75);
+          line-height: 1.7;
+          margin: 0;
+        ">We're making some improvements.<br>Please check back soon.</p>
+      </div>
+    </div> -->
+    <!-- END MAINTENANCE OVERLAY -->
   </body>
 </html>

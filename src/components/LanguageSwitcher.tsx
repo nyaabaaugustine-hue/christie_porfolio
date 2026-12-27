@@ -19,18 +19,16 @@ export default function LanguageSwitcher() {
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 font-mono text-[10px] font-medium tracking-[0.18em] text-white/60 hover:text-[#EACF95] transition-colors py-1.5 px-2 hover:bg-white/[0.04]"
-        aria-label="Language"
-        aria-expanded={open}
+        className="flex items-center gap-1.5 text-xs font-medium tracking-wider text-white/60 hover:text-white transition-colors py-1 px-2 rounded-md hover:bg-white/5"
       >
-        <Globe size={13} strokeWidth={1.7} />
+        <Globe size={14} />
         {current.label}
       </button>
 
       {open && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full mt-1.5 z-50 bg-[#07182B] border border-[#EACF95]/25 overflow-hidden shadow-2xl min-w-[112px]">
+          <div className="absolute right-0 top-full mt-1 z-50 bg-[#07182B] border border-white/10 rounded-lg overflow-hidden shadow-xl min-w-[120px]">
             {languages.map((lang) => (
               <button
                 key={lang.code}
@@ -38,10 +36,10 @@ export default function LanguageSwitcher() {
                   i18n.changeLanguage(lang.code);
                   setOpen(false);
                 }}
-                className={`block w-full text-left px-4 py-2.5 font-mono text-[10px] font-medium tracking-[0.18em] transition-colors border-b border-white/[0.05] last:border-b-0 ${
+                className={`block w-full text-left px-4 py-2.5 text-xs font-medium tracking-wider transition-colors ${
                   i18n.language === lang.code
-                    ? "text-[#EACF95] bg-[#EACF95]/10"
-                    : "text-white/60 hover:text-white hover:bg-white/[0.04]"
+                    ? "text-[#CDA65C] bg-[#CDA65C]/10"
+                    : "text-white/60 hover:text-white hover:bg-white/5"
                 }`}
               >
                 {lang.label}

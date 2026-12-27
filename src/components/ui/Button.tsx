@@ -8,7 +8,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants = {
-  primary: "bg-[#B8923F] text-[#0B1F3A] hover:bg-[#A68238] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8923F]",
+  primary: "bg-[#B8923F] text-[#07182B] hover:bg-[#A68238] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8923F]",
   secondary: "bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 border border-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
   ghost: "text-white hover:text-[#B8923F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8923F]",
   outline: "border border-[#B8923F] text-[#B8923F] hover:bg-[#B8923F]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8923F]",

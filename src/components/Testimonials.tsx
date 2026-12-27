@@ -1,14 +1,20 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect, useCallback } from "react";
 
-function TestimonialImage({ image, name }: { image: string; name: string }) {
+function TestimonialImage({ name }: { name: string }) {
+  const initials = name
+    .replace(/^(Dr\.|Mr\.|Mrs\.|Ms\.)\s+/i, "")
+    .split(" ")
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
   return (
-    <div className="relative">
-      <img
-        src={image}
-        alt={name}
-        className="relative w-14 h-14 lg:w-16 lg:h-16 rounded-full object-cover object-top ring-2 ring-[#CDA65C]/30"
-      />
+    <div
+      aria-hidden="true"
+      className="w-14 h-14 lg:w-16 lg:h-16 rounded-full bg-[#CDA65C]/15 ring-2 ring-[#CDA65C]/30 flex items-center justify-center font-serif text-xl lg:text-2xl text-[#EACF95]"
+    >
+      {initials}
     </div>
   );
 }
@@ -18,19 +24,16 @@ const testimonials = [
     quote: "Christiana's strategic vision and operational expertise transformed our organization. Her ability to navigate complex challenges while maintaining focus on long-term value creation is truly exceptional.",
     author: "Dr. Kwame Asante",
     title: "Chairman, McDan Group",
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1779109679/Suleiman_Habuba_abxq5e.avif",
   },
   {
     quote: "Working with Christiana was a transformative experience. Her leadership in restructuring our operations resulted in a 40% improvement in efficiency and positioned us for sustainable growth.",
     author: "Amma Mensah",
     title: "CEO, Industrial Solutions Ltd",
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1779109679/Katherine_s8yhms.avif",
   },
   {
     quote: "Christiana brings a unique combination of strategic thinking and hands-on execution. Her board advisory work helped us navigate a critical transition period with confidence.",
     author: "Kofi Asiedu",
     title: "Board Director, Phoenix Enclave",
-    image: "https://res.cloudinary.com/dwsl2ktt2/image/upload/v1779109679/Mr._Oppong_Ampnsah_nsjftn.avif",
   },
 ];
 
@@ -95,7 +98,7 @@ export default function Testimonials() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="relative"
         >
-          <div className="text-[#CDA65C]/10 select-none pointer-events-none absolute -top-8 -left-4 lg:-top-12 lg:-left-8">
+          <div className="text-[#CDA65C]/8 select-none pointer-events-none absolute -top-8 -left-4 lg:-top-12 lg:-left-8">
             <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="lg:w-[100px] lg:h-[100px]">
               <path d="M28 16C17 16 8 24 8 36v20c0 4 3 8 8 8h12c4 0 8-4 8-8V40c0-4-4-8-8-8h-4c0-8 4-12 12-16l-8-8z" fill="currentColor"/>
               <path d="M64 16c-11 0-20 8-20 20v20c0 4 3 8 8 8h12c4 0 8-4 8-8V40c0-4-4-8-8-8h-4c0-8 4-12 12-16l-8-8z" fill="currentColor"/>
@@ -130,7 +133,7 @@ export default function Testimonials() {
           >
             <div className="relative">
               <div className="absolute inset-0 rounded-full bg-[#CDA65C]/20 blur-md scale-125" />
-            <TestimonialImage image={testimonials[activeIndex].image} name={testimonials[activeIndex].author} />
+            <TestimonialImage name={testimonials[activeIndex].author} />
             </div>
             <div className="text-left">
               <p className="text-base lg:text-lg font-semibold text-white tracking-tight">
