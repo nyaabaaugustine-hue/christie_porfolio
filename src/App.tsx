@@ -239,11 +239,15 @@ export default function App() {
     const isDetailView = viewingPostId || viewingInsight;
     if (isDetailView) {
       const timer = setTimeout(() => {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
       }, 50);
       return () => clearTimeout(timer);
     } else {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
     }
   }, [currentPage, viewingPostId, viewingInsight]);
 
@@ -333,7 +337,7 @@ export default function App() {
           <CustomCursor />
           <Navbar onNavigate={handleNavigate} currentPage={currentPage} />
           
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="sync">
             {notFound && (
               <PageTransition key="not-found">
                 <NotFoundPage onNavigate={handleNavigate} />
