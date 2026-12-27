@@ -16,10 +16,10 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
 
   if (!post) {
     return (
-      <main className="pt-20 min-h-screen flex items-center justify-center bg-[#F5F6F7] dark:bg-[#0B1F3A]">
+      <main className="page pt-20 min-h-screen flex items-center justify-center bg-[#F5F6F7] dark:bg-[#07182B]">
         <div className="text-center">
-          <h1 className="text-3xl font-serif text-[#0B1F3A] dark:text-white mb-4">Article not found</h1>
-          <button onClick={onBack} className="text-[#C8A14A] hover:underline">Back to Blog</button>
+          <h1 className="text-3xl font-serif text-[#07182B] dark:text-white mb-4">Article not found</h1>
+          <button onClick={onBack} className="text-[#CDA65C] hover:underline">Back to Blog</button>
         </div>
       </main>
     );
@@ -31,7 +31,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
   };
 
   return (
-    <main className="pt-20">
+    <main className="page page-article pt-20">
       {/* Hero */}
       <section className="relative h-[440px] lg:h-[560px] overflow-hidden">
         <div className="absolute inset-0">
@@ -40,7 +40,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
             alt={post.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A] via-[#0B1F3A]/70 to-[#0B1F3A]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07182B] via-[#07182B]/70 to-[#07182B]/40" />
         </div>
         <div className="absolute bottom-0 left-0 right-0 pb-14 lg:pb-20">
           <div className="max-w-4xl mx-auto px-6 lg:px-16">
@@ -51,13 +51,13 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
             >
               <button
                 onClick={onBack}
-                className="inline-flex items-center gap-2 text-white/50 hover:text-[#C8A14A] transition-colors mb-6 text-sm tracking-wide"
+                className="inline-flex items-center gap-2 text-white/50 hover:text-[#CDA65C] transition-colors mb-6 text-sm tracking-wide"
               >
                 <ArrowLeft size={15} />
                 Back to Blog
               </button>
               <div className="mb-4">
-                <span className="px-3.5 py-1.5 bg-[#C8A14A] text-[#0B1F3A] text-[11px] font-semibold rounded-full uppercase tracking-widest">
+                <span className="px-3.5 py-1.5 bg-[#CDA65C] text-[#07182B] text-[11px] font-semibold rounded-full uppercase tracking-widest">
                   {post.category}
                 </span>
               </div>
@@ -81,13 +81,13 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
       </section>
 
       {/* Article Content */}
-      <section className="py-16 lg:py-24 bg-white dark:bg-[#0B1F3A]">
+      <section className="py-16 lg:py-24 bg-white dark:bg-[#07182B]">
         <div className="max-w-[680px] mx-auto px-6 lg:px-16">
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="h-[2px] w-16 bg-[#C8A14A] mb-10 origin-left"
+            className="h-[2px] w-16 bg-[#CDA65C] mb-10 origin-left"
           />
 
           <motion.article
@@ -100,7 +100,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
                 return (
                   <blockquote
                     key={i}
-                    className="border-l-[3px] border-[#C8A14A] pl-6 my-10 text-xl lg:text-2xl text-[#0B1F3A]/75 dark:text-white/70 font-serif italic leading-relaxed"
+                    className="border-l-[3px] border-[#CDA65C] pl-6 my-10 text-xl lg:text-2xl text-[#07182B]/75 dark:text-white/70 font-serif italic leading-relaxed"
                   >
                     {paragraph}
                   </blockquote>
@@ -127,7 +127,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
               className="mt-14 grid grid-cols-2 gap-4"
             >
               {post.images.map((img, i) => (
-                <div key={i} className="rounded-xl overflow-hidden bg-[#F8F8F8] dark:bg-[#061228]">
+                <div key={i} className="rounded-xl overflow-hidden bg-[#F8F8F8] dark:bg-[#04111F]">
                   <img
                     src={img}
                     alt=""
@@ -147,7 +147,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
           >
             <button
               onClick={onBack}
-              className="inline-flex items-center gap-2 text-sm text-gray-400 dark:text-white/30 hover:text-[#0B1F3A] dark:hover:text-white transition-colors font-medium"
+              className="inline-flex items-center gap-2 text-sm text-gray-400 dark:text-white/30 hover:text-[#07182B] dark:hover:text-white transition-colors font-medium"
             >
               <ArrowLeft size={14} />
               Back to all articles
@@ -159,7 +159,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
                   const url = window.location.href;
                   window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
                 }}
-                className="text-[#0B1F3A] dark:text-white hover:text-[#C8A14A] transition-colors font-medium text-sm"
+                className="text-[#07182B] dark:text-white hover:text-[#CDA65C] transition-colors font-medium text-sm"
               >
                 LinkedIn
               </button>
@@ -168,7 +168,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
                   const url = window.location.href;
                   window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.title)}`, '_blank');
                 }}
-                className="text-[#0B1F3A] dark:text-white hover:text-[#C8A14A] transition-colors font-medium text-sm"
+                className="text-[#07182B] dark:text-white hover:text-[#CDA65C] transition-colors font-medium text-sm"
               >
                 X
               </button>
@@ -179,10 +179,10 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
 
       {/* Related Articles */}
       {relatedPosts.length > 0 && (
-        <section className="py-16 lg:py-20 bg-[#F5F6F7] dark:bg-[#061228]">
+        <section className="py-16 lg:py-20 bg-[#F5F6F7] dark:bg-[#04111F]">
           <div className="max-w-7xl mx-auto px-6 lg:px-16">
             <div className="mb-10">
-              <p className="text-[#C8A14A] text-xs tracking-[0.25em] uppercase font-medium">
+              <p className="text-[#CDA65C] text-xs tracking-[0.25em] uppercase font-medium">
                 More from the blog
               </p>
             </div>
@@ -195,7 +195,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => onBack()}
-                  className="group bg-white dark:bg-[#0B1F3A] rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:shadow-[0_20px_60px_-12px_rgba(11,31,58,0.12)] border border-gray-100 dark:border-white/5 hover:border-[#C8A14A]/20"
+                  className="group bg-white dark:bg-[#07182B] rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:shadow-[0_20px_60px_-12px_rgba(11,31,58,0.12)] border border-gray-100 dark:border-white/5 hover:border-[#CDA65C]/20"
                 >
                   <div className="relative h-48 overflow-hidden">
                     <img
@@ -206,7 +206,7 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
                     <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                   </div>
                   <div className="p-7">
-                    <h3 className="text-xl font-serif text-[#0B1F3A] dark:text-white mb-2 group-hover:text-[#C8A14A] transition-colors leading-snug line-clamp-2">
+                    <h3 className="text-xl font-serif text-[#07182B] dark:text-white mb-2 group-hover:text-[#CDA65C] transition-colors leading-snug line-clamp-2">
                       {related.title}
                     </h3>
                     <div className="flex items-center gap-3 text-gray-400 dark:text-white/30 text-xs mt-3">

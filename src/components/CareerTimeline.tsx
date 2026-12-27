@@ -11,76 +11,76 @@ const careerStageKeys = [
 
 export default function CareerTimeline() {
   const { t } = useTranslation();
-  const [ref, isInView] = useInView({ threshold: 0.2 });
+  const [ref, isInView] = useInView({ threshold: 0.15 });
 
   return (
-    <section ref={ref} className="relative py-16 lg:py-24 xl:py-36 overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781135908/glittering-glass-aluminium-cladded-skyscrapers-monsoon-mumbais-lower-parel-worli-areas_t8cxhi.jpg"
-          alt=""
-          className="w-full h-full object-contain opacity-30"
-        />
-        <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1F3A]/90 via-[#0B1F3A]/60 to-[#0B1F3A]/90" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.04)_1px,transparent_1px)] bg-[length:48px_48px]" />
+    <section ref={ref} className="section-deep relative py-20 lg:py-28 xl:py-32 overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 blueprint" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[720px] rounded-full border border-[#EACF95]/[0.07]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[980px] h-[980px] rounded-full border border-[#EACF95]/[0.04]" />
       </div>
 
-      <div className="relative max-w-5xl mx-auto px-6 lg:px-12">
+      <div className="relative wrap-narrow">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-20 text-center"
+          className="mb-16 lg:mb-20 text-center"
         >
-          <h2 className="text-3xl lg:text-5xl font-serif text-white tracking-tight leading-tight mb-4">
+          <span className="inline-block w-1.5 h-1.5 bg-[#EACF95] rotate-45 mb-5" aria-hidden="true" />
+          <h2 className="text-4xl lg:text-5xl font-serif text-[#F4EFE6] tracking-[-0.02em] leading-[1.06] mb-6 text-balance">
             {t("timeline.subtitle")}
           </h2>
-          <div className="w-12 h-[1px] bg-[#C8A14A]/50 mx-auto mb-6" />
-          <p className="text-white/50 max-w-2xl mx-auto mb-4">
+          <p className="text-white/65 max-w-2xl mx-auto mb-4 text-[15px] leading-relaxed">
             {t("timeline.description")}
           </p>
-          <p className="text-white/40 max-w-xl mx-auto">
+          <p className="font-serif italic text-white/45 max-w-xl mx-auto text-[15px] leading-relaxed">
             {t("timeline.footer")}
           </p>
         </motion.div>
 
         <div className="relative">
-          <div className="absolute left-4 lg:left-1/2 lg:-translate-x-px top-0 bottom-0 w-px bg-white/[0.08]" />
+          <div className="absolute left-[7px] lg:left-1/2 lg:-translate-x-1/2 top-1 bottom-1 w-px bg-gradient-to-b from-[#EACF95]/50 via-white/10 to-transparent" aria-hidden="true" />
 
-          <div className="space-y-16">
-            {careerStageKeys.map((stage, index) => (
-              <motion.div
-                key={stage.titleKey}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.12 }}
-                className={`relative flex flex-col lg:flex-row items-start gap-6 lg:gap-12 ${
-                  index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-                }`}
-              >
-                <div className={`flex-1 pl-14 lg:pl-0 ${index % 2 === 0 ? "lg:text-right" : "lg:text-left"}`}>
-                  <p className="text-[#C8A14A] text-xs tracking-[0.15em] uppercase mb-1 font-medium">
-                    {t(stage.phaseKey)}
-                  </p>
-                  <h3 className="text-2xl lg:text-3xl font-serif text-white mb-1 leading-tight">
-                    {t(stage.titleKey)}
-                  </h3>
-                  <p className="text-[#C8A14A] text-sm mb-2">{t(stage.periodKey)}</p>
-                  <p className={`leading-relaxed max-w-sm lg:max-w-none lg:inline-block ${index === careerStageKeys.length - 1 ? 'text-white/70' : 'text-white/50'}`}>
-                    {t(stage.descKey)}
-                  </p>
-                </div>
-
-                <div className="absolute left-0 lg:relative lg:left-auto flex items-center justify-center z-10">
-                  <div className="w-8 h-8 rounded-full border-2 border-[#C8A14A] bg-[#0B1F3A] flex items-center justify-center">
-                    <div className={`w-2 h-2 rounded-full ${stage.periodKey === "timeline.milestones.strategist.period" ? 'bg-[#C8A14A]' : 'bg-white/50'}`} />
+          <div className="space-y-14 lg:space-y-20">
+            {careerStageKeys.map((stage, index) => {
+              const isLast = index === careerStageKeys.length - 1;
+              return (
+                <motion.div
+                  key={stage.titleKey}
+                  initial={{ opacity: 0, y: 26 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.55, delay: 0.08 + index * 0.1 }}
+                  className="relative grid lg:grid-cols-2 lg:gap-16 items-start"
+                >
+                  <div
+                    className={`pl-10 lg:pl-0 ${
+                      index % 2 === 0
+                        ? "lg:col-start-1 lg:text-right lg:pr-10"
+                        : "lg:col-start-2 lg:text-left lg:pl-10"
+                    }`}
+                  >
+                    <p className="font-mono text-[#EACF95] text-[10px] tracking-[0.24em] uppercase mb-2.5">
+                      {t(stage.phaseKey)}
+                    </p>
+                    <h3 className="text-2xl lg:text-[2rem] font-serif text-[#F4EFE6] mb-2 leading-[1.15]">
+                      {t(stage.titleKey)}
+                    </h3>
+                    <p className="font-mono text-[#EACF95]/85 text-[11px] tracking-[0.18em] uppercase mb-4">
+                      {t(stage.periodKey)}
+                    </p>
+                    <p className={`leading-relaxed text-[15px] ${isLast ? "text-white/75" : "text-white/55"} ${index % 2 === 0 ? "lg:ml-auto" : ""} max-w-md`}>
+                      {t(stage.descKey)}
+                    </p>
                   </div>
-                </div>
 
-                <div className="flex-1 hidden lg:block" />
-              </motion.div>
-            ))}
+                  <div className="absolute left-0 top-1 flex items-center justify-center z-10 lg:left-1/2 lg:-translate-x-1/2">
+                    <div className={`w-[14px] h-[14px] rotate-45 border ${isLast ? "border-[#EACF95] bg-[#EACF95] shadow-[0_0_0_4px_rgba(214,178,108,0.15)]" : "border-[#EACF95]/70 bg-[#07182B]"}`} />
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

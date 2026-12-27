@@ -84,7 +84,7 @@ export default function Lightbox({ images, index, onClose, onPrev, onNext }: Lig
           {images.map((_, i) => (
             <div
               key={i}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${i === index ? "bg-[#C8A14A] w-6" : "bg-white/20"}`}
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${i === index ? "bg-[#CDA65C] w-6" : "bg-white/20"}`}
             />
           ))}
         </div>

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import portraitImg from "../assets/portrait.webp";
 
 type Page = 'home' | 'about' | 'leadership' | 'board' | 'speaking' | 'contact' | 'insights' | 'transformation' | 'industries' | 'blog';
 
@@ -20,7 +21,7 @@ export default function Hero({ onNavigate }: HeroProps) {
       setApiReady(true);
       return;
     }
-    
+
     const loadYouTubeAPI = () => {
       if (!(window as any).__ytApiLoading) {
         (window as any).__ytApiLoading = true;
@@ -31,11 +32,9 @@ export default function Hero({ onNavigate }: HeroProps) {
       }
     };
 
-    // Use requestIdleCallback for better performance if available
     if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
       (window as any).requestIdleCallback(loadYouTubeAPI);
     } else {
-      // Fallback for browsers without requestIdleCallback
       setTimeout(loadYouTubeAPI, 1);
     }
   }, []);
@@ -75,147 +74,140 @@ export default function Hero({ onNavigate }: HeroProps) {
   }, [apiReady]);
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* YouTube Background */}
-      <div className="absolute inset-0 bg-[#0B1F3A]">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0">
-            <div id="yt-bg-player" className="w-full h-full pointer-events-none" />
-          </div>
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#07182B] pt-[68px] on-deep">
+      {/* Ambient background: muted video, navy radial light, blueprint + adinkra grain */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 opacity-20">
+          <div id="yt-bg-player" className="w-full h-full pointer-events-none" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F3A]/95 via-[#0B1F3A]/80 to-[#0B1F3A]/60" />
-      </div>
-
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-[#C8A14A]/20 blur-3xl" />
-        <div className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full bg-[#C8A14A]/10 blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(110%_85%_at_10%_6%,rgba(16,48,77,0.92)_0%,rgba(7,24,43,0)_58%)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07182B] via-[#07182B]/[0.9] to-[#0D2942]/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07182B] via-transparent to-[#07182B]/70" />
+        <div className="absolute inset-0 blueprint" />
+        <div className="absolute inset-0 adinkra opacity-[0.06] mix-blend-screen" />
+        <div className="absolute inset-0 grain opacity-60 mix-blend-soft-light pointer-events-none" />
+        <div className="absolute -top-32 left-[-12%] w-[560px] h-[560px] rounded-full bg-[#CDA65C]/[0.12] blur-3xl pointer-events-none" />
+        <div className="absolute bottom-[-20%] left-[10%] w-[460px] h-[460px] rounded-full bg-[#CDA65C]/[0.05] blur-3xl pointer-events-none" />
       </div>
 
       {/* Content */}
-      <div className="relative max-w-[90rem] mx-auto px-6 lg:px-12 py-20 sm:py-28 lg:py-32">
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-4 sm:mb-6 leading-tight break-words text-balance">
-              <span className="[&_span]:inline">Christiana Akua Feyie Yeboaa Okyere</span>
-            </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="text-[#C8A14A] text-base sm:text-lg font-medium mb-4"
-            >
-              {t("hero.tagline")}
-            </motion.p>
-
+      <div className="relative w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <div className="lg:col-span-7">
             <motion.div
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ delay: 0.9, duration: 0.8, ease: "easeOut" }}
-              className="h-px w-20 bg-gradient-to-r from-[#C8A14A]/80 to-transparent mb-6 origin-left"
-            />
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.0, duration: 0.6 }}
-              className="text-white/90 text-base sm:text-lg mb-4 max-w-xl leading-relaxed font-semibold"
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              {t("hero.mission")}
-            </motion.p>
+              <h1 className="font-serif text-[#f4efe6] text-[clamp(2.9rem,6.6vw,6.1rem)] font-medium leading-[0.92] tracking-[-0.022em] mb-6 sm:mb-7 break-words">
+                <span className="block">Christiana</span>
+                <span className="block">Akua Feyie</span>
+                <span className="block">
+                  Yeboaa <em className="italic font-medium gold-gradient-text">Okyere</em>
+                </span>
+              </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.2, duration: 0.6 }}
-              className="text-white/75 text-sm sm:text-base mb-8 sm:mb-10 max-w-xl leading-relaxed"
-            >
-              {t("hero.description")}
-            </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25, duration: 0.6 }}
+                className="eyebrow mb-7 sm:mb-8 max-w-xl !text-[0.62rem] sm:!text-[0.66rem] !tracking-[0.2em] sm:!tracking-[0.25em] leading-relaxed"
+              >
+                {t("hero.tagline")}
+              </motion.p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.4, duration: 0.5 }}
-              className="flex flex-col sm:flex-row gap-4"
-            >
-              <motion.button
-                onClick={() => onNavigate("about")}
-                className="px-8 py-4 bg-[#C8A14A] text-[#0B1F3A] font-semibold rounded-lg hover:bg-[#b8923f] transition-colors flex items-center justify-center gap-2 group"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4, duration: 0.6 }}
+                className="font-serif text-[#f4efe6] text-[1.5rem] sm:text-[1.8rem] lg:text-[2.1rem] leading-[1.24] mb-5 max-w-xl text-balance"
               >
-                {t("hero.viewProfile")}
-                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </motion.button>
-              <motion.button
-                onClick={() => onNavigate("transformation")}
-                className="px-8 py-4 bg-white/10 backdrop-blur-sm text-white font-semibold rounded-lg hover:bg-white/20 transition-colors border border-white/20 flex items-center justify-center gap-2"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                {t("hero.exploreProjects")}
-              </motion.button>
-              <motion.button
-                onClick={() => onNavigate("contact")}
-                className="px-8 py-4 bg-transparent text-white font-semibold rounded-lg hover:bg-white/10 transition-colors border border-white/30 flex items-center justify-center gap-2"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                {t("hero.connect")}
-              </motion.button>
-            </motion.div>
-          </motion.div>
+                {t("hero.mission")}
+              </motion.p>
 
-          {/* Executive Portrait */}
-          <motion.div
-            initial={{ opacity: 0, x: 80 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="relative max-w-sm mx-auto lg:max-w-none lg:mx-0"
-          >
-<div className="relative lg:block">
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.6 }}
+                className="text-[#b2bdca] text-sm sm:text-[15px] mb-9 sm:mb-10 max-w-xl leading-[1.78] tracking-[0.004em] border-l border-[#eacf95]/25 pl-5"
+              >
+                {t("hero.description")}
+              </motion.p>
+
               <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="relative z-10 overflow-hidden rounded-2xl lg:rounded-2xl"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 0.5 }}
+                className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-5"
               >
-                <img
-                  src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781119516/2_f2c4wp.jpg"
-                  alt="Portrait of Christiana Akua Feyie Yeboaa Okyere, Group Chief Operating Officer"
-                  className="w-full max-w-md mx-auto shadow-2xl rounded-2xl"
-                />
+                <button
+                  onClick={() => onNavigate("about")}
+                  className="btn btn-gold group"
+                >
+                  {t("hero.viewProfile")}
+                  <ArrowRight size={16} className="arrow" />
+                </button>
+                <button
+                  onClick={() => onNavigate("transformation")}
+                  className="btn btn-line-light"
+                >
+                  {t("hero.exploreProjects")}
+                </button>
+                <button
+                  onClick={() => onNavigate("contact")}
+                  className="group inline-flex items-center justify-center gap-2 py-3 text-[#dad4c8] hover:text-[#f6e7c8] text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors"
+                >
+                  {t("hero.connect")}
+                  <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                </button>
               </motion.div>
-              <div className="hidden lg:block absolute -bottom-6 -right-6 w-full h-full bg-[#C8A14A]/20 rounded-2xl -z-10" />
-              <div className="hidden lg:block absolute -top-6 -left-6 w-32 h-32 bg-[#C8A14A]/30 rounded-full blur-2xl" />
+            </motion.div>
+          </div>
+
+          {/* Executive Portrait — live-site panel with a soft gold frame */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 w-full max-w-[330px] sm:max-w-[390px] lg:max-w-[430px] mx-auto lg:ml-auto lg:mr-0"
+          >
+            <div className="relative">
+              <div className="absolute -inset-3 sm:-inset-4 rounded-[36px] border border-[#eacf95]/20 pointer-events-none" aria-hidden="true" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-[#c9c2b7] ring-1 ring-[#eacf95]/30 shadow-[0_44px_90px_-42px_rgba(0,0,0,0.85)]">
+                <img
+                  src={portraitImg}
+                  alt="Portrait of Christiana Akua Feyie Yeboaa Okyere, Group Chief Operating Officer"
+                  className="absolute inset-0 w-full h-full object-cover object-[22%_14%]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07182B]/75 via-transparent to-[#07182B]/10 pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#eacf95]/20 bg-gradient-to-b from-[#07182B]/90 to-[#07182B] px-5 py-4">
+                  <span className="w-6 h-px bg-[#eacf95] flex-none" aria-hidden="true" />
+                  <span className="font-serif italic text-[#f4efe6] text-2xl leading-none">Christiana</span>
+                  <span className="font-sans text-[9px] font-semibold uppercase tracking-[0.17em] text-[#eacf95]">
+                    Group COO · Growth Strategist
+                  </span>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
+      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        transition={{ delay: 1.2 }}
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 pointer-events-none"
+        aria-hidden="true"
       >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-6 h-10 rounded-full border-2 border-white/30 flex items-start justify-center p-2"
-        >
+        <div className="w-px h-10 bg-[#eacf95]/20 overflow-hidden relative">
           <motion.div
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1.5 h-1.5 rounded-full bg-[#C8A14A]"
+            animate={{ y: ["-100%", "100%"] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-x-0 h-1/2 bg-[#eacf95]"
           />
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   );

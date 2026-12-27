@@ -1,5 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
 const pillarKeys = [
@@ -10,104 +9,89 @@ const pillarKeys = [
   { titleKey: "philosophy.legacy.title", descKey: "philosophy.legacy.desc" },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.2 },
-  },
-};
+const spanClasses = [
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-3",
+  "lg:col-span-3",
+];
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  hidden: { opacity: 0, y: 26 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const } },
 };
 
 export default function LeadershipPhilosophy() {
   const { t } = useTranslation();
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   return (
-    <section ref={sectionRef} className="relative py-16 lg:py-24 xl:py-36 overflow-hidden">
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[#0B1F3A]">
-          <motion.img
-            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781144204/page-hero-section_rzmwvp.png"
-            alt=""
-            style={{ y: bgY }}
-            className="w-full h-full object-cover object-top opacity-50"
-          />
-          <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1F3A] via-[#0B1F3A]/70 to-[#0B1F3A]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.04)_1px,transparent_1px)] bg-[length:48px_48px]" />
+    <section className="section-deep on-deep relative py-20 lg:py-28 xl:py-32 overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 blueprint" />
+        <div className="absolute inset-0 adinkra opacity-[0.06] mix-blend-screen" />
+        <div className="absolute top-[-30%] right-[-10%] w-[560px] h-[560px] rounded-full bg-[#CDA65C]/[0.09] blur-3xl" />
+        <div className="absolute bottom-[-30%] left-[-15%] w-[520px] h-[520px] rounded-full bg-[#CDA65C]/[0.05] blur-3xl" />
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-6 lg:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16 lg:mb-20"
-        >
-          <span className="inline-block px-4 py-1.5 border border-[#C8A14A]/30 text-[#C8A14A] text-xs tracking-widest uppercase mb-6 font-medium rounded-full">
-            {t("philosophy.label")}
-          </span>
-          <h2 className="text-3xl lg:text-5xl font-serif text-white tracking-tight leading-tight">
-            {t("philosophy.title")}
-          </h2>
-          <div className="w-12 h-[1px] bg-[#C8A14A]/50 mx-auto mt-6" />
-          <p className="text-white/50 text-base lg:text-lg leading-relaxed max-w-2xl mx-auto mt-6">
-            {t("philosophy.intro")}
-          </p>
-          <p className="text-white/40 text-sm mt-4">
-            {t("philosophy.subtitle")}
-          </p>
-        </motion.div>
+      <div className="relative wrap">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14 lg:mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-7"
+          >
+            <p className="eyebrow eyebrow-light mb-5">{t("philosophy.label")}</p>
+            <h2 className="text-4xl lg:text-5xl xl:text-[3.4rem] font-serif text-[#F4EFE6] tracking-[-0.02em] leading-[1.06] text-balance">
+              {t("philosophy.title")}
+            </h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-7"
+          >
+            <p className="text-white/70 text-base lg:text-[17px] leading-relaxed">
+              {t("philosophy.intro")}
+            </p>
+            <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#EACF95]/80 mt-5">
+              {t("philosophy.subtitle")}
+            </p>
+          </motion.div>
+        </div>
 
         <motion.div
-          variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ staggerChildren: 0.08 }}
+          className="grid md:grid-cols-2 lg:grid-cols-6 gap-x-8 gap-y-10 lg:gap-y-12"
         >
           {pillarKeys.map((pillar, index) => (
             <motion.div
               key={pillar.titleKey}
               variants={cardVariants}
-              className={`group relative ${
-                index === 3 ? "lg:col-start-1" : ""
-              } ${
-                index === 4 ? "md:col-start-1 lg:col-start-2" : ""
-              }`}
+              className={`group relative border-t border-white/10 pt-7 lg:pt-8 hover:border-[#EACF95]/60 transition-colors duration-500 ${
+                spanClasses[index]
+              } ${index === 3 ? "md:col-span-1" : ""}`}
             >
-              <div className="relative h-full p-7 lg:p-8 rounded-2xl bg-white/[0.04] backdrop-blur-sm border border-white/[0.06] hover:bg-white/[0.07] transition-all duration-500 overflow-hidden">
-                <div className="absolute -top-4 -right-4 text-[8rem] lg:text-[10rem] font-serif text-white/[0.03] leading-none pointer-events-none select-none">
+              <div className="flex items-center justify-between mb-6">
+                <span className="font-mono text-[11px] tracking-[0.24em] text-[#EACF95]">
                   {String(index + 1).padStart(2, "0")}
-                </div>
-
-                <div className="relative">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="flex items-center justify-center w-9 h-9 rounded-full bg-[#C8A14A]/10 text-[#C8A14A] text-sm font-semibold border border-[#C8A14A]/20">
-                      {index + 1}
-                    </span>
-                    <div className="h-[1px] flex-1 bg-white/[0.06]" />
-                  </div>
-                  <h3 className="text-lg lg:text-xl font-serif text-white mb-3 group-hover:text-[#C8A14A] transition-colors duration-300">
-                    {t(pillar.titleKey)}
-                  </h3>
-                  <p className="text-white/50 text-sm leading-relaxed">
-                    {t(pillar.descKey)}
-                  </p>
-                </div>
+                </span>
+                <span className="w-8 h-px bg-white/15 group-hover:bg-[#EACF95]/70 group-hover:w-12 transition-all duration-500" aria-hidden="true" />
               </div>
+              <h3 className="text-xl lg:text-[1.4rem] font-serif text-[#F4EFE6] mb-3 leading-snug group-hover:text-[#EACF95] transition-colors duration-300">
+                {t(pillar.titleKey)}
+              </h3>
+              <p className="text-white/55 text-sm leading-relaxed max-w-xs">
+                {t(pillar.descKey)}
+              </p>
             </motion.div>
           ))}
         </motion.div>

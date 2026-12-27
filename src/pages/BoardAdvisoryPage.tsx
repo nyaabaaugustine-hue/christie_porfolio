@@ -52,7 +52,7 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
   const { t } = useTranslation();
 
   return (
-    <main className="pt-20">
+    <main className="page pt-20">
       {/* Hero Section */}
       <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
         <div className="absolute inset-0">
@@ -62,25 +62,25 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.16)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1F3A]/70 to-[#0B1F3A]/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/70 to-[#07182B]/90" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
           <div>
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-2 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-2 font-medium">
               {t("board.label")}
             </p>
             <h1 className="text-4xl lg:text-5xl font-serif text-white tracking-tight">Board &amp; Advisory</h1>
-            <div className="w-24 h-px bg-[#C8A14A]/70 mt-4" />
+            <div className="w-24 h-px bg-[#CDA65C]/70 mt-4" />
           </div>
         </div>
       </section>
 
       <section className="relative py-16 lg:py-20 xl:py-24 bg-[#F5F6F7]">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
-          <div className="rounded-2xl border border-white/20 bg-[#0B1F3A] shadow-2xl shadow-black/10 p-10 lg:p-14">
+          <div className="rounded-2xl border border-white/20 bg-[#07182B] shadow-2xl shadow-black/10 p-10 lg:p-14">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
               <div className="max-w-2xl">
-                <p className="text-[#C8A14A] text-sm uppercase tracking-widest mb-4 font-semibold">
+                <p className="text-[#CDA65C] text-sm uppercase tracking-widest mb-4 font-semibold">
                   Board & Advisory
                 </p>
                 <p className="text-white/70 text-lg leading-relaxed mb-4">
@@ -91,20 +91,20 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
                 </p>
               </div>
               <div className="rounded-2xl bg-white/5 border border-white/10 p-7 lg:p-8 max-w-sm">
-                <p className="text-[#C8A14A] uppercase tracking-[0.18em] text-xs font-semibold mb-4">
+                <p className="text-[#CDA65C] uppercase tracking-[0.18em] text-xs font-semibold mb-4">
                   Overview
                 </p>
                 <ul className="space-y-3 text-white/70 text-sm leading-relaxed">
                   <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#C8A14A]/40 flex-shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-[#CDA65C]/40 flex-shrink-0" />
                     Entrepreneurial experience meets corporate governance
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#C8A14A]/40 flex-shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-[#CDA65C]/40 flex-shrink-0" />
                     Multi-industry strategic perspective
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#C8A14A]/40 flex-shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-[#CDA65C]/40 flex-shrink-0" />
                     Commitment to sustainable value creation
                   </li>
                 </ul>
@@ -124,10 +124,10 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
               {t("board.areas")}
             </p>
-              <h2 className="text-4xl font-serif text-[#0B1F3A] mb-8">
+              <h2 className="text-4xl font-serif text-[#07182B] mb-8">
                 Areas of Contribution
               </h2>
           </motion.div>
@@ -144,10 +144,10 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="bg-[#F5F6F7] rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow"
               >
-                <div className="w-16 h-16 bg-[#C8A14A]/10 rounded-xl flex items-center justify-center mb-6">
-                  <Icon className="text-[#C8A14A]" size={32} />
+                <div className="w-16 h-16 bg-[#CDA65C]/10 rounded-xl flex items-center justify-center mb-6">
+                  <Icon className="text-[#CDA65C]" size={32} />
                 </div>
-                <h3 className="text-xl font-semibold text-[#0B1F3A] mb-4">
+                <h3 className="text-xl font-semibold text-[#07182B] mb-4">
                   {item.title}
                 </h3>
                 <p className="text-gray-600 leading-relaxed">
@@ -161,7 +161,7 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
       </section>
 
       {/* Board Interests Section */}
-      <section className="py-16 lg:py-24 bg-[#0B1F3A]">
+      <section className="py-16 lg:py-24 bg-[#07182B]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -170,7 +170,7 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
             transition={{ duration: 0.6 }}
             className="mb-12"
           >
-                <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+                <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
                   Board Interests
                 </p>
             <h2 className="text-4xl font-serif text-white mb-6">
@@ -188,7 +188,7 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="flex items-start gap-3"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C8A14A] flex-shrink-0 mt-2" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#CDA65C] flex-shrink-0 mt-2" />
                 <p className="text-white/80 text-lg">
                   {interest}
                 </p>
@@ -199,7 +199,7 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 lg:py-24 bg-[#0B1F3A] relative overflow-hidden border-t border-[#C8A14A]/10">
+      <section className="py-16 lg:py-24 bg-[#07182B] relative overflow-hidden border-t border-[#CDA65C]/10">
         <div className="absolute inset-0">
           <img
             src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781390223/bacck_jtcnfj.png"
@@ -207,7 +207,7 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
             className="w-full h-full object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
-          <div className="absolute inset-0 bg-[#0B1F3A]/80" />
+          <div className="absolute inset-0 bg-[#07182B]/80" />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:64px_64px]" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center relative z-10">
@@ -217,7 +217,7 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-                <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+                <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
                   Let's Connect
                 </p>
                 <h2 className="text-4xl font-serif text-white mb-6">
@@ -230,7 +230,7 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
               onClick={() => onNavigate("contact")}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-[#C8A14A] text-[#0B1F3A] px-8 py-4 rounded-lg font-semibold hover:bg-[#b8923f] transition-all inline-flex items-center gap-2"
+              className="bg-[#CDA65C] text-[#07182B] px-8 py-4 rounded-lg font-semibold hover:bg-[#B88B45] transition-all inline-flex items-center gap-2"
             >
               <span>Get in Touch</span>
               <span>→</span>

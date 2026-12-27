@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Briefcase, Target, RefreshCw, Lightbulb, Shield, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import portraitImg from "../assets/portrait.webp";
 
 type Page = 'home' | 'about' | 'leadership' | 'board' | 'speaking' | 'contact' | 'insights' | 'blog';
 
@@ -69,7 +70,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <main className="pt-20">
+    <main className="page pt-20">
       {/* Hero Section */}
       <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
         <div className="absolute inset-0">
@@ -79,25 +80,25 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.16)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1F3A]/70 to-[#0B1F3A]/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/70 to-[#07182B]/90" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
           <div>
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-2 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-2 font-medium">
               {t('about.label')}
             </p>
             <h1 className="text-4xl lg:text-5xl font-serif text-white tracking-tight">{t('about.title')}</h1>
-            <div className="w-24 h-px bg-[#C8A14A]/70 mt-4" />
+            <div className="w-24 h-px bg-[#CDA65C]/70 mt-4" />
           </div>
         </div>
       </section>
 
       <section className="relative py-16 lg:py-20 xl:py-24 bg-[#F8F8F8]">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
-          <div className="rounded-2xl border border-white/20 bg-[#0B1F3A] shadow-2xl shadow-black/10 p-10 lg:p-14">
+          <div className="rounded-2xl border border-white/20 bg-[#07182B] shadow-2xl shadow-black/10 p-10 lg:p-14">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
               <div className="max-w-2xl">
-                <p className="text-[#C8A14A] text-sm uppercase tracking-widest mb-4 font-semibold">
+                <p className="text-[#CDA65C] text-sm uppercase tracking-widest mb-4 font-semibold">
                   Introduction
                 </p>
                 <p className="text-white/70 text-lg leading-relaxed mb-4">
@@ -115,7 +116,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                 </p>
               </div>
               <div className="rounded-2xl bg-white/5 border border-white/10 p-7 lg:p-8 max-w-sm">
-                <p className="text-[#C8A14A] uppercase tracking-[0.18em] text-xs font-semibold mb-4">
+                <p className="text-[#CDA65C] uppercase tracking-[0.18em] text-xs font-semibold mb-4">
                   Core Focus
                 </p>
                 <ul className="space-y-3 text-white/70 text-sm leading-relaxed">
@@ -138,11 +139,14 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6 }}
             >
-              <img
-                src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781144506/cvv_ttaqk3.png"
-                alt="Christiana Akua Feyie Yeboaa Okyere"
-                className="w-full rounded-2xl shadow-2xl"
-              />
+              <div className="relative">
+                <div className="absolute -inset-3 rounded-[32px] border border-[#cda65c]/25 pointer-events-none" aria-hidden="true" />
+                <img
+                  src={portraitImg}
+                  alt="Christiana Akua Feyie Yeboaa Okyere"
+                  className="relative w-full aspect-[4/5] object-cover object-[50%_12%] rounded-[26px] shadow-2xl ring-1 ring-[#cda65c]/25"
+                />
+              </div>
             </motion.div>
 
             <motion.div
@@ -150,10 +154,10 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+              <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
                 The Journey
               </p>
-              <h2 className="text-3xl lg:text-4xl font-serif text-[#0B1F3A] mb-6">
+              <h2 className="text-3xl lg:text-4xl font-serif text-[#07182B] mb-6">
                 Biography
               </h2>
               <div className="space-y-4 text-gray-600 leading-relaxed">
@@ -219,10 +223,10 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             transition={{ duration: 0.6 }}
             className="text-center mb-20"
           >
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
               The Journey
             </p>
-            <h2 className="text-3xl lg:text-4xl font-serif text-[#0B1F3A]">
+            <h2 className="text-3xl lg:text-4xl font-serif text-[#07182B]">
               Evolution of a Leader
             </h2>
           </motion.div>
@@ -231,7 +235,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="hidden lg:block relative">
             {/* Connecting line */}
             <div className="absolute top-[52px] left-0 right-0 h-[2px]">
-              <div className="w-full h-full bg-gradient-to-r from-[#C8A14A]/20 via-[#C8A14A]/50 to-[#C8A14A]/20" />
+              <div className="w-full h-full bg-gradient-to-r from-[#CDA65C]/20 via-[#CDA65C]/50 to-[#CDA65C]/20" />
               {/* Animated arrow at the end */}
               <motion.div
                 initial={{ opacity: 0 }}
@@ -241,7 +245,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                 className="absolute right-0 top-1/2 -translate-y-1/2"
               >
                 <svg width="32" height="16" viewBox="0 0 32 16" fill="none" className="drop-shadow-md">
-                  <path d="M0 8H28M28 8L20 1M28 8L20 15" stroke="#C8A14A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M0 8H28M28 8L20 1M28 8L20 15" stroke="#CDA65C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </motion.div>
             </div>
@@ -268,20 +272,20 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: index * 0.15, type: "spring", stiffness: 200 }}
-                      className="w-[104px] h-[104px] rounded-full bg-[#0B1F3A] flex items-center justify-center relative"
+                      className="w-[104px] h-[104px] rounded-full bg-[#07182B] flex items-center justify-center relative"
                     >
-                      <div className="absolute inset-[3px] rounded-full bg-gradient-to-br from-[#C8A14A]/20 to-transparent" />
-                      <div className="w-[88px] h-[88px] rounded-full bg-[#0B1F3A] flex items-center justify-center border border-[#C8A14A]/30">
-                        <span className="text-[#C8A14A] font-serif text-3xl font-bold">{index + 1}</span>
+                      <div className="absolute inset-[3px] rounded-full bg-gradient-to-br from-[#CDA65C]/20 to-transparent" />
+                      <div className="w-[88px] h-[88px] rounded-full bg-[#07182B] flex items-center justify-center border border-[#CDA65C]/30">
+                        <span className="text-[#CDA65C] font-serif text-3xl font-bold">{index + 1}</span>
                       </div>
                       {/* Gold ring pulse */}
-                      <div className="absolute inset-0 rounded-full border border-[#C8A14A]/10 animate-ping" style={{ animationDelay: `${index * 0.5}s`, animationDuration: "3s" }} />
+                      <div className="absolute inset-0 rounded-full border border-[#CDA65C]/10 animate-ping" style={{ animationDelay: `${index * 0.5}s`, animationDuration: "3s" }} />
                     </motion.div>
                   </div>
 
                   {/* Content card */}
                   <div className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                    <h3 className="text-lg font-semibold text-[#0B1F3A] mb-3">{stage.title}</h3>
+                    <h3 className="text-lg font-semibold text-[#07182B] mb-3">{stage.title}</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">{stage.description}</p>
                   </div>
                 </motion.div>
@@ -292,7 +296,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
           {/* Mobile Timeline */}
           <div className="lg:hidden relative">
             {/* Vertical line */}
-            <div className="absolute left-[51px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#C8A14A]/20 via-[#C8A14A]/50 to-[#C8A14A]/20" />
+            <div className="absolute left-[51px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#CDA65C]/20 via-[#CDA65C]/50 to-[#CDA65C]/20" />
 
             <div className="space-y-12">
               {[
@@ -311,17 +315,17 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                 >
                   {/* Node */}
                   <div className="relative flex-shrink-0">
-                    <div className="w-[104px] h-[104px] rounded-full bg-[#0B1F3A] flex items-center justify-center relative">
-                      <div className="absolute inset-[3px] rounded-full bg-gradient-to-br from-[#C8A14A]/20 to-transparent" />
-                      <div className="w-[88px] h-[88px] rounded-full bg-[#0B1F3A] flex items-center justify-center border border-[#C8A14A]/30">
-                        <span className="text-[#C8A14A] font-serif text-3xl font-bold">{index + 1}</span>
+                    <div className="w-[104px] h-[104px] rounded-full bg-[#07182B] flex items-center justify-center relative">
+                      <div className="absolute inset-[3px] rounded-full bg-gradient-to-br from-[#CDA65C]/20 to-transparent" />
+                      <div className="w-[88px] h-[88px] rounded-full bg-[#07182B] flex items-center justify-center border border-[#CDA65C]/30">
+                        <span className="text-[#CDA65C] font-serif text-3xl font-bold">{index + 1}</span>
                       </div>
                     </div>
                     {/* Arrow pointing right */}
                     {index < 3 && (
                       <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 rotate-90">
                         <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
-                          <path d="M0 8H20M20 8L12 1M20 8L12 15" stroke="#C8A14A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M0 8H20M20 8L12 1M20 8L12 15" stroke="#CDA65C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                       </div>
                     )}
@@ -329,7 +333,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
 
                   {/* Content card */}
                   <div className="bg-white rounded-2xl p-6 shadow-sm flex-1 mt-2">
-                    <h3 className="text-lg font-semibold text-[#0B1F3A] mb-3">{stage.title}</h3>
+                    <h3 className="text-lg font-semibold text-[#07182B] mb-3">{stage.title}</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">{stage.description}</p>
                   </div>
                 </motion.div>
@@ -340,9 +344,9 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* Featured Quote */}
-      <section className="py-16 lg:py-20 xl:py-24 bg-[#0B1F3A] relative overflow-hidden">
+      <section className="py-16 lg:py-20 xl:py-24 bg-[#07182B] relative overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-[#C8A14A]/[0.06] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-[#CDA65C]/[0.06] rounded-full" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -350,12 +354,12 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-[#C8A14A] text-5xl lg:text-7xl font-serif leading-none block mb-6">"</span>
+            <span className="text-[#CDA65C] text-5xl lg:text-7xl font-serif leading-none block mb-6">"</span>
             <blockquote className="text-2xl lg:text-3xl font-serif text-white leading-relaxed mb-8">
               Growth does not happen by chance. It happens when vision, leadership, discipline, and execution come together.
             </blockquote>
-            <div className="w-12 h-px bg-[#C8A14A]/50 mx-auto" />
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mt-6 font-medium">
+            <div className="w-12 h-px bg-[#CDA65C]/50 mx-auto" />
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mt-6 font-medium">
               Christiana Akua Feyie Yeboaa Okyere
             </p>
           </motion.div>
@@ -372,10 +376,10 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
               Areas of Expertise
             </p>
-            <h2 className="text-3xl lg:text-4xl font-serif text-[#0B1F3A]">
+            <h2 className="text-3xl lg:text-4xl font-serif text-[#07182B]">
               Key Areas of Impact
             </h2>
           </motion.div>
@@ -392,10 +396,10 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                     className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-[#C8A14A]/10 flex items-center justify-center mb-4">
-                    <Icon className="text-[#C8A14A]" size={28} />
+                  <div className="w-14 h-14 rounded-2xl bg-[#CDA65C]/10 flex items-center justify-center mb-4">
+                    <Icon className="text-[#CDA65C]" size={28} />
                   </div>
-                  <h3 className="font-semibold text-[#0B1F3A] mb-2">{highlight.title}</h3>
+                  <h3 className="font-semibold text-[#07182B] mb-2">{highlight.title}</h3>
                   <p className="text-gray-600 text-sm">{highlight.description}</p>
                 </motion.div>
               );
@@ -412,7 +416,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             alt="Education background"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-[#0B1F3A]/85" />
+          <div className="absolute inset-0 bg-[#07182B]/85" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
@@ -422,7 +426,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
               Education
             </p>
             <h2 className="text-3xl lg:text-4xl font-serif text-white mb-6">
@@ -458,7 +462,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* Leadership Philosophy */}
-      <section className="py-16 lg:py-20 xl:py-24 bg-[#0B1F3A]">
+      <section className="py-16 lg:py-20 xl:py-24 bg-[#07182B]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -467,7 +471,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
               Leadership Philosophy
             </p>
               <h2 className="text-3xl lg:text-4xl font-serif text-white mb-6">
@@ -489,8 +493,8 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="text-center"
               >
-                <div className="bg-white/5 rounded-xl p-6 border border-white/10 hover:border-[#C8A14A]/50 transition-colors">
-                  <h3 className="text-[#C8A14A] font-semibold mb-2">{value.name}</h3>
+                <div className="bg-white/5 rounded-xl p-6 border border-white/10 hover:border-[#CDA65C]/50 transition-colors">
+                  <h3 className="text-[#CDA65C] font-semibold mb-2">{value.name}</h3>
                   <p className="text-white/50 text-sm">{value.description}</p>
                 </div>
               </motion.div>
@@ -508,7 +512,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl lg:text-4xl font-serif text-[#0B1F3A] mb-6">
+            <h2 className="text-3xl lg:text-4xl font-serif text-[#07182B] mb-6">
               Let's Connect
             </h2>
             <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
@@ -516,7 +520,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             </p>
             <motion.button
               onClick={() => onNavigate("contact")}
-              className="px-8 py-4 bg-[#C8A14A] text-[#0B1F3A] font-semibold rounded-lg hover:bg-[#b8923f] transition-colors"
+              className="px-8 py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#B88B45] transition-colors"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >

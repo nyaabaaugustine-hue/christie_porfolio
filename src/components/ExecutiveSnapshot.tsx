@@ -15,10 +15,10 @@ export default function ExecutiveSnapshot() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-16 lg:py-20 xl:py-28 bg-[#0B1F3A] relative overflow-hidden">
+    <section ref={ref} className="py-16 lg:py-20 xl:py-28 bg-[#07182B] relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.03]">
         <div className="absolute top-0 left-0 w-full h-full" style={{
-          backgroundImage: `radial-gradient(circle at 2px 2px, #C8A14A 1px, transparent 0)`,
+          backgroundImage: `radial-gradient(circle at 2px 2px, #CDA65C 1px, transparent 0)`,
           backgroundSize: '40px 40px'
         }} />
       </div>
@@ -29,7 +29,7 @@ export default function ExecutiveSnapshot() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            className="text-[#C8A14A] text-sm tracking-widest uppercase mb-6 font-medium"
+            className="text-[#CDA65C] text-sm tracking-widest uppercase mb-6 font-medium"
           >
             Executive Snapshot
           </motion.p>
@@ -50,7 +50,7 @@ export default function ExecutiveSnapshot() {
             initial={{ width: 0 }}
             animate={isInView ? { width: "4rem" } : {}}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="h-0.5 bg-[#C8A14A]/50 mx-auto mb-10"
+            className="h-0.5 bg-[#CDA65C]/50 mx-auto mb-10"
           />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -87,7 +87,7 @@ export default function ExecutiveSnapshot() {
                 transition={{ duration: 0.5, delay: 1.4 + i * 0.1 }}
                 className="text-center"
               >
-                <p className="text-3xl lg:text-4xl font-serif text-[#C8A14A] mb-1">{metric.value}</p>
+                <p className="text-3xl lg:text-4xl font-serif text-[#CDA65C] mb-1">{metric.value}</p>
                 <p className="text-white/50 text-xs tracking-wider uppercase">{metric.label}</p>
               </motion.div>
             ))}

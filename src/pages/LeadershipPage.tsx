@@ -41,7 +41,7 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <main className="pt-20">
+    <main className="page pt-20">
       {/* Hero Section */}
       <section className="relative h-[400px] lg:h-[500px] overflow-hidden">
         <div className="absolute inset-0">
@@ -50,7 +50,7 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
             alt="Leadership background"
             className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0B1F3A]/80 via-[#0B1F3A]/60 to-[#0B1F3A]/90" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/80 via-[#07182B]/60 to-[#07182B]/90" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
@@ -60,8 +60,8 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
             transition={{ duration: 0.7 }}
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-[2px] bg-[#C8A14A]" />
-              <p className="text-[#C8A14A] text-sm tracking-[0.25em] uppercase font-medium">
+              <div className="w-12 h-[2px] bg-[#CDA65C]" />
+              <p className="text-[#CDA65C] text-sm tracking-[0.25em] uppercase font-medium">
                 Leadership Portfolio
               </p>
             </div>
@@ -89,13 +89,13 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
               transition={{ duration: 0.6 }}
             >
               <div className="sticky top-32">
-                <p className="text-[#C8A14A] text-sm tracking-[0.2em] uppercase mb-4 font-medium">
+                <p className="text-[#CDA65C] text-sm tracking-[0.2em] uppercase mb-4 font-medium">
                   About Her Leadership
                 </p>
-                <h2 className="text-3xl lg:text-4xl font-serif text-[#0B1F3A] mb-6 leading-snug">
+                <h2 className="text-3xl lg:text-4xl font-serif text-[#07182B] mb-6 leading-snug">
                   A Legacy of Growth & Transformation
                 </h2>
-                <div className="w-16 h-[2px] bg-[#C8A14A]/50 mb-8" />
+                <div className="w-16 h-[2px] bg-[#CDA65C]/50 mb-8" />
                 <p className="text-gray-600 text-lg leading-relaxed mb-4">
                   Throughout her career, Christiana has led organizations through periods of growth, change, and transformation.
                 </p>
@@ -111,7 +111,7 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <p className="text-[#C8A14A] text-sm tracking-[0.2em] uppercase mb-6 font-medium">
+              <p className="text-[#CDA65C] text-sm tracking-[0.2em] uppercase mb-6 font-medium">
                 Leadership Themes
               </p>
               <div className="space-y-4">
@@ -123,14 +123,14 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
                       initial={{ opacity: 0, y: 20 }}
                       animate={isInView ? { opacity: 1, y: 0 } : {}}
                       transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
-                      className="group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-[#C8A14A]/30"
+                      className="group bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-[#CDA65C]/30"
                     >
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#C8A14A]/10 to-[#C8A14A]/5 flex items-center justify-center flex-shrink-0 group-hover:from-[#C8A14A]/20 group-hover:to-[#C8A14A]/10 transition-colors">
-                          <Icon className="text-[#C8A14A]" size={22} strokeWidth={1.8} />
+                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#CDA65C]/10 to-[#CDA65C]/5 flex items-center justify-center flex-shrink-0 group-hover:from-[#CDA65C]/20 group-hover:to-[#CDA65C]/10 transition-colors">
+                          <Icon className="text-[#CDA65C]" size={22} strokeWidth={1.8} />
                         </div>
                         <div>
-                          <h3 className="font-semibold text-[#0B1F3A] mb-1">{theme.title}</h3>
+                          <h3 className="font-semibold text-[#07182B] mb-1">{theme.title}</h3>
                           <p className="text-gray-500 text-sm leading-relaxed">{theme.description}</p>
                         </div>
                       </div>
@@ -144,11 +144,11 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-20 lg:py-28 bg-[#0B1F3A] overflow-hidden">
+      <section className="relative py-20 lg:py-28 bg-[#07182B] overflow-hidden">
         {/* Background effects */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-[#C8A14A]/[0.06] rounded-full" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] border border-[#C8A14A]/[0.08] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-[#CDA65C]/[0.06] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] border border-[#CDA65C]/[0.08] rounded-full" />
 
         <div className="relative max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
@@ -157,7 +157,7 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <div className="w-16 h-[2px] bg-[#C8A14A] mx-auto mb-8" />
+            <div className="w-16 h-[2px] bg-[#CDA65C] mx-auto mb-8" />
             <h2 className="text-3xl lg:text-5xl font-serif text-white mb-6 leading-tight">
               Let's Connect
             </h2>
@@ -168,7 +168,7 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
               onClick={() => onNavigate('contact')}
               whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(200,161,74,0.3)" }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-3 px-10 py-4 bg-[#C8A14A] text-[#0B1F3A] font-semibold rounded-xl hover:bg-[#d4ad5a] transition-colors text-lg"
+              className="inline-flex items-center gap-3 px-10 py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-xl hover:bg-[#E0BC79] transition-colors text-lg"
             >
               Get in Touch
               <ArrowRight size={20} strokeWidth={2} />

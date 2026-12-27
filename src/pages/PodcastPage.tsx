@@ -21,7 +21,7 @@ export default function PodcastPage({ onNavigate }: PodcastPageProps) {
   };
 
   return (
-    <main className="pt-20">
+    <main className="page pt-20">
       {/* Hero */}
       <section className="relative h-[400px] lg:h-[500px] overflow-hidden">
         <div className="absolute inset-0">
@@ -30,7 +30,7 @@ export default function PodcastPage({ onNavigate }: PodcastPageProps) {
             alt="Podcast background"
             className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0B1F3A]/80 via-[#0B1F3A]/60 to-[#0B1F3A]/90" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/80 via-[#07182B]/60 to-[#07182B]/90" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
@@ -40,15 +40,15 @@ export default function PodcastPage({ onNavigate }: PodcastPageProps) {
             transition={{ duration: 0.7 }}
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-[2px] bg-[#C8A14A]" />
-              <p className="text-[#C8A14A] text-sm tracking-[0.25em] uppercase font-medium">
+              <div className="w-12 h-[2px] bg-[#CDA65C]" />
+              <p className="text-[#CDA65C] text-sm tracking-[0.25em] uppercase font-medium">
                 Podcast
               </p>
             </div>
             <h1 className="text-5xl lg:text-7xl font-serif text-white tracking-tight leading-tight">
               The Leadership
               <br />
-              <span className="text-[#C8A14A]">Conversation</span>
+              <span className="text-[#CDA65C]">Conversation</span>
             </h1>
             <p className="text-white/50 text-lg mt-6 max-w-xl">
               Insights on leadership, transformation, and building sustainable enterprises across Africa.
@@ -67,10 +67,10 @@ export default function PodcastPage({ onNavigate }: PodcastPageProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="w-20 h-20 rounded-full bg-[#C8A14A]/10 flex items-center justify-center mx-auto mb-8">
-              <Headphones className="text-[#C8A14A]" size={36} />
+            <div className="w-20 h-20 rounded-full bg-[#CDA65C]/10 flex items-center justify-center mx-auto mb-8">
+              <Headphones className="text-[#CDA65C]" size={36} />
             </div>
-            <h2 className="text-3xl lg:text-4xl font-serif text-[#0B1F3A] mb-6">
+            <h2 className="text-3xl lg:text-4xl font-serif text-[#07182B] mb-6">
               Coming Soon
             </h2>
             <p className="text-gray-500 text-lg leading-relaxed mb-10">
@@ -80,8 +80,8 @@ export default function PodcastPage({ onNavigate }: PodcastPageProps) {
             {/* Subscribe for updates */}
             <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-sm max-w-md mx-auto">
               <div className="flex items-center gap-3 justify-center mb-4">
-                <Mail className="text-[#C8A14A]" size={20} />
-                <p className="text-[#C8A14A] text-sm tracking-[0.15em] uppercase font-medium">
+                <Mail className="text-[#CDA65C]" size={20} />
+                <p className="text-[#CDA65C] text-sm tracking-[0.15em] uppercase font-medium">
                   Get Notified
                 </p>
               </div>
@@ -89,24 +89,24 @@ export default function PodcastPage({ onNavigate }: PodcastPageProps) {
                 Be the first to know when the podcast launches.
               </p>
               {subscribed ? (
-                <div className="bg-[#C8A14A]/10 border border-[#C8A14A]/30 rounded-xl p-4 text-center">
-                  <p className="text-[#0B1F3A] font-medium text-sm">Thank you! We'll notify you at launch.</p>
+                <div className="bg-[#CDA65C]/10 border border-[#CDA65C]/30 rounded-xl p-4 text-center">
+                  <p className="text-[#07182B] font-medium text-sm">Thank you! We'll notify you at launch.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubscribe} className="flex gap-3">
+                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
                     required
-                    className="flex-1 px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#C8A14A] focus:outline-none transition-colors text-sm"
+                    className="flex-1 min-w-0 w-full px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#CDA65C] focus:outline-none transition-colors text-sm"
                   />
                   <motion.button
                     type="submit"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="px-6 py-3 bg-[#C8A14A] text-[#0B1F3A] font-semibold rounded-lg hover:bg-[#d4ad5a] transition-colors text-sm"
+                    className="w-full sm:w-auto shrink-0 whitespace-nowrap px-6 py-3 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#E0BC79] transition-colors text-sm"
                   >
                     Notify Me
                   </motion.button>
@@ -118,7 +118,7 @@ export default function PodcastPage({ onNavigate }: PodcastPageProps) {
       </section>
 
       {/* CTA */}
-      <section className="py-16 lg:py-24 bg-[#0B1F3A] relative overflow-hidden">
+      <section className="py-16 lg:py-24 bg-[#07182B] relative overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
         <div className="relative max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
@@ -127,7 +127,7 @@ export default function PodcastPage({ onNavigate }: PodcastPageProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
               In the Meantime
             </p>
             <h2 className="text-3xl lg:text-4xl font-serif text-white mb-6">
@@ -141,7 +141,7 @@ export default function PodcastPage({ onNavigate }: PodcastPageProps) {
                 onClick={() => onNavigate("speaking")}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-8 py-4 bg-[#C8A14A] text-[#0B1F3A] font-semibold rounded-lg hover:bg-[#d4ad5a] transition-colors"
+                className="px-8 py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#E0BC79] transition-colors"
               >
                 View Speaking Topics
               </motion.button>

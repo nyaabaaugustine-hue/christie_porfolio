@@ -4,6 +4,7 @@ import { ArrowUpRight, ArrowUp, Mail } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { socialLinks } from "../data/social";
 import LanguageSwitcher from "./LanguageSwitcher";
+import avatarImg from "../assets/avatar.png";
 
 type Page = 'home' | 'about' | 'leadership' | 'board' | 'speaking' | 'contact' | 'insights' | 'blog' | 'podcast' | 'videos' | 'investors' | 'reports' | 'transformation' | 'industries';
 
@@ -58,60 +59,61 @@ export default function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#0B1F3A] text-white relative">
+    <footer className="bg-[#04111F] text-white relative on-deep">
       {/* Back to top */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
+            exit={{ opacity: 0, y: 16 }}
             onClick={scrollToTop}
-            className="fixed bottom-8 right-8 z-40 w-12 h-12 rounded-full bg-[#C8A14A] text-[#0B1F3A] flex items-center justify-center shadow-lg hover:bg-[#d4ad5a] transition-colors"
+            aria-label="Back to top"
+            className="fixed hidden lg:flex bottom-8 right-8 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-[#f3dcab] via-[#d5ae67] to-[#bb914d] text-[#07182B] items-center justify-center shadow-[0_18px_36px_-12px_rgba(0,0,0,0.65)] ring-1 ring-[#eacf95]/50 hover:-translate-y-0.5 transition-all"
           >
-            <ArrowUp size={18} />
+            <ArrowUp size={17} />
           </motion.button>
         )}
       </AnimatePresence>
 
       {/* Top decorative section */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.02)_1px,transparent_1px)] bg-[length:40px_40px]" />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-12 py-12 lg:py-16">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div>
-              <p className="text-[#C8A14A] text-[11px] tracking-[0.25em] uppercase font-semibold mb-2">
+      <div className="relative overflow-hidden border-b border-[#eacf95]/15">
+        <div className="absolute inset-0 blueprint opacity-60 pointer-events-none" />
+        <div className="absolute right-[-8%] top-[-60%] w-[420px] h-[420px] rounded-full bg-[#CDA65C]/[0.07] blur-3xl pointer-events-none" />
+        <div className="relative wrap py-14 lg:py-20">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <p className="eyebrow eyebrow-light mb-5">
                 Let's Work Together
               </p>
-              <h3 className="text-2xl lg:text-3xl font-serif text-white">
-                Interested in Board Opportunities,<br />Speaking Engagements, or Strategic Advisory?
+              <h3 className="text-2xl sm:text-3xl lg:text-[2.35rem] font-serif text-[#F4EFE6] leading-[1.2] text-balance">
+                Interested in Board Opportunities,<br className="hidden sm:block" />{" "}Speaking Engagements, or Strategic Advisory?
               </h3>
             </div>
-            <motion.button
+            <button
               onClick={() => onNavigate("contact")}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-3 px-8 py-4 bg-[#C8A14A] text-[#0B1F3A] font-semibold rounded-xl hover:bg-[#d4ad5a] transition-colors flex-shrink-0"
+              className="btn btn-gold shrink-0 group"
             >
-              <Mail size={16} />
+              <Mail size={15} />
               Get in Touch
-            </motion.button>
+              <ArrowUpRight size={15} className="arrow" />
+            </button>
           </div>
         </div>
-        <div className="h-px bg-gradient-to-r from-transparent via-[#C8A14A]/20 to-transparent" />
       </div>
 
       {/* Main content */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 mb-16">
+      <div className="wrap py-14 lg:py-16">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 mb-14">
           {/* Brand column */}
-          <div className="lg:col-span-4">
-            <button onClick={() => onNavigate("home")} className="inline-block mb-6">
-              <img
-                src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781130092/Akua-Feyie-Logo-new-01-768x217_fcurfv.png"
-                alt="Christiana Okyere Executive Portfolio Logo"
-                className="h-10 w-auto"
-              />
+          <div className="lg:col-span-3">
+            <button onClick={() => onNavigate("home")} className="brand-mark mb-6" aria-label="Christiana Okyere">
+              <span className="brand-avatar !w-11 !h-11">
+                <img src={avatarImg} alt="" />
+              </span>
+              <span className="brand-name text-[#F4EFE6] !text-[1.85rem] leading-none">
+                Christiana <span className="italic text-[#eacf95] font-medium">Okyere</span>
+              </span>
             </button>
             <p className="text-white/50 text-sm leading-relaxed mb-8 max-w-sm">
               Corporate Executive, Entrepreneur, and Growth Strategist — one of Ghana's emerging industrial and corporate leaders, driving business transformation and building sustainable enterprises across Africa.
@@ -125,7 +127,8 @@ export default function Footer({ onNavigate }: FooterProps) {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center hover:bg-[#C8A14A]/15 hover:border-[#C8A14A]/25 transition-all duration-300 text-white/40 hover:text-[#C8A14A]"
+                    aria-label={link.label}
+                    className="w-10 h-10 rounded-full border border-[#eacf95]/20 bg-white/[0.03] flex items-center justify-center hover:border-[#eacf95]/60 hover:bg-[#cda65c] hover:text-[#07182B] transition-all duration-300 text-white/60"
                   >
                     <Icon size={14} />
                   </a>
@@ -137,7 +140,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           {/* Link columns */}
           {footerColumns.map((col) => (
             <div key={col.title} className="lg:col-span-2">
-              <h4 className="text-[10px] tracking-[0.25em] uppercase text-[#C8A14A] font-semibold mb-6">
+              <h4 className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#EACF95] font-semibold mb-6">
                 {col.title}
               </h4>
               <ul className="space-y-3.5">
@@ -145,11 +148,10 @@ export default function Footer({ onNavigate }: FooterProps) {
                   <li key={link.page}>
                     <button
                       onClick={() => onNavigate(link.page)}
-                      className="text-white/45 hover:text-white text-sm transition-all duration-300 inline-flex items-center gap-1.5 group"
+                      className="text-white/50 hover:text-[#F4EFE6] text-[13px] transition-colors duration-300 inline-flex items-center text-left gap-1.5 group"
                     >
-                      <span className="w-0 group-hover:w-2 h-px bg-[#C8A14A]/60 transition-all duration-300" />
+                      <span className="w-0 group-hover:w-2 h-px bg-[#EACF95]/70 transition-all duration-300" />
                       {link.label}
-                      <ArrowUpRight size={10} className="opacity-0 -ml-3 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300" />
                     </button>
                   </li>
                 ))}
@@ -158,22 +160,22 @@ export default function Footer({ onNavigate }: FooterProps) {
           ))}
 
           {/* Contact column */}
-          <div className="lg:col-span-2">
-            <h4 className="text-[10px] tracking-[0.25em] uppercase text-[#C8A14A] font-semibold mb-6">
+          <div className="lg:col-span-3">
+            <h4 className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#EACF95] font-semibold mb-6">
               Contact
             </h4>
-            <ul className="space-y-3.5 text-sm text-white/45">
+            <ul className="space-y-3.5 text-sm text-white/50">
               <li className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C8A14A]/30 mt-1.5 flex-shrink-0" />
+                <span className="w-1 h-1 bg-[#EACF95]/70 mt-2 flex-shrink-0" />
                 Accra, Ghana
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C8A14A]/30 mt-1.5 flex-shrink-0" />
+                <span className="w-1 h-1 bg-[#EACF95]/70 mt-2 flex-shrink-0" />
                 +233 24 478 3099
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C8A14A]/30 mt-1.5 flex-shrink-0" />
-                <a href="mailto:christie@smic360.com" className="hover:text-white transition-colors">
+                <span className="w-1 h-1 bg-[#EACF95]/70 mt-2 flex-shrink-0" />
+                <a href="mailto:christie@smic360.com" className="hover:text-[#F4EFE6] transition-colors break-words min-w-0">
                   christie@smic360.com
                 </a>
               </li>
@@ -186,17 +188,17 @@ export default function Footer({ onNavigate }: FooterProps) {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/35 text-xs">
+      <div className="border-t border-[#eacf95]/10">
+        <div className="wrap py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-white/40 text-xs">
             &copy; {new Date().getFullYear()} Christiana Akua Feyie Yeboaa Okyere. {t("footer.rights")}
           </p>
           <div className="flex items-center gap-6">
-            <button className="text-white/35 hover:text-white text-xs transition-colors">
+            <button className="text-white/40 hover:text-[#EACF95] text-xs transition-colors">
               {t("footer.privacy")}
             </button>
-            <span className="text-white/10 text-[10px]">|</span>
-            <button className="text-white/35 hover:text-white text-xs transition-colors">
+            <span className="w-px h-3 bg-white/15" aria-hidden="true" />
+            <button className="text-white/40 hover:text-[#EACF95] text-xs transition-colors">
               {t("footer.terms")}
             </button>
           </div>

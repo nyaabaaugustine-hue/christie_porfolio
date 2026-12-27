@@ -28,7 +28,7 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
   };
 
   return (
-    <main className="pt-20">
+    <main className="page page-article pt-20">
       {/* Hero */}
       <section className="relative h-[440px] lg:h-[560px] overflow-hidden">
         <div className="absolute inset-0">
@@ -37,7 +37,7 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
             alt={article.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A] via-[#0B1F3A]/70 to-[#0B1F3A]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07182B] via-[#07182B]/70 to-[#07182B]/40" />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
         <div className="absolute bottom-0 left-0 right-0 pb-14 lg:pb-20">
@@ -49,13 +49,13 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
             >
               <button
                 onClick={onBack}
-                className="inline-flex items-center gap-2 text-white/50 hover:text-[#C8A14A] transition-colors mb-6 text-sm tracking-wide"
+                className="inline-flex items-center gap-2 text-white/50 hover:text-[#CDA65C] transition-colors mb-6 text-sm tracking-wide"
               >
                 <ArrowLeft size={15} />
                 Back to Insights
               </button>
               <div className="mb-4">
-                <span className="px-3.5 py-1.5 bg-[#C8A14A] text-[#0B1F3A] text-[11px] font-semibold rounded-full uppercase tracking-widest">
+                <span className="px-3.5 py-1.5 bg-[#CDA65C] text-[#07182B] text-[11px] font-semibold rounded-full uppercase tracking-widest">
                   {article.category}
                 </span>
               </div>
@@ -85,7 +85,7 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="h-[2px] w-16 bg-[#C8A14A] mb-10 origin-left"
+            className="h-[2px] w-16 bg-[#CDA65C] mb-10 origin-left"
           />
 
           <motion.article
@@ -98,7 +98,7 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
                 return (
                   <blockquote
                     key={i}
-                    className="border-l-[3px] border-[#C8A14A] pl-6 my-10 text-xl lg:text-2xl text-[#0B1F3A]/75 font-serif italic leading-relaxed"
+                    className="border-l-[3px] border-[#CDA65C] pl-6 my-10 text-xl lg:text-2xl text-[#07182B]/75 font-serif italic leading-relaxed"
                   >
                     {paragraph}
                   </blockquote>
@@ -135,7 +135,7 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
           >
             <button
               onClick={onBack}
-              className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-[#0B1F3A] transition-colors font-medium"
+              className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-[#07182B] transition-colors font-medium"
             >
               <ArrowLeft size={14} />
               Back to all articles
@@ -146,7 +146,7 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
                 onClick={() => {
                   window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`, '_blank');
                 }}
-                className="text-[#0B1F3A] hover:text-[#C8A14A] transition-colors font-medium text-sm"
+                className="text-[#07182B] hover:text-[#CDA65C] transition-colors font-medium text-sm"
               >
                 LinkedIn
               </button>
@@ -154,7 +154,7 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
                 onClick={() => {
                   window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(article.title)}`, '_blank');
                 }}
-                className="text-[#0B1F3A] hover:text-[#C8A14A] transition-colors font-medium text-sm"
+                className="text-[#07182B] hover:text-[#CDA65C] transition-colors font-medium text-sm"
               >
                 X
               </button>

@@ -60,15 +60,15 @@ export default function ImageCarousel() {
   }
 
   return (
-    <section ref={sectionRef} className="py-0 bg-[#0B1F3A] relative">
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C8A14A]/20 to-transparent" />
+    <section ref={sectionRef} className="py-0 bg-[#07182B] relative">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#CDA65C]/20 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-16 lg:pt-20 mb-0">
         <motion.p
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium"
+          className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium"
         >
           Across Industries
         </motion.p>
@@ -80,7 +80,7 @@ export default function ImageCarousel() {
         >
           Trusted Across Sectors
         </motion.h2>
-        <div className="w-12 h-[1px] bg-[#C8A14A]/40 mt-5 mb-8 lg:mb-12" />
+        <div className="w-12 h-[1px] bg-[#CDA65C]/40 mt-5 mb-8 lg:mb-12" />
       </div>
 
       <div className="px-0 max-w-full mx-auto overflow-hidden">
@@ -112,7 +112,7 @@ export default function ImageCarousel() {
               <div className={`absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-all duration-500`} />
 
               <div className={`absolute bottom-0 left-0 right-0 p-2 transition-all duration-400 ${hoveredIndex === i ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`}>
-                <span className="text-[#C8A14A] text-[10px] font-medium tracking-widest uppercase bg-[#0B1F3A]/70 px-2 py-0.5 rounded inline-block">
+                <span className="text-[#CDA65C] text-[10px] font-medium tracking-widest uppercase bg-[#07182B]/70 px-2 py-0.5 rounded inline-block">
                   {logo.label}
                 </span>
               </div>

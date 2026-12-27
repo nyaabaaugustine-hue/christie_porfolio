@@ -19,23 +19,22 @@ export default function Newsletter() {
   };
 
   return (
-    <section ref={ref} className="py-16 lg:py-20 bg-[#F5F6F7]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section ref={ref} className="relative py-16 lg:py-20 bg-[rgb(var(--c-paper))] grain border-y border-[rgb(var(--c-line))]">
+      <div className="wrap">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="bg-white rounded-2xl p-8 lg:p-12 border border-[#C8A14A]/20"
+          className="relative bg-[rgb(var(--c-cream))] border border-[rgb(var(--c-line))] p-7 sm:p-10 lg:p-12 overflow-hidden"
         >
+          <div className="absolute left-0 top-0 w-1 h-full bg-[rgb(var(--c-gold))]" aria-hidden="true" />
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="max-w-lg">
-              <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-3 font-medium">
-                {t("newsletter.label")}
-              </p>
-              <h3 className="text-2xl lg:text-3xl font-serif text-[#0B1F3A] mb-3">
+            <div className="max-w-xl">
+              <p className="eyebrow mb-4">{t("newsletter.label")}</p>
+              <h3 className="text-2xl lg:text-[2rem] font-serif text-[rgb(var(--c-ink))] mb-3 leading-snug">
                 {t("newsletter.title")}
               </h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-[rgb(var(--c-muted))] text-sm leading-relaxed">
                 {t("newsletter.description")}
               </p>
             </div>
@@ -43,11 +42,11 @@ export default function Newsletter() {
             <div className="flex-shrink-0 w-full lg:w-auto">
               {submitted ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-center gap-3 text-[#0B1F3A]"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-3 text-[rgb(var(--c-ink))] border border-[rgb(var(--c-line))] bg-[rgb(var(--c-paper))] px-5 py-4"
                 >
-                  <CheckCircle size={20} className="text-[#C8A14A]" />
+                  <CheckCircle size={18} className="text-[rgb(var(--c-gold-deep))]" />
                   <span className="text-sm font-medium">{t("newsletter.thanks")}</span>
                 </motion.div>
               ) : (
@@ -58,17 +57,16 @@ export default function Newsletter() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t("newsletter.placeholder")}
                     required
-                    className="px-5 py-3 bg-[#F5F6F7] border border-gray-200 rounded-lg text-sm text-[#0B1F3A] placeholder:text-gray-400 focus:outline-none focus:border-[#C8A14A] transition-colors w-full sm:w-72"
+                    aria-label={t("newsletter.placeholder")}
+                    className="px-4 py-3.5 bg-[rgb(var(--c-paper))] border border-[rgb(var(--c-line))] text-sm text-[rgb(var(--c-ink))] placeholder:text-[rgb(var(--c-muted))]/70 focus:outline-none focus:border-[rgb(var(--c-gold))] transition-colors w-full sm:w-72"
                   />
-                  <motion.button
+                  <button
                     type="submit"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="px-6 py-3 bg-[#0B1F3A] text-white font-medium text-sm rounded-lg hover:bg-[#0B1F3A]/90 transition-colors flex items-center justify-center gap-2"
+                    className="btn btn-ink"
                   >
                     {t("newsletter.subscribe")}
                     <Send size={14} />
-                  </motion.button>
+                  </button>
                 </form>
               )}
             </div>

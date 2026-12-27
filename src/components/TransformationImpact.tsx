@@ -94,13 +94,13 @@ export default function TransformationImpact() {
           transition={{ duration: 0.8 }}
           className="mb-16"
         >
-          <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+          <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
             Transformation Impact
           </p>
-          <h2 className="text-4xl lg:text-5xl font-serif text-[#0B1F3A] leading-tight mb-6">
+          <h2 className="text-4xl lg:text-5xl font-serif text-[#07182B] leading-tight mb-6">
             Transformation Projects
           </h2>
-          <div className="w-16 h-0.5 bg-[#C8A14A]/30 mb-8" />
+          <div className="w-16 h-0.5 bg-[#CDA65C]/30 mb-8" />
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
@@ -110,39 +110,39 @@ export default function TransformationImpact() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#C8A14A]/30 hover:border-[#C8A14A]/70 hover:shadow-lg transition-all duration-500 group"
+              className="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#CDA65C]/30 hover:border-[#CDA65C]/70 hover:shadow-lg transition-all duration-500 group"
             >
-              <div className="h-1 bg-gradient-to-r from-[#C8A14A]/40 via-[#C8A14A] to-[#C8A14A]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="h-1 bg-gradient-to-r from-[#CDA65C]/40 via-[#CDA65C] to-[#CDA65C]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="p-8 lg:p-10">
                 <div className="flex items-start justify-between mb-6">
                   <div>
-                    <p className="text-5xl lg:text-6xl font-serif text-[#0B1F3A] leading-none mb-1">
+                    <p className="text-5xl lg:text-6xl font-serif text-[#07182B] leading-none mb-1">
                       {project.metric}
                     </p>
-                    <p className="text-[#C8A14A] text-sm font-medium tracking-wider uppercase">
+                    <p className="text-[#CDA65C] text-sm font-medium tracking-wider uppercase">
                       {project.metricLabel}
                     </p>
                   </div>
                 </div>
 
-                <h3 className="text-xl font-semibold text-[#0B1F3A] mb-4 group-hover:text-[#C8A14A] transition-colors duration-300">
+                <h3 className="text-xl font-semibold text-[#07182B] mb-4 group-hover:text-[#CDA65C] transition-colors duration-300">
                   {project.title}
                 </h3>
 
                 <div className="space-y-2 mb-6">
                   <p className="text-sm text-gray-600">
-                    <span className="text-[#C8A14A] font-semibold uppercase tracking-wider text-xs">Challenge: </span>
+                    <span className="text-[#CDA65C] font-semibold uppercase tracking-wider text-xs">Challenge: </span>
                     {project.challenge}
                   </p>
                   <p className="text-sm text-gray-600">
-                    <span className="text-[#C8A14A] font-semibold uppercase tracking-wider text-xs">Strategy: </span>
+                    <span className="text-[#CDA65C] font-semibold uppercase tracking-wider text-xs">Strategy: </span>
                     {project.strategy}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.results.map((result) => (
-                    <span key={result} className="px-3 py-1 bg-[#0B1F3A]/5 rounded-full text-xs text-[#0B1F3A] font-medium">
+                    <span key={result} className="px-3 py-1 bg-[#07182B]/5 rounded-full text-xs text-[#07182B] font-medium">
                       {result}
                     </span>
                   ))}
@@ -150,7 +150,7 @@ export default function TransformationImpact() {
 
                 <button
                   onClick={() => setExpandedIndex(expandedIndex === index ? null : index)}
-                  className="inline-flex items-center gap-2 text-[#C8A14A] text-sm font-medium hover:text-[#0B1F3A] transition-colors group"
+                  className="inline-flex items-center gap-2 text-[#CDA65C] text-sm font-medium hover:text-[#07182B] transition-colors group"
                 >
                   {expandedIndex === index ? "Hide Strategy" : "Read the Strategy"}
                   <ArrowRight size={14} className={`transition-transform duration-300 ${expandedIndex === index ? "rotate-90" : "group-hover:translate-x-1"}`} />
@@ -166,16 +166,16 @@ export default function TransformationImpact() {
                       className="overflow-hidden"
                     >
                       <div className="pt-6 mt-6 border-t border-gray-100">
-                        <p className="text-sm font-semibold text-[#0B1F3A] mb-3 uppercase tracking-wider">Strategic Actions</p>
+                        <p className="text-sm font-semibold text-[#07182B] mb-3 uppercase tracking-wider">Strategic Actions</p>
                         <ul className="space-y-2 mb-4">
                           {project.details.map((detail, i) => (
                             <li key={i} className="text-sm text-gray-600 flex items-start gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#C8A14A] mt-1.5 shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#CDA65C] mt-1.5 shrink-0" />
                               {detail}
                             </li>
                           ))}
                         </ul>
-                        <p className="text-sm text-[#0B1F3A] font-medium italic border-l-2 border-[#C8A14A] pl-4">
+                        <p className="text-sm text-[#07182B] font-medium italic border-l-2 border-[#CDA65C] pl-4">
                           "{project.outcome}"
                         </p>
                       </div>
@@ -195,7 +195,7 @@ export default function TransformationImpact() {
         >
           <a
             href="#portfolio"
-            className="inline-flex items-center gap-2 text-[#0B1F3A] font-medium hover:text-[#C8A14A] transition-colors text-sm"
+            className="inline-flex items-center gap-2 text-[#07182B] font-medium hover:text-[#CDA65C] transition-colors text-sm"
           >
             View All Transformation Projects
             <ArrowRight size={16} />

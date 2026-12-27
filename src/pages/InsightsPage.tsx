@@ -150,7 +150,7 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
   const featuredArticles = articles.filter((article) => article.featured);
 
   return (
-    <main className="pt-20">
+    <main className="page pt-20">
       {/* Hero */}
       <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
         <div className="absolute inset-0">
@@ -160,15 +160,15 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.16)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1F3A]/70 to-[#0B1F3A]/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/70 to-[#07182B]/90" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
           <div>
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-2 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-2 font-medium">
               Thought Leadership
             </p>
             <h1 className="text-4xl lg:text-5xl font-serif text-white tracking-tight">Insights</h1>
-            <div className="w-24 h-px bg-[#C8A14A]/70 mt-4" />
+            <div className="w-24 h-px bg-[#CDA65C]/70 mt-4" />
           </div>
         </div>
       </section>
@@ -183,7 +183,7 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
                 onClick={() => setActiveCategory(category)}
                 className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
                   activeCategory === category
-                    ? "bg-[#0B1F3A] text-white shadow-md"
+                    ? "bg-[#07182B] text-white shadow-md"
                     : "bg-[#F5F6F7] text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -198,7 +198,7 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
               placeholder="Search articles..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-[#F5F6F7] rounded-full text-sm text-[#0B1F3A] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C8A14A]/30 transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#F5F6F7] rounded-full text-sm text-[#07182B] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#CDA65C]/30 transition-all"
             />
           </div>
         </div>
@@ -215,10 +215,10 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
               transition={{ duration: 0.6 }}
               className="mb-12"
             >
-              <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+              <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
                 Featured
               </p>
-              <h2 className="text-3xl font-serif text-[#0B1F3A]">Latest Thinking</h2>
+              <h2 className="text-3xl font-serif text-[#07182B]">Latest Thinking</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-2 gap-8">
@@ -232,25 +232,25 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
                   className="group cursor-pointer"
                   onClick={() => onViewArticle?.(article)}
                 >
-                  <div className="bg-[#F5F6F7] rounded-2xl overflow-hidden h-full hover:bg-[#0B1F3A] transition-all duration-500 group">
+                  <div className="bg-[#F5F6F7] rounded-2xl overflow-hidden h-full hover:bg-[#07182B] transition-all duration-500 group">
                     <div className="relative h-48 overflow-hidden">
                       <img
                         src={article.image}
                         alt={article.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/60 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#07182B]/60 to-transparent" />
                     </div>
                     <div className="p-6 lg:p-8">
                       <div className="flex items-center gap-3 mb-4">
-                        <span className="px-3 py-1 bg-[#C8A14A]/10 rounded-full text-[#C8A14A] text-xs font-medium group-hover:bg-[#C8A14A] group-hover:text-[#0B1F3A] transition-colors">
+                        <span className="px-3 py-1 bg-[#CDA65C]/10 rounded-full text-[#CDA65C] text-xs font-medium group-hover:bg-[#CDA65C] group-hover:text-[#07182B] transition-colors">
                           {article.category}
                         </span>
                         <span className="text-gray-500 text-sm group-hover:text-white/60 transition-colors">
                           {article.readTime}
                         </span>
                       </div>
-                      <h3 className="text-xl font-semibold text-[#0B1F3A] mb-3 group-hover:text-white transition-colors">
+                      <h3 className="text-xl font-semibold text-[#07182B] mb-3 group-hover:text-white transition-colors">
                         {article.title}
                       </h3>
                       <p className="text-gray-600 mb-4 group-hover:text-white/70 transition-colors">
@@ -260,7 +260,7 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
                         <span className="text-gray-500 text-sm group-hover:text-white/60 transition-colors">
                           {article.date}
                         </span>
-                        <span className="text-[#C8A14A] font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                        <span className="text-[#CDA65C] font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
                           Read More
                           <ArrowRight size={16} />
                         </span>
@@ -292,7 +292,7 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
             transition={{ duration: 0.6 }}
             className="mb-10"
           >
-            <h2 className="text-3xl font-serif text-[#0B1F3A] text-center">
+            <h2 className="text-3xl font-serif text-[#07182B] text-center">
               {activeCategory === "All Articles" ? "All Articles" : activeCategory}
             </h2>
           </motion.div>
@@ -318,10 +318,10 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-3">
-                      <Tag size={14} className="text-[#C8A14A]" />
-                      <span className="text-[#C8A14A] text-xs font-medium">{article.category}</span>
+                      <Tag size={14} className="text-[#CDA65C]" />
+                      <span className="text-[#CDA65C] text-xs font-medium">{article.category}</span>
                     </div>
-                    <h3 className="font-semibold text-[#0B1F3A] mb-2 group-hover:text-[#C8A14A] transition-colors">
+                    <h3 className="font-semibold text-[#07182B] mb-2 group-hover:text-[#CDA65C] transition-colors">
                       {article.title}
                     </h3>
                     <p className="text-gray-600 text-sm mb-4">{article.excerpt}</p>
@@ -347,7 +347,7 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
       </section>
 
       {/* Newsletter */}
-      <section className="py-16 lg:py-20 xl:py-24 bg-[#0B1F3A]">
+      <section className="py-16 lg:py-20 xl:py-24 bg-[#07182B]">
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -365,12 +365,12 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 px-6 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder:text-white/40 focus:outline-none focus:border-[#C8A14A] transition-colors"
+                className="flex-1 px-6 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder:text-white/40 focus:outline-none focus:border-[#CDA65C] transition-colors"
               />
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-8 py-3 bg-[#C8A14A] text-[#0B1F3A] font-semibold rounded-lg hover:bg-[#b8923f] transition-colors"
+                className="px-8 py-3 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#B88B45] transition-colors"
               >
                 Subscribe
               </motion.button>

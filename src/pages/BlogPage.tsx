@@ -23,7 +23,7 @@ const item = {
 
 export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPageProps) {
   return (
-    <main className="pt-20">
+    <main className="page pt-20">
       {/* Hero */}
       <section className="relative h-[420px] lg:h-[500px] overflow-hidden">
         <div className="absolute inset-0">
@@ -32,7 +32,7 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
             alt=""
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0B1F3A]/85 via-[#0B1F3A]/65 to-[#0B1F3A]/90" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/85 via-[#07182B]/65 to-[#07182B]/90" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-16 h-full flex items-center">
@@ -42,8 +42,8 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-[2px] bg-[#C8A14A]" />
-              <p className="text-[#C8A14A] text-xs tracking-[0.25em] uppercase font-medium">
+              <div className="w-10 h-[2px] bg-[#CDA65C]" />
+              <p className="text-[#CDA65C] text-xs tracking-[0.25em] uppercase font-medium">
                 Thought Leadership
               </p>
             </div>
@@ -55,11 +55,11 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
             </p>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F5F6F7] dark:from-[#061228] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F5F6F7] dark:from-[#04111F] to-transparent" />
       </section>
 
       {/* Articles */}
-      <section className="py-16 lg:py-24 bg-[#F5F6F7] dark:bg-[#0B1F3A]">
+      <section className="py-16 lg:py-24 bg-[#F5F6F7] dark:bg-[#07182B]">
         <div className="max-w-7xl mx-auto px-6 lg:px-16">
           <motion.div
             variants={container}
@@ -72,7 +72,7 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
                 key={post.id}
                 variants={item}
                 onClick={() => onViewPost(post.id)}
-                className="group bg-white dark:bg-[#061228] rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:shadow-[0_20px_60px_-12px_rgba(11,31,58,0.15)] border border-gray-100 dark:border-white/5 hover:border-[#C8A14A]/20"
+                className="group bg-white dark:bg-[#04111F] rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:shadow-[0_20px_60px_-12px_rgba(11,31,58,0.15)] border border-gray-100 dark:border-white/5 hover:border-[#CDA65C]/20"
               >
                 <div className="relative h-64 lg:h-72 overflow-hidden">
                   <img
@@ -82,7 +82,7 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                   <div className="absolute top-5 left-5">
-                    <span className="px-3.5 py-1.5 bg-[#C8A14A] text-[#0B1F3A] text-[11px] font-semibold rounded-full uppercase tracking-widest">
+                    <span className="px-3.5 py-1.5 bg-[#CDA65C] text-[#07182B] text-[11px] font-semibold rounded-full uppercase tracking-widest">
                       {post.category}
                     </span>
                   </div>
@@ -96,13 +96,13 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
                       {post.readTime}
                     </span>
                   </div>
-                  <h2 className="text-2xl lg:text-3xl font-serif text-[#0B1F3A] dark:text-white mb-4 group-hover:text-[#C8A14A] transition-colors leading-snug line-clamp-2">
+                  <h2 className="text-2xl lg:text-3xl font-serif text-[#07182B] dark:text-white mb-4 group-hover:text-[#CDA65C] transition-colors leading-snug line-clamp-2">
                     {post.title}
                   </h2>
                   <p className="text-gray-500 dark:text-white/50 leading-relaxed mb-6 line-clamp-3 text-[0.95rem]">
                     {post.excerpt}
                   </p>
-                  <div className="flex items-center gap-2 text-[#0B1F3A] dark:text-white font-semibold text-sm group-hover:text-[#C8A14A] transition-colors">
+                  <div className="flex items-center gap-2 text-[#07182B] dark:text-white font-semibold text-sm group-hover:text-[#CDA65C] transition-colors">
                     <span>Read Article</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1.5 transition-transform" />
                   </div>
@@ -114,7 +114,7 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
       </section>
 
       {/* Newsletter */}
-      <section className="py-20 lg:py-28 bg-[#0B1F3A] relative overflow-hidden">
+      <section className="py-20 lg:py-28 bg-[#07182B] relative overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
         <div className="relative max-w-3xl mx-auto px-6 lg:px-16 text-center">
           <motion.div
@@ -123,7 +123,7 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="text-[#C8A14A] text-xs tracking-[0.25em] uppercase mb-5 font-medium">
+            <p className="text-[#CDA65C] text-xs tracking-[0.25em] uppercase mb-5 font-medium">
               Subscribe to Insights
             </p>
             <h2 className="text-3xl lg:text-4xl font-serif text-white mb-4 leading-tight">
@@ -136,13 +136,13 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 px-5 py-3.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder:text-white/40 text-sm focus:outline-none focus:border-[#C8A14A] transition-colors"
+                className="flex-1 px-5 py-3.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder:text-white/40 text-sm focus:outline-none focus:border-[#CDA65C] transition-colors"
               />
               <motion.button
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="px-8 py-3.5 bg-[#C8A14A] text-[#0B1F3A] font-semibold rounded-xl text-sm hover:bg-[#d4ad5a] transition-colors"
+                className="px-8 py-3.5 bg-[#CDA65C] text-[#07182B] font-semibold rounded-xl text-sm hover:bg-[#E0BC79] transition-colors"
               >
                 Subscribe
               </motion.button>

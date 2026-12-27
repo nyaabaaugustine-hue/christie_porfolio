@@ -46,7 +46,7 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <main className="pt-20">
+    <main className="page pt-20">
       {/* Hero */}
       <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
         <div className="absolute inset-0">
@@ -55,16 +55,16 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
             alt="Speaking background"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F3A]/90 via-[#0B1F3A]/60 to-[#0B1F3A]/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#07182B]/90 via-[#07182B]/60 to-[#07182B]/40" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(200,161,74,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(200,161,74,0.04)_1px,transparent_1px)] bg-[length:48px_48px]" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
           <div>
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-2 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-2 font-medium">
               Speaking
             </p>
             <h1 className="text-4xl lg:text-5xl font-serif text-white tracking-tight">Speaking</h1>
-            <div className="w-24 h-px bg-[#C8A14A]/70 mt-4" />
+            <div className="w-24 h-px bg-[#CDA65C]/70 mt-4" />
           </div>
         </div>
       </section>
@@ -79,7 +79,7 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
               whileInView={{ opacity: 1, x: 40, y: 20 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="absolute top-0 right-0 w-full md:w-[420px] lg:w-[460px] h-[300px] lg:h-[340px] rounded-2xl bg-[#C8A14A] shadow-xl shadow-[#C8A14A]/20 z-0 hidden sm:block"
+              className="absolute top-0 right-0 w-full md:w-[420px] lg:w-[460px] h-[300px] lg:h-[340px] rounded-2xl bg-[#CDA65C] shadow-xl shadow-[#CDA65C]/20 z-0 hidden sm:block"
             />
 
             {/* Front card — main speaking info */}
@@ -88,9 +88,9 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="relative z-10 w-full md:w-[70%] lg:w-[65%] rounded-2xl bg-[#0B1F3A] shadow-2xl shadow-black/15 p-10 lg:p-14"
+              className="relative z-10 w-full md:w-[70%] lg:w-[65%] rounded-2xl bg-[#07182B] shadow-2xl shadow-black/15 p-10 lg:p-14"
             >
-              <p className="text-[#C8A14A] text-sm uppercase tracking-widest mb-4 font-semibold">
+              <p className="text-[#CDA65C] text-sm uppercase tracking-widest mb-4 font-semibold">
                 Speaking
               </p>
               <p className="text-white/70 text-lg leading-relaxed mb-4">
@@ -109,7 +109,7 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
               transition={{ duration: 0.7, delay: 0.4 }}
               className="relative z-20 mt-6 sm:mt-0 sm:absolute sm:bottom-0 sm:right-0 lg:right-8 w-full sm:w-[320px] lg:w-[340px] rounded-2xl bg-white border border-gray-100 shadow-2xl shadow-black/10 p-7 lg:p-8"
             >
-              <p className="text-[#C8A14A] uppercase tracking-[0.18em] text-xs font-semibold mb-4">
+              <p className="text-[#CDA65C] uppercase tracking-[0.18em] text-xs font-semibold mb-4">
                 Available For
               </p>
               <ul className="space-y-3 text-gray-600 text-sm leading-relaxed">
@@ -122,7 +122,7 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
                   "University Engagements",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C8A14A] flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#CDA65C] flex-shrink-0" />
                     {item}
                   </li>
                 ))}
@@ -150,10 +150,10 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
               Topics
             </p>
-            <h2 className="text-3xl lg:text-4xl font-serif text-[#0B1F3A]">
+            <h2 className="text-3xl lg:text-4xl font-serif text-[#07182B]">
               What I Speak About
             </h2>
           </motion.div>
@@ -169,10 +169,10 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="bg-white rounded-2xl p-8 hover:shadow-lg transition-shadow"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-[#C8A14A]/10 flex items-center justify-center mb-4">
-                    <Icon className="text-[#C8A14A]" size={28} />
+                  <div className="w-14 h-14 rounded-2xl bg-[#CDA65C]/10 flex items-center justify-center mb-4">
+                    <Icon className="text-[#CDA65C]" size={28} />
                   </div>
-                  <h3 className="font-semibold text-[#0B1F3A] mb-2">{topic.title}</h3>
+                  <h3 className="font-semibold text-[#07182B] mb-2">{topic.title}</h3>
                   <p className="text-gray-600 text-sm">{topic.description}</p>
                 </motion.div>
               );
@@ -182,7 +182,7 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
       </section>
 
       {/* Speaker Kit & CTA */}
-      <section className="py-16 lg:py-20 xl:py-24 bg-[#0B1F3A]">
+      <section className="py-16 lg:py-20 xl:py-24 bg-[#07182B]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <motion.div
@@ -191,7 +191,7 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+              <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
                 Resources
               </p>
               <h2 className="text-3xl lg:text-4xl font-serif text-white mb-6">
@@ -203,7 +203,7 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-[#C8A14A] text-[#0B1F3A] font-semibold rounded-lg hover:bg-[#b8923f] transition-colors"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#B88B45] transition-colors"
               >
                 <Download size={18} />
                 Download Speaker Kit
@@ -215,17 +215,17 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10"
+              className="relative bg-white/[0.04] backdrop-blur-sm rounded-2xl p-8 border border-white/10 before:content-[''] before:absolute before:top-0 before:left-8 before:right-8 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#CDA65C]/70 before:to-transparent"
             >
-              <h3 className="text-xl font-semibold text-white mb-6">Book Christiana</h3>
-              <p className="text-white/60 mb-6">
+              <h3 className="font-serif text-2xl text-white mb-4">Book Christiana</h3>
+              <p className="text-white/60 mb-7 leading-relaxed">
                 For speaking inquiries, please share event details and Christiana's team will respond within 48 hours.
               </p>
               <motion.button
                 onClick={() => onNavigate("contact")}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full py-4 bg-white/10 text-white font-semibold rounded-lg hover:bg-white/20 transition-colors"
+                className="w-full py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#B88B45] transition-colors"
               >
                 Submit Speaking Inquiry
               </motion.button>

@@ -7,7 +7,7 @@ function TestimonialImage({ image, name }: { image: string; name: string }) {
       <img
         src={image}
         alt={name}
-        className="relative w-14 h-14 lg:w-16 lg:h-16 rounded-full object-cover object-top ring-2 ring-[#C8A14A]/30"
+        className="relative w-14 h-14 lg:w-16 lg:h-16 rounded-full object-cover object-top ring-2 ring-[#CDA65C]/30"
       />
     </div>
   );
@@ -62,7 +62,7 @@ export default function Testimonials() {
   };
 
   return (
-    <section ref={ref} className="py-16 lg:py-24 xl:py-36 bg-[#0B1F3A] relative overflow-hidden">
+    <section ref={ref} className="py-16 lg:py-24 xl:py-36 bg-[#07182B] relative overflow-hidden">
       <div className="absolute inset-0">
         <img
           src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg"
@@ -70,7 +70,7 @@ export default function Testimonials() {
           className="w-full h-full object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B1F3A]/85 via-[#0B1F3A]/70 to-[#0B1F3A]/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/85 via-[#07182B]/70 to-[#07182B]/85" />
       </div>
 
       <div className="max-w-5xl mx-auto px-6 lg:px-12 relative">
@@ -80,13 +80,13 @@ export default function Testimonials() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16 lg:mb-20"
         >
-          <span className="inline-block px-4 py-1.5 border border-[#C8A14A]/30 text-[#C8A14A] text-xs tracking-widest uppercase mb-6 font-medium rounded-full">
+          <span className="inline-block px-4 py-1.5 border border-[#CDA65C]/30 text-[#CDA65C] text-xs tracking-widest uppercase mb-6 font-medium rounded-full">
             Testimonials
           </span>
           <h2 className="text-3xl lg:text-5xl font-serif text-white tracking-tight">
             What Leaders Say
           </h2>
-          <div className="w-12 h-[1px] bg-[#C8A14A]/50 mx-auto mt-6" />
+          <div className="w-12 h-[1px] bg-[#CDA65C]/50 mx-auto mt-6" />
         </motion.div>
 
         <motion.div
@@ -95,7 +95,7 @@ export default function Testimonials() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="relative"
         >
-          <div className="text-[#C8A14A]/8 select-none pointer-events-none absolute -top-8 -left-4 lg:-top-12 lg:-left-8">
+          <div className="text-[#CDA65C]/10 select-none pointer-events-none absolute -top-8 -left-4 lg:-top-12 lg:-left-8">
             <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="lg:w-[100px] lg:h-[100px]">
               <path d="M28 16C17 16 8 24 8 36v20c0 4 3 8 8 8h12c4 0 8-4 8-8V40c0-4-4-8-8-8h-4c0-8 4-12 12-16l-8-8z" fill="currentColor"/>
               <path d="M64 16c-11 0-20 8-20 20v20c0 4 3 8 8 8h12c4 0 8-4 8-8V40c0-4-4-8-8-8h-4c0-8 4-12 12-16l-8-8z" fill="currentColor"/>
@@ -129,7 +129,7 @@ export default function Testimonials() {
             className="flex items-center justify-center gap-5 mt-10 lg:mt-12"
           >
             <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-[#C8A14A]/20 blur-md scale-125" />
+              <div className="absolute inset-0 rounded-full bg-[#CDA65C]/20 blur-md scale-125" />
             <TestimonialImage image={testimonials[activeIndex].image} name={testimonials[activeIndex].author} />
             </div>
             <div className="text-left">
@@ -165,7 +165,7 @@ export default function Testimonials() {
                 >
                   {index === activeIndex && (
                     <motion.div
-                      className="absolute inset-0 bg-[#C8A14A] rounded-full"
+                      className="absolute inset-0 bg-[#CDA65C] rounded-full"
                       initial={{ width: "0%" }}
                       animate={{ width: "100%" }}
                       transition={{ duration: 6, ease: "linear" }}

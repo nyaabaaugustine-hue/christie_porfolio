@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+﻿import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Mail, MapPin, Linkedin, Calendar, Phone } from "lucide-react";
 
@@ -34,7 +34,7 @@ export default function ContactPage({ }: ContactPageProps) {
   };
 
   return (
-    <main className="pt-20">
+    <main className="page pt-20">
       {/* Hero */}
       <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
         <div className="absolute inset-0">
@@ -44,15 +44,15 @@ export default function ContactPage({ }: ContactPageProps) {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1F3A]/70 to-[#0B1F3A]/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/70 to-[#07182B]/90" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 h-full flex items-center">
           <div>
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-2 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-2 font-medium">
               Connect
             </p>
             <h1 className="text-4xl lg:text-5xl font-serif text-white tracking-tight">Contact</h1>
-            <div className="w-24 h-px bg-[#C8A14A]/70 mt-4" />
+            <div className="w-24 h-px bg-[#CDA65C]/70 mt-4" />
           </div>
         </div>
       </section>
@@ -60,10 +60,10 @@ export default function ContactPage({ }: ContactPageProps) {
       {/* Page introduction */}
       <section className="relative py-16 lg:py-20 xl:py-24 bg-[#F5F6F7]">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
-          <div className="rounded-2xl border border-white/20 bg-[#0B1F3A] shadow-2xl shadow-black/10 p-10 lg:p-14">
+          <div className="rounded-2xl border border-white/20 bg-[#07182B] shadow-2xl shadow-black/10 p-10 lg:p-14">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
               <div className="max-w-2xl">
-                <p className="text-[#C8A14A] text-sm uppercase tracking-widest mb-4 font-semibold">
+                <p className="text-[#CDA65C] text-sm uppercase tracking-widest mb-4 font-semibold">
                   Connect
                 </p>
                 <h1 className="text-4xl lg:text-5xl font-serif text-white mb-6">
@@ -76,28 +76,28 @@ export default function ContactPage({ }: ContactPageProps) {
                 </p>
               </div>
               <div className="rounded-2xl bg-white/5 border border-white/10 p-7 lg:p-8 max-w-sm">
-                <p className="text-[#C8A14A] uppercase tracking-[0.18em] text-xs font-semibold mb-4">
+                <p className="text-[#CDA65C] uppercase tracking-[0.18em] text-xs font-semibold mb-4">
                   Areas of Inquiry
                 </p>
                 <ul className="space-y-2 text-white/70 text-sm leading-relaxed">
-                  <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#C8A14A]/40 flex-shrink-0" />
+                  <li className="flex items-start gap-2">
+                    <span className="w-1 h-1 mt-[0.55em] rounded-full bg-[#CDA65C]/40 flex-shrink-0" />
                     Board Opportunities
                   </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#C8A14A]/40 flex-shrink-0" />
+                  <li className="flex items-start gap-2">
+                    <span className="w-1 h-1 mt-[0.55em] rounded-full bg-[#CDA65C]/40 flex-shrink-0" />
                     Speaking Engagements
                   </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#C8A14A]/40 flex-shrink-0" />
+                  <li className="flex items-start gap-2">
+                    <span className="w-1 h-1 mt-[0.55em] rounded-full bg-[#CDA65C]/40 flex-shrink-0" />
                     Strategic Advisory
                   </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#C8A14A]/40 flex-shrink-0" />
+                  <li className="flex items-start gap-2">
+                    <span className="w-1 h-1 mt-[0.55em] rounded-full bg-[#CDA65C]/40 flex-shrink-0" />
                     Media Interviews
                   </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#C8A14A]/40 flex-shrink-0" />
+                  <li className="flex items-start gap-2">
+                    <span className="w-1 h-1 mt-[0.55em] rounded-full bg-[#CDA65C]/40 flex-shrink-0" />
                     Professional Collaborations
                   </li>
                 </ul>
@@ -111,7 +111,7 @@ export default function ContactPage({ }: ContactPageProps) {
       <section id="contact-form" ref={ref} className="py-16 lg:py-20 xl:py-24 bg-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.02]">
           <div className="absolute top-0 left-0 w-full h-full" style={{
-            backgroundImage: `radial-gradient(circle at 2px 2px, #C8A14A 1px, transparent 0)`,
+            backgroundImage: `radial-gradient(circle at 2px 2px, #CDA65C 1px, transparent 0)`,
             backgroundSize: '40px 40px'
           }} />
         </div>
@@ -123,7 +123,7 @@ export default function ContactPage({ }: ContactPageProps) {
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-2xl font-serif text-[#0B1F3A] mb-6">
+              <h2 className="text-2xl font-serif text-[#07182B] mb-6">
                 Inquiry Form
               </h2>
 
@@ -141,7 +141,7 @@ export default function ContactPage({ }: ContactPageProps) {
                         onClick={() => setSelectedInquiry(type.id)}
                         className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                           selectedInquiry === type.id
-                            ? "bg-[#C8A14A] text-[#0B1F3A]"
+                            ? "bg-[#CDA65C] text-[#07182B]"
                             : "bg-[#F5F6F7] text-gray-600 hover:bg-gray-200"
                         }`}
                       >
@@ -160,7 +160,7 @@ export default function ContactPage({ }: ContactPageProps) {
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#C8A14A] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#CDA65C] focus:outline-none transition-colors"
                     placeholder="Your name"
                     required
                   />
@@ -175,7 +175,7 @@ export default function ContactPage({ }: ContactPageProps) {
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#C8A14A] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#CDA65C] focus:outline-none transition-colors"
                     placeholder="your@email.com"
                     required
                   />
@@ -190,7 +190,7 @@ export default function ContactPage({ }: ContactPageProps) {
                     type="text"
                     value={formData.organization}
                     onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                    className="w-full px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#C8A14A] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#CDA65C] focus:outline-none transition-colors"
                     placeholder="Your organization"
                   />
                 </div>
@@ -204,7 +204,7 @@ export default function ContactPage({ }: ContactPageProps) {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={5}
-                    className="w-full px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#C8A14A] focus:outline-none transition-colors resize-none"
+                    className="w-full px-4 py-3 bg-[#F5F6F7] rounded-lg border border-transparent focus:border-[#CDA65C] focus:outline-none transition-colors resize-none"
                     placeholder="Tell us about your inquiry..."
                     required
                   />
@@ -214,7 +214,7 @@ export default function ContactPage({ }: ContactPageProps) {
                   type="submit"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 bg-[#C8A14A] text-[#0B1F3A] font-semibold rounded-lg hover:bg-[#b8923f] transition-colors"
+                  className="w-full py-4 bg-[#CDA65C] text-[#07182B] font-semibold rounded-lg hover:bg-[#B88B45] transition-colors"
                 >
                   Submit Inquiry
                 </motion.button>
@@ -227,37 +227,37 @@ export default function ContactPage({ }: ContactPageProps) {
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h2 className="text-2xl font-serif text-[#0B1F3A] mb-6">
+              <h2 className="text-2xl font-serif text-[#07182B] mb-6">
                 Connect with the Team
               </h2>
 
               <div className="space-y-6 mb-12">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-[#C8A14A]/10 flex items-center justify-center flex-shrink-0">
-                    <Mail className="text-[#C8A14A]" size={20} />
+                  <div className="w-12 h-12 rounded-lg bg-[#CDA65C]/10 flex items-center justify-center flex-shrink-0">
+                    <Mail className="text-[#CDA65C]" size={20} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-[#0B1F3A] mb-1">Email</h3>
+                    <h3 className="font-semibold text-[#07182B] mb-1">Email</h3>
                     <p className="text-gray-600">christie@smic360.com</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-[#C8A14A]/10 flex items-center justify-center flex-shrink-0">
-                    <Phone className="text-[#C8A14A]" size={20} />
+                  <div className="w-12 h-12 rounded-lg bg-[#CDA65C]/10 flex items-center justify-center flex-shrink-0">
+                    <Phone className="text-[#CDA65C]" size={20} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-[#0B1F3A] mb-1">Phone</h3>
+                    <h3 className="font-semibold text-[#07182B] mb-1">Phone</h3>
                     <p className="text-gray-600">+233 24 478 3099</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-[#C8A14A]/10 flex items-center justify-center flex-shrink-0">
-                    <MapPin className="text-[#C8A14A]" size={20} />
+                  <div className="w-12 h-12 rounded-lg bg-[#CDA65C]/10 flex items-center justify-center flex-shrink-0">
+                    <MapPin className="text-[#CDA65C]" size={20} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-[#0B1F3A] mb-1">Location</h3>
+                    <h3 className="font-semibold text-[#07182B] mb-1">Location</h3>
                     <p className="text-gray-600">Accra, Ghana</p>
                   </div>
                 </div>
@@ -271,7 +271,7 @@ export default function ContactPage({ }: ContactPageProps) {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex-1 py-4 px-6 bg-[#0B1F3A] text-white font-medium rounded-lg flex items-center justify-center gap-2 hover:bg-[#0B1F3A]/90 transition-colors"
+                  className="flex-1 py-4 px-6 bg-[#07182B] text-white font-medium rounded-lg flex items-center justify-center gap-2 hover:bg-[#07182B]/90 transition-colors"
                 >
                   <Linkedin size={18} />
                   LinkedIn
@@ -279,7 +279,7 @@ export default function ContactPage({ }: ContactPageProps) {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex-1 py-4 px-6 bg-[#C8A14A] text-[#0B1F3A] font-medium rounded-lg flex items-center justify-center gap-2 hover:bg-[#b8923f] transition-colors"
+                  className="flex-1 py-4 px-6 bg-[#CDA65C] text-[#07182B] font-medium rounded-lg flex items-center justify-center gap-2 hover:bg-[#B88B45] transition-colors"
                 >
                   <Calendar size={18} />
                   Schedule Call

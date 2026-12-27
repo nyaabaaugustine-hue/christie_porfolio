@@ -93,16 +93,16 @@ export default function FeaturedPortfolio({ onNavigate }: FeaturedPortfolioProps
           className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12"
         >
           <div>
-            <p className="text-[#C8A14A] text-sm tracking-widest uppercase mb-4 font-medium">
+            <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
               Leadership Portfolio
             </p>
-            <h2 className="text-3xl lg:text-4xl font-serif text-[#0B1F3A]">
+            <h2 className="text-3xl lg:text-4xl font-serif text-[#07182B]">
               Organizations of Impact
             </h2>
           </div>
           <motion.button
             onClick={() => onNavigate('leadership')}
-            className="mt-6 lg:mt-0 inline-flex items-center gap-2 text-[#0B1F3A] font-medium hover:text-[#C8A14A] transition-colors"
+            className="mt-6 lg:mt-0 inline-flex items-center gap-2 text-[#07182B] font-medium hover:text-[#CDA65C] transition-colors"
             whileHover={{ x: 5 }}
           >
             View Profile
@@ -128,19 +128,19 @@ export default function FeaturedPortfolio({ onNavigate }: FeaturedPortfolioProps
                     alt={company.name}
                     className="w-full h-full object-contain p-8 md:p-12"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-[#0B1F3A]/60 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#07182B]/60 to-transparent" />
                   <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 bg-[#C8A14A] text-[#0B1F3A] text-xs font-semibold rounded-full">
+                    <span className="px-3 py-1 bg-[#CDA65C] text-[#07182B] text-xs font-semibold rounded-full">
                       {company.sector}
                     </span>
                   </div>
                 </div>
                 <div className="flex-1 p-6 md:p-10 flex flex-col justify-center">
-                  <span className="text-[#C8A14A] text-sm font-medium mb-1">{company.role}</span>
-                  <h3 className="text-2xl md:text-3xl font-serif text-[#0B1F3A] mb-4">{company.name}</h3>
+                  <span className="text-[#CDA65C] text-sm font-medium mb-1">{company.role}</span>
+                  <h3 className="text-2xl md:text-3xl font-serif text-[#07182B] mb-4">{company.name}</h3>
                   <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-5">{company.description}</p>
-                  <div className="flex items-center gap-2 text-[#0B1F3A] font-medium">
-                    <span className="w-2 h-2 bg-[#C8A14A] rounded-full" />
+                  <div className="flex items-center gap-2 text-[#07182B] font-medium">
+                    <span className="w-2 h-2 bg-[#CDA65C] rounded-full" />
                     <span className="text-sm">{company.impact}</span>
                   </div>
                 </div>
@@ -158,7 +158,7 @@ export default function FeaturedPortfolio({ onNavigate }: FeaturedPortfolioProps
                     setCurrentIndex(i);
                   }}
                   className={`h-1.5 rounded-full transition-all duration-500 ${
-                    i === currentIndex ? "w-6 bg-[#C8A14A]" : "w-1.5 bg-gray-300 hover:bg-gray-400"
+                    i === currentIndex ? "w-6 bg-[#CDA65C]" : "w-1.5 bg-gray-300 hover:bg-gray-400"
                   }`}
                 />
               ))}
@@ -166,13 +166,13 @@ export default function FeaturedPortfolio({ onNavigate }: FeaturedPortfolioProps
             <div className="flex items-center gap-2">
               <button
                 onClick={goPrev}
-                className="p-2 rounded-full bg-white border border-gray-200 text-gray-500 hover:text-[#C8A14A] hover:border-[#C8A14A] transition-colors"
+                className="p-2 rounded-full bg-white border border-gray-200 text-gray-500 hover:text-[#CDA65C] hover:border-[#CDA65C] transition-colors"
               >
                 <ChevronLeft size={16} />
               </button>
               <button
                 onClick={goNext}
-                className="p-2 rounded-full bg-white border border-gray-200 text-gray-500 hover:text-[#C8A14A] hover:border-[#C8A14A] transition-colors"
+                className="p-2 rounded-full bg-white border border-gray-200 text-gray-500 hover:text-[#CDA65C] hover:border-[#CDA65C] transition-colors"
               >
                 <ChevronRight size={16} />
               </button>
