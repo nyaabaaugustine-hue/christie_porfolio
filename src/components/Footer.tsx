@@ -119,7 +119,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                 className="w-12 h-12 rounded-full object-cover object-top ring-1 ring-[#EACF95]/50"
               />
               <span className="inline-flex flex-col items-start leading-none">
-                <span className="font-serif text-3xl text-[#F4EFE6] tracking-wide">Christiana</span>
+                <span className="font-serif text-3xl text-[#F4EFE6] tracking-wide">Christiana (Akua Feyie)</span>
                 <span className="text-[10px] uppercase tracking-[0.22em] text-[#B2BDCA] mt-1.5">Executive · Entrepreneur · Strategist</span>
               </span>
             </button>

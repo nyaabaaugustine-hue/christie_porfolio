@@ -218,7 +218,7 @@ export default function Hero({ onNavigate }: HeroProps) {
                 className="w-full h-auto object-cover"
               />
               <figcaption className="flex items-baseline justify-between gap-3 px-5 py-4 bg-[#07182B]/95 border-t border-[#EACF95]/20">
-                <span className="font-serif text-2xl text-[#F4EFE6]">Christiana</span>
+                <span className="font-serif text-2xl text-[#F4EFE6]">Christiana (Akua Feyie)</span>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#B2BDCA] text-right">
                   <AnimatedRole text={t("hero.portraitRole", "Group COO · Growth Strategist")} />
                 </span>
