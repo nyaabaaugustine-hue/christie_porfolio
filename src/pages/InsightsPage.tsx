@@ -1,7 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Search, Calendar, ArrowRight, ArrowUpRight, Tag, Linkedin } from "lucide-react";
-import { linkedinPosts, linkedInProfileUrl } from "../data/linkedinPosts";
+import { Search, Calendar, ArrowRight, Tag } from "lucide-react";
 
 const categories = ["All Articles", "Leadership", "Growth Strategy", "Perspective"];
 
@@ -297,117 +296,6 @@ export default function InsightsPage({ onViewArticle }: InsightsPageProps) {
         </div>
       </section>
 
-      {/* Latest from LinkedIn */}
-      <section className="py-16 lg:py-20 xl:py-24 bg-[#07182B] text-[#F4EFE6] relative overflow-hidden border-t border-[#EACF95]/15">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 55% 60% at 85% 10%, rgba(205,166,92,0.16), transparent 65%), radial-gradient(ellipse 45% 55% at 5% 95%, rgba(205,166,92,0.08), transparent 70%)",
-          }}
-        />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mb-10 lg:mb-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5"
-          >
-            <div>
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-[#EACF95]/25 bg-[#0D2942]/70 px-4 py-1.5 mb-5">
-                <Linkedin size={13} className="text-[#EACF95]" aria-hidden="true" />
-                <span className="text-[11px] uppercase tracking-[0.24em] text-[#EACF95] font-medium">From LinkedIn</span>
-              </p>
-              <h2 className="text-3xl lg:text-4xl font-serif text-[#F4EFE6]">Latest posts</h2>
-              <p className="text-[#B2BDCA] mt-3 max-w-xl text-sm lg:text-base leading-relaxed">
-                Short lessons from the work: leadership, delegation, industry and continuous learning.
-              </p>
-            </div>
-            <a
-              href={linkedInProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#EACF95] hover:text-[#F6E7C8] transition-colors group whitespace-nowrap self-start sm:self-auto"
-            >
-              Follow on LinkedIn
-              <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
-            </a>
-          </motion.div>
-
-          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
-            {linkedinPosts.map((post, index) => (
-              <motion.article
-                key={post.url}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-              >
-                <a
-                  href={post.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col h-full rounded-2xl overflow-hidden border border-[#EACF95]/15 bg-[#0D2942]/70 hover:border-[#CDA65C]/60 hover:bg-[#0D2942] transition-all duration-500 hover:-translate-y-1 shadow-lg shadow-black/20"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[#07182B]">
-                    {post.images.length > 1 ? (
-                      <div className="grid grid-cols-2 gap-0.5 w-full h-full">
-                        {post.images.slice(0, 4).map((src) => (
-                          <img
-                            key={src}
-                            src={src}
-                            alt=""
-                            width={400}
-                            height={300}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                          />
-                        ))}
-                      </div>
-                    ) : (
-                      <img
-                        src={post.image}
-                        alt={post.imageAlt}
-                        width={800}
-                        height={600}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#07182B]/60 via-transparent to-transparent pointer-events-none" />
-                    <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#CDA65C] text-[#07182B] text-[10px] font-semibold uppercase tracking-widest">
-                      {post.category}
-                    </span>
-                    {post.images.length > 1 && (
-                      <span className="absolute bottom-4 right-4 px-2.5 py-1 rounded-full bg-[#07182B]/85 border border-[#EACF95]/25 text-[10px] font-medium text-[#F4EFE6] tracking-wide">
-                        {post.images.length} photos
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-col flex-1 p-6">
-                    <div className="flex items-center gap-2 text-[11px] text-[#B2BDCA] tracking-wide mb-3">
-                      <Calendar size={12} aria-hidden="true" />
-                      <span>{post.date}</span>
-                    </div>
-                    <h3 className="font-serif text-xl text-[#F4EFE6] leading-snug mb-3 group-hover:text-[#EACF95] transition-colors">
-                      {post.title}
-                    </h3>
-                    <p className="text-sm text-[#B2BDCA] leading-relaxed mb-6 flex-1">{post.excerpt}</p>
-                    <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#EACF95]">
-                      Read on LinkedIn
-                      <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
-                    </span>
-                  </div>
-                </a>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Newsletter */}
       <section className="py-16 lg:py-20 xl:py-24 bg-[#07182B]">
