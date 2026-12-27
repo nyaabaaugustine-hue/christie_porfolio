@@ -200,7 +200,7 @@ export default function Footer({ onNavigate }: FooterProps) {
       <div className="border-t border-[#EACF95]/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-6 pb-28 lg:pb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[#7D8DA0] text-xs">
-            &copy; {new Date().getFullYear()} Christiana Akua Feyie Yeboaa Okyere. {t("footer.rights")}
+            &copy; {new Date().getFullYear()} Christiana (Akua Feyie). {t("footer.rights")}
           </p>
           <div className="flex items-center gap-6">
             <button onClick={() => onNavigate("privacy")} className="text-[#7D8DA0] hover:text-[#EACF95] text-xs transition-colors">

@@ -211,7 +211,7 @@ export default function Hero({ onNavigate }: HeroProps) {
             <figure className="relative rounded-[1.5rem] overflow-hidden border border-[#EACF95]/25 shadow-2xl bg-[#0D2942]">
               <img
                 src="/images/portrait-christiana.webp"
-                alt="Portrait of Christiana Akua Feyie Yeboaa Okyere, Group Chief Operating Officer"
+                alt="Portrait of Christiana (Akua Feyie), Group Chief Operating Officer"
                 width={800}
                 height={1000}
                 decoding="async"

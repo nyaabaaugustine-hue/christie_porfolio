@@ -32,7 +32,7 @@ export const linkedinPosts: LinkedInPost[] = [
     date: "19 November 2026",
     category: "Industry",
     image: "/images/linkedin/saltforum-1.jpg",
-    imageAlt: "Christiana Okyere speaks at the podium at Salt Forum 2026 in Cannes",
+    imageAlt: "Christiana (Akua Feyie) speaks at the podium at Salt Forum 2026 in Cannes",
     images: [
       "/images/linkedin/saltforum-1.jpg",
       "/images/linkedin/saltforum-2.jpg",

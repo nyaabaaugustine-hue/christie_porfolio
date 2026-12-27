@@ -13,7 +13,7 @@ const content = {
     eyebrow: "Legal",
     title: "Privacy Policy",
     intro:
-      "This website is the personal portfolio of Christiana Akua Feyie Yeboaa Okyere. This policy explains what happens to your information when you use the site.",
+      "This website is the personal portfolio of Christiana (Akua Feyie). This policy explains what happens to your information when you use the site.",
     sections: [
       {
         heading: "What this site collects",
@@ -53,12 +53,12 @@ const content = {
     eyebrow: "Legal",
     title: "Terms of Service",
     intro:
-      "These terms apply when you use the website of Christiana Akua Feyie Yeboaa Okyere. By using the site, you agree to them.",
+      "These terms apply when you use the website of Christiana (Akua Feyie). By using the site, you agree to them.",
     sections: [
       {
         heading: "Use of content",
         body: [
-          "The content on this website is provided for general information about Christiana Akua Feyie Yeboaa Okyere and her work.",
+          "The content on this website is provided for general information about Christiana (Akua Feyie) and her work.",
           "Please do not copy or reuse the text, images or logo without written permission. You may share links to pages on this site.",
         ],
       },
