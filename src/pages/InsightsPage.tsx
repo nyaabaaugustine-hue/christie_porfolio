@@ -45,7 +45,7 @@ const articles: Article[] = [
     date: "June 2026",
     readTime: "4 min read",
     featured: true,
-    image: "/images/covers/cover-2.jpg",
+    image: "https://res.cloudinary.com/dx1nrew3h/image/upload/v1798374128/1765796132817_hy0htv.jpg",
     content: [
       "I woke up this morning with a simple but striking thought:\nThe fear of the unknown has crippled more dreams than failure ever did.",
       "So many people are sitting on powerful ideas, clear visions, and burning desires, but they never take the first step. Not because they can\u2019t, but because they are afraid of what they don\u2019t know.",
