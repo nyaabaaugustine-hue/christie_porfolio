@@ -10,3 +10,16 @@ export const CALL_REQUEST_URL =
 
 export const hasBookingLink = BOOKING_URL.length > 0;
 export const scheduleCallUrl = hasBookingLink ? BOOKING_URL : CALL_REQUEST_URL;
+
+// Formspree endpoint for the contact form.
+// Paste the form endpoint from your Formspree dashboard, for example:
+//   https://formspree.io/f/abcdwxyz
+// You can also set VITE_FORMSPREE_ENDPOINT in the build environment.
+const PLACEHOLDER_ID = "REPLACE_WITH_FORM_ID";
+
+// Live Formspree form for the contact page.
+export const FORMSPREE_ENDPOINT =
+  (import.meta.env.VITE_FORMSPREE_ENDPOINT || "").trim() ||
+  "https://formspree.io/f/meedzngr";
+
+export const hasFormspreeEndpoint = !FORMSPREE_ENDPOINT.includes(PLACEHOLDER_ID);

@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { scheduleCallUrl, hasBookingLink } from "../data/site";
+import { scheduleCallUrl, hasBookingLink, FORMSPREE_ENDPOINT, hasFormspreeEndpoint } from "../data/site";
 import { Mail, MapPin, Linkedin, Calendar, Phone, ArrowRight, CheckCircle2 } from "lucide-react";
 
 type Page = 'home' | 'about' | 'leadership' | 'board' | 'speaking' | 'contact' | 'insights' | 'blog';
@@ -22,6 +22,8 @@ export default function ContactPage({ }: ContactPageProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [selectedInquiry, setSelectedInquiry] = useState("");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [formError, setFormError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -30,33 +32,54 @@ export default function ContactPage({ }: ContactPageProps) {
   });
 
   const fieldClass =
-    "w-full px-4 py-3.5 rounded-xl bg-[#07182B]/70 border border-[#EACF95]/15 text-[#F4EFE6] placeholder:text-[#7D8DA0]/80 focus:outline-none focus:border-[#CDA65C] focus:ring-2 focus:ring-[#CDA65C]/25 transition-all duration-200";
+    "w-full px-4 py-3.5 rounded-xl bg-[#07182B]/70 border border-[#EACF95]/15 text-[#F4EFE6] placeholder:text-[#B2BDCA]/80 focus:outline-none focus:border-[#CDA65C] focus:ring-2 focus:ring-[#CDA65C]/25 transition-all duration-200";
   const labelClass =
     "block text-[11px] font-medium uppercase tracking-[0.18em] text-[#EACF95]/85 mb-2";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+    const missing: string[] = [];
+    if (!formData.name.trim()) missing.push("your name");
+    if (!formData.email.trim()) missing.push("your email address");
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) missing.push("a valid email address");
+    if (!formData.message.trim()) missing.push("a short message");
+    if (missing.length > 0) {
+      setFormError(`Please add ${missing.join(", ")} before you send.`);
+      return;
+    }
+    if (!hasFormspreeEndpoint) {
+      setFormError("The form is not connected yet. Please email christie@smic360.com in the meantime.");
+      return;
+    }
+    setFormError("");
+    setSending(true);
     const typeLabel = inquiryTypes.find((t) => t.id === selectedInquiry)?.label || "General inquiry";
-    const subject = `Inquiry — ${typeLabel}`;
-    const body = [
-      "Hello Christiana,",
-      "",
-      formData.message,
-      "",
-      `Name: ${formData.name}`,
-      `Email: ${formData.email}`,
-      formData.organization ? `Organization: ${formData.organization}` : null,
-      `Inquiry type: ${typeLabel}`,
-    ]
-      .filter((line) => line !== null)
-      .join("\n");
-    const url = `https://mail.google.com/mail/?view=cm&fs=1&to=christie%40smic360.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-    setSent(true);
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          organization: formData.organization.trim(),
+          inquiryType: typeLabel,
+          message: formData.message.trim(),
+          _subject: `Inquiry — ${typeLabel}`,
+        }),
+      });
+      if (!response.ok) throw new Error(`Formspree error ${response.status}`);
+      setSent(true);
+      setFormData({ name: "", email: "", organization: "", message: "" });
+    } catch {
+      setFormError("Your message did not send. Please try again, or email christie@smic360.com.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#07182B] text-[#F4EFE6]">
         <div className="absolute inset-0 pointer-events-none">
@@ -64,7 +87,11 @@ export default function ContactPage({ }: ContactPageProps) {
             src="/images/background-pattern.jpg"
             alt=""
             aria-hidden="true"
-            className="w-full h-full object-cover opacity-[0.07]"
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top opacity-[0.07]"
           />
           <div
             className="absolute inset-0"
@@ -86,7 +113,7 @@ export default function ContactPage({ }: ContactPageProps) {
           <p className="text-[#B2BDCA] text-base sm:text-lg leading-relaxed max-w-2xl mb-7">
             Board opportunities, speaking engagements, strategic advisory and media requests. I usually reply within 48 hours.
           </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#7D8DA0] tracking-wide">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#B2BDCA] tracking-wide">
             <span>christie@smic360.com</span>
             <span className="w-1 h-1 rounded-full bg-[#CDA65C]" aria-hidden="true" />
             <span>Accra, Ghana</span>
@@ -98,15 +125,15 @@ export default function ContactPage({ }: ContactPageProps) {
       {/* Page introduction */}
       <section className="relative py-16 lg:py-20 xl:py-24 bg-[#F4EFE6]">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
-          <div className="rounded-2xl border border-white/20 bg-[#07182B] shadow-2xl shadow-black/10 p-10 lg:p-14">
+          <div className="rounded-2xl border border-white/20 bg-[#07182B] shadow-2xl shadow-black/10 p-7 sm:p-10 lg:p-14">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
               <div className="max-w-2xl">
                 <p className="text-[#CDA65C] text-sm uppercase tracking-widest mb-4 font-semibold">
                   Connect
                 </p>
-                <h1 className="text-4xl lg:text-5xl font-serif text-white mb-6">
+                <h2 className="text-4xl lg:text-5xl font-serif text-white mb-6">
                   Let's Connect
-                </h1>
+                </h2>
                 <p className="text-white/70 text-lg leading-relaxed">
                   Whether you are exploring board opportunities, speaking engagements,
                   strategic collaborations, or professional conversations, I welcome the
@@ -182,9 +209,9 @@ export default function ContactPage({ }: ContactPageProps) {
                     role="status"
                   >
                     <CheckCircle2 className="mx-auto text-[#EACF95] mb-3" size={34} />
-                    <h3 className="font-serif text-2xl text-[#F4EFE6] mb-2">Your email is ready</h3>
+                    <h3 className="font-serif text-2xl text-[#F4EFE6] mb-2">Thank you. Your message is sent.</h3>
                     <p className="text-sm text-[#B2BDCA] leading-relaxed mb-5">
-                      Gmail opened in a new tab with your message filled in. Press Send there to reach Christiana at christie@smic360.com.
+                      Your message reached Christiana's team. She will reply to your email address, usually within 48 hours.
                     </p>
                     <button
                       type="button"
@@ -195,7 +222,7 @@ export default function ContactPage({ }: ContactPageProps) {
                     </button>
                   </motion.div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form onSubmit={handleSubmit} noValidate className="space-y-6">
                     {/* Inquiry Type */}
                     <fieldset>
                       <legend className={labelClass}>Inquiry Type</legend>
@@ -264,7 +291,7 @@ export default function ContactPage({ }: ContactPageProps) {
 
                     <div>
                       <label htmlFor="contact-org" className={labelClass}>
-                        Organization <span className="text-[#7D8DA0] normal-case tracking-normal font-normal">(optional)</span>
+                        Organization <span className="text-[#B2BDCA] normal-case tracking-normal font-normal">(optional)</span>
                       </label>
                       <input
                         id="contact-org"
@@ -286,24 +313,33 @@ export default function ContactPage({ }: ContactPageProps) {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         rows={5}
-                        className={`${fieldClass} resize-none`}
+                        aria-describedby={formError ? "contact-form-error" : undefined}
+                        className={`${fieldClass} resize-y`}
                         placeholder="Tell me about your inquiry..."
                         required
                       />
                     </div>
 
+                    {formError && (
+                      <p id="contact-form-error" role="alert" className="rounded-xl border border-[#F6E7C8]/40 bg-[#F6E7C8]/10 px-4 py-3 text-sm text-[#F6E7C8]">
+                        {formError}
+                      </p>
+                    )}
+
                     <motion.button
                       type="submit"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.99 }}
-                      className="w-full py-4 px-6 rounded-full bg-[#CDA65C] text-[#07182B] font-semibold text-sm tracking-wide hover:bg-[#EACF95] transition-colors flex items-center justify-center gap-2 shadow-lg shadow-[#CDA65C]/20"
+                      disabled={sending}
+                      aria-busy={sending}
+                      whileHover={sending ? undefined : { y: -2 }}
+                      whileTap={sending ? undefined : { scale: 0.99 }}
+                      className="w-full py-4 px-6 rounded-full bg-[#CDA65C] text-[#07182B] font-semibold text-sm tracking-wide hover:bg-[#EACF95] transition-colors flex items-center justify-center gap-2 shadow-lg shadow-[#CDA65C]/20 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
-                      Send inquiry
+                      {sending ? "Sending..." : "Send inquiry"}
                       <ArrowRight size={17} />
                     </motion.button>
 
-                    <p className="text-center text-[11px] text-[#7D8DA0] tracking-wide">
-                      Opens Gmail with your message ready to send · christie@smic360.com
+                    <p className="text-center text-[11px] text-[#B2BDCA] tracking-wide">
+                      Sent securely with Formspree · christie@smic360.com
                     </p>
                   </form>
                 )}
@@ -394,7 +430,7 @@ export default function ContactPage({ }: ContactPageProps) {
                     Schedule Call
                   </motion.a>
                 </div>
-                <p className="text-center text-[11px] text-[#7D8DA0] tracking-wide mt-4">
+                <p className="text-center text-[11px] text-[#B2BDCA] tracking-wide mt-4">
                   {hasBookingLink ? "Opens the booking calendar in a new tab." : "Opens Gmail with a ready request for a call."}
                 </p>
 
@@ -402,6 +438,10 @@ export default function ContactPage({ }: ContactPageProps) {
                   <img
                     src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781390574/1781390096350-019ec31f-2e91-7e91-aee6-06b8e0a27896_difmdk.png"
                     alt="Christiana team contact"
+                    width={1024}
+                    height={768}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto object-cover"
                   />
                 </div>

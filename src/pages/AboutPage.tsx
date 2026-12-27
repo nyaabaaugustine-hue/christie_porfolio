@@ -69,14 +69,17 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Hero Section */}
-      <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
+      <section className="relative h-[360px] lg:h-[440px] overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src="/images/hero-banner.jpg"
             alt="About background"
-            className="w-full h-full object-cover"
+            width={1600}
+            height={900}
+            decoding="async"
+            className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.16)]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/70 to-[#07182B]/90" />
@@ -94,7 +97,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
 
       <section className="relative py-16 lg:py-20 xl:py-24 bg-[#F8F8F8]">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
-          <div className="rounded-2xl border border-white/20 bg-[#07182B] shadow-2xl shadow-black/10 p-10 lg:p-14">
+          <div className="rounded-2xl border border-white/20 bg-[#07182B] shadow-2xl shadow-black/10 p-7 sm:p-10 lg:p-14">
             <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
               <div className="max-w-2xl">
                 <p className="text-[#CDA65C] text-sm uppercase tracking-widest mb-4 font-semibold">
@@ -129,35 +132,74 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Executive Bio */}
-      <section ref={ref} className="py-16 lg:py-20 xl:py-24 bg-white">
+            {/* Executive Bio */}
+      <section ref={ref} className="py-16 lg:py-20 xl:py-24 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-16 items-start">
+            {/* Portrait composition */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="relative lg:sticky lg:top-28"
             >
+              <div
+                aria-hidden="true"
+                className="absolute -inset-5 rounded-[2.25rem] bg-gradient-to-br from-[#CDA65C]/25 via-transparent to-transparent blur-2xl"
+              />
+              <figure className="relative rounded-[1.75rem] overflow-hidden border border-[#CDA65C]/30 shadow-2xl shadow-[#07182B]/20 bg-[#0D2942]">
+                <img
+                  src="https://res.cloudinary.com/dx1nrew3h/image/upload/v1798368020/Screen-Shot-2022-11-14-at-5.20.51-PM_hovyca.png"
+                  alt="Christiana Akua Feyie Yeboaa Okyere"
+                  width={800}
+                  height={1000}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto object-cover"
+                />
+                <figcaption className="flex items-baseline justify-between gap-3 px-5 py-4 bg-[#07182B]/95 border-t border-[#EACF95]/20">
+                  <span className="font-serif text-2xl text-[#F4EFE6]">Christiana</span>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#B2BDCA] text-right">
+                    Corporate Executive · Entrepreneur · Strategist
+                  </span>
+                </figcaption>
+              </figure>
               <img
                 src="/images/portrait-christiana.webp"
-                alt="Christiana Akua Feyie Yeboaa Okyere"
-                className="w-full rounded-2xl shadow-2xl"
+                alt=""
+                aria-hidden="true"
+                width={800}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+                className="hidden sm:block absolute -bottom-8 -right-4 w-28 lg:w-36 h-auto rounded-2xl border-4 border-white dark:border-[#0D2942] shadow-xl"
               />
             </motion.div>
 
+            {/* Biography text */}
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
             >
               <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
-                The Journey
+                Executive Profile
               </p>
               <h2 className="text-3xl lg:text-4xl font-serif text-[#07182B] mb-6">
                 Biography
               </h2>
-              <div className="space-y-4 text-gray-600 leading-relaxed">
-                <p>
+              <div className="flex flex-wrap gap-2 mb-8">
+                {["20+ Years of Leadership", "Executive MBA", "Growth Strategist"].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#CDA65C]/40 bg-[#CDA65C]/10 px-3.5 py-1.5 text-xs font-medium text-[#CDA65C]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div className="space-y-5 text-gray-600 leading-relaxed">
+                <p className="text-lg text-gray-800">
                   Christiana Akua Feyie Yeboaa Okyere is a Corporate Executive, Entrepreneur, and Growth Strategist
                   with more than twenty years of experience leading businesses, driving organizational transformation,
                   and creating sustainable growth across multiple industries.
@@ -209,7 +251,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      {/* The Journey */}
+{/* The Journey */}
       <section className="py-16 lg:py-20 xl:py-24 bg-[#F4EFE6]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
@@ -274,8 +316,6 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                       <div className="w-[88px] h-[88px] rounded-full bg-[#07182B] flex items-center justify-center border border-[#CDA65C]/30">
                         <span className="text-[#CDA65C] font-serif text-3xl font-bold">{index + 1}</span>
                       </div>
-                      {/* Gold ring pulse */}
-                      <div className="absolute inset-0 rounded-full border border-[#CDA65C]/10 animate-ping" style={{ animationDelay: `${index * 0.5}s`, animationDuration: "3s" }} />
                     </motion.div>
                   </div>
 
@@ -292,9 +332,9 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
           {/* Mobile Timeline */}
           <div className="lg:hidden relative">
             {/* Vertical line */}
-            <div className="absolute left-[51px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#CDA65C]/20 via-[#CDA65C]/50 to-[#CDA65C]/20" />
+            <div className="absolute left-8 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#CDA65C]/20 via-[#CDA65C]/50 to-[#CDA65C]/20" />
 
-            <div className="space-y-12">
+            <div className="space-y-10">
               {[
                 { title: "Creative Foundation", description: "Christiana's professional journey began in communications, design, branding, and marketing. These early experiences developed the strategic thinking, creativity, and communication skills that continue to influence her leadership approach today." },
                 { title: "Entrepreneurial Builder", description: "Driven by a passion for creating solutions and opportunities, she established businesses that served clients across multiple industries. Through entrepreneurship, she gained firsthand experience in business growth, leadership, customer engagement, and organizational development." },
@@ -307,19 +347,19 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="flex gap-6"
+                  className="flex gap-4 sm:gap-6"
                 >
                   {/* Node */}
                   <div className="relative flex-shrink-0">
-                    <div className="w-[104px] h-[104px] rounded-full bg-[#07182B] flex items-center justify-center relative">
+                    <div className="w-16 h-16 rounded-full bg-[#07182B] flex items-center justify-center relative">
                       <div className="absolute inset-[3px] rounded-full bg-gradient-to-br from-[#CDA65C]/20 to-transparent" />
-                      <div className="w-[88px] h-[88px] rounded-full bg-[#07182B] flex items-center justify-center border border-[#CDA65C]/30">
-                        <span className="text-[#CDA65C] font-serif text-3xl font-bold">{index + 1}</span>
+                      <div className="w-[52px] h-[52px] rounded-full bg-[#07182B] flex items-center justify-center border border-[#CDA65C]/30">
+                        <span className="text-[#CDA65C] font-serif text-xl font-bold">{index + 1}</span>
                       </div>
                     </div>
                     {/* Arrow pointing right */}
                     {index < 3 && (
-                      <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 rotate-90">
+                      <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 rotate-90">
                         <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
                           <path d="M0 8H20M20 8L12 1M20 8L12 15" stroke="#CDA65C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
@@ -405,12 +445,17 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* Education */}
-      <section className="py-16 lg:py-20 xl:py-24 relative overflow-hidden">
+      <section className="py-16 lg:py-20 xl:py-24 relative overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781469308/vvv_ajrrv5.png"
-            alt="Education background"
-            className="w-full h-full object-cover"
+            alt=""
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-[#07182B]/85" />
         </div>
@@ -444,6 +489,10 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
                   <img
                     src={edu.logo}
                     alt={`${edu.school} logo`}
+                    width={80}
+                    height={80}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -468,7 +517,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             className="text-center mb-16"
           >
             <p className="text-[#CDA65C] text-sm tracking-widest uppercase mb-4 font-medium">
-              Leadership Philosophy
+              Guiding Principles
             </p>
               <h2 className="text-3xl lg:text-4xl font-serif text-white mb-6">
                 Leadership Philosophy
@@ -500,7 +549,18 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       {/* CTA */}
-      <section className="py-16 lg:py-20 xl:py-24 bg-[#F4EFE6]">
+      <section className="py-16 lg:py-20 xl:py-24 bg-[#07182B] relative overflow-hidden">
+        <img
+          src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781386861/1_tkjgte.png"
+          alt=""
+          aria-hidden="true"
+          width={1600}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-top opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/80 via-[#07182B]/70 to-[#07182B]/90" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -508,10 +568,10 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl lg:text-4xl font-serif text-[#07182B] mb-6">
+            <h2 className="text-3xl lg:text-4xl font-serif text-white mb-6">
               Let's Connect
             </h2>
-            <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
+            <p className="text-white/70 mb-8 max-w-2xl mx-auto">
                Interested in board opportunities, speaking engagements, strategic conversations, or executive leadership collaborations?
             </p>
             <motion.button

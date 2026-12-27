@@ -41,13 +41,17 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Hero Section */}
-      <section className="relative h-[400px] lg:h-[500px] overflow-hidden">
+      <section className="relative h-[400px] lg:h-[500px] overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src="/images/hero-banner.jpg"
-            alt="Leadership background"
+            alt=""
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            decoding="async"
             className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/80 via-[#07182B]/60 to-[#07182B]/90" />
@@ -75,7 +79,7 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
         </div>
 
         {/* Decorative bottom fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F4EFE6] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F4EFE6] dark:from-[#04111F] to-transparent" />
       </section>
 
       {/* Leadership Overview */}
@@ -145,6 +149,17 @@ export default function LeadershipPage({ onNavigate }: LeadershipPageProps) {
 
       {/* CTA Section */}
       <section className="relative py-20 lg:py-28 bg-[#07182B] overflow-hidden">
+        <img
+          src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781386861/1_tkjgte.png"
+          alt=""
+          aria-hidden="true"
+          width={1600}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-top opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/80 via-[#07182B]/70 to-[#07182B]/90" />
         {/* Background effects */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.03)_1px,transparent_1px)] bg-[length:48px_48px]" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-[#CDA65C]/[0.06] rounded-full" />

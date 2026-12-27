@@ -89,7 +89,7 @@ export default function LegalPage({ kind, onNavigate }: LegalPageProps) {
   const page = content[kind];
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Header */}
       <section className="relative overflow-hidden bg-[#07182B] text-[#F4EFE6]">
         <div className="absolute inset-0 pointer-events-none">
@@ -97,7 +97,11 @@ export default function LegalPage({ kind, onNavigate }: LegalPageProps) {
             src="/images/background-pattern.jpg"
             alt=""
             aria-hidden="true"
-            className="w-full h-full object-cover opacity-[0.07]"
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top opacity-[0.07]"
           />
           <div
             className="absolute inset-0"
@@ -141,7 +145,7 @@ export default function LegalPage({ kind, onNavigate }: LegalPageProps) {
                     <span className="h-px w-6 bg-[#CDA65C]" aria-hidden="true" />
                     <h2 className="font-serif text-2xl text-[#07182B]">{section.heading}</h2>
                   </div>
-                  <div className="space-y-3 pl-9">
+                  <div className="space-y-3 sm:pl-9">
                     {section.body.map((paragraph) => (
                       <p key={paragraph} className="text-gray-700 leading-relaxed">
                         {paragraph}

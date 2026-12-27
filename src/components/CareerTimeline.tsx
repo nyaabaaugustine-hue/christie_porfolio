@@ -19,8 +19,7 @@ export default function CareerTimeline() {
         <img
           src="/images/background-pattern.jpg"
           alt=""
-          className="w-full h-full object-contain opacity-[0.12]"
-        />
+          className="w-full h-full object-contain object-top opacity-[0.12]" loading="lazy" decoding="async" />
         <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/90 via-[#07182B]/60 to-[#07182B]/90" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.04)_1px,transparent_1px)] bg-[length:48px_48px]" />

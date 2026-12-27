@@ -70,8 +70,7 @@ export default function Testimonials() {
         <img
           src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777694366/hp_nukt5i.jpg"
           alt=""
-          className="w-full h-full object-cover opacity-30"
-        />
+          className="w-full h-full object-cover object-top opacity-30" loading="lazy" decoding="async" />
         <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/85 via-[#07182B]/70 to-[#07182B]/85" />
       </div>

@@ -5,6 +5,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keep anchor targets and the skip link clear of the fixed navbar */
+    scroll-padding-top: 5.5rem;
+  }
+
+  /* Keep slide-in motion and wide art from causing sideways scroll on phones */
+  html,
+  body {
+    overflow-x: clip;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -24,9 +32,19 @@
     font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   }
 
+  /* Keep headings balanced and paragraphs free of orphan words */
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Focus ring: deep gold on light pages, pale gold on navy */
   :focus-visible {
-    outline: 2px solid #F6E7C8;
-    outline-offset: 4px;
+    outline: 2px solid #7A5A20;
+    outline-offset: 3px;
     border-radius: 6px;
   }
 }
@@ -78,12 +96,13 @@ body::after {
   color: #F4EFE6 !important;
 }
 
-/* Gold buttons and badges keep their dark navy text in dark mode. */
-.dark [class*="bg-[#CDA65C]"][class*="text-[#07182B]"],
-.dark [class*="bg-[#CDA65C]"] [class*="text-[#07182B]"],
-.dark [class*="bg-[#EACF95]"][class*="text-[#07182B]"],
-.dark [class*="hover:bg-[#EACF95]"][class*="text-[#07182B]"]:hover,
-.dark [class*="hover:bg-[#CDA65C]"][class*="text-[#07182B]"]:hover {
+/* Gold buttons and badges keep their dark navy text in dark mode.
+   Exact class tokens only, so faint gold tints (e.g. bg-[#CDA65C]/10) do not match. */
+.dark [class~="bg-[#CDA65C]"][class~="text-[#07182B]"],
+.dark [class~="bg-[#CDA65C]"] [class~="text-[#07182B]"],
+.dark [class~="bg-[#EACF95]"][class~="text-[#07182B]"],
+.dark [class~="hover:bg-[#EACF95]"][class~="text-[#07182B]"]:hover,
+.dark [class~="hover:bg-[#CDA65C]"][class~="text-[#07182B]"]:hover {
   color: #07182B !important;
 }
 
@@ -103,7 +122,12 @@ body::after {
 }
 
 .dark .text-gray-400 {
-  color: rgba(244, 239, 230, 0.45) !important;
+  color: rgba(244, 239, 230, 0.62) !important;
+}
+
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: rgba(234, 207, 149, 0.07) !important;
 }
 
 .dark .border-gray-100,
@@ -151,4 +175,111 @@ body::after {
 ::selection {
   background-color: #CDA65C;
   color: #07182B;
+}
+
+/* ── Contrast fixes for light theme ──────────────────────────────── */
+/* Gold text on cream or white is too faint, so use a deeper gold. */
+html:not(.dark) .text-\[\#CDA65C\] {
+  color: #7A5A20;
+}
+
+/* Gold text inside navy panels keeps the brand gold in both themes.
+   :is([class~=...]) matches exact class names only, so the dark: variants on the page wrapper are ignored. */
+html:not(.dark) :is([class~="bg-[#07182B]"], [class~="bg-[#07182B]/5"], [class~="bg-[#07182B]/60"], [class~="bg-[#07182B]/70"], [class~="bg-[#07182B]/80"], [class~="bg-[#07182B]/85"], [class~="bg-[#07182B]/90"], [class~="bg-[#07182B]/95"], [class~="bg-[#04111F]"], [class~="bg-[#0D2942]"], [class~="bg-[#0D2942]/70"]) .text-\[\#CDA65C\] {
+  color: #CDA65C;
+}
+
+/* Gold hover text on light cards also uses deep gold. */
+html:not(.dark) .group:hover .group-hover\:text-\[\#CDA65C\],
+html:not(.dark) .hover\:text-\[\#CDA65C\]:hover {
+  color: #7A5A20;
+}
+
+/* Helper text on light surfaces */
+html:not(.dark) .text-gray-400 {
+  color: #5B6472;
+}
+
+html:not(.dark) .text-gray-500 {
+  color: #4B5563;
+}
+
+.dark .bg-\[\#F8F8F7\] {
+  background-color: #04111F !important;
+}
+
+/* Faint white text on navy: raise it to meet WCAG AA. */
+.text-white\/20 { color: rgba(244, 239, 230, 0.68) !important; }
+.text-white\/30 { color: rgba(244, 239, 230, 0.65) !important; }
+.text-white\/40 { color: rgba(244, 239, 230, 0.72) !important; }
+.text-white\/50 { color: rgba(244, 239, 230, 0.78) !important; }
+
+/* ── Focus rings on navy surfaces ────────────────────────────────── */
+:is([class~="bg-[#07182B]"], [class~="bg-[#07182B]/5"], [class~="bg-[#07182B]/60"], [class~="bg-[#07182B]/70"], [class~="bg-[#07182B]/80"], [class~="bg-[#07182B]/85"], [class~="bg-[#07182B]/90"], [class~="bg-[#07182B]/95"], [class~="bg-[#04111F]"], [class~="bg-[#0D2942]"], [class~="bg-[#0D2942]/70"]):focus-visible,
+:is([class~="bg-[#07182B]"], [class~="bg-[#07182B]/5"], [class~="bg-[#07182B]/60"], [class~="bg-[#07182B]/70"], [class~="bg-[#07182B]/80"], [class~="bg-[#07182B]/85"], [class~="bg-[#07182B]/90"], [class~="bg-[#07182B]/95"], [class~="bg-[#04111F]"], [class~="bg-[#0D2942]"], [class~="bg-[#0D2942]/70"]) :focus-visible,
+.dark :focus-visible {
+  outline-color: #EACF95;
+}
+
+/* Inputs keep a clear ring where the component sets outline: none. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #7A5A20 !important;
+  outline-offset: 2px;
+}
+
+.dark input:focus-visible,
+.dark textarea:focus-visible,
+.dark select:focus-visible,
+:is([class~="bg-[#07182B]"], [class~="bg-[#07182B]/60"], [class~="bg-[#07182B]/70"], [class~="bg-[#07182B]/80"], [class~="bg-[#07182B]/85"], [class~="bg-[#07182B]/90"], [class~="bg-[#07182B]/95"], [class~="bg-[#04111F]"], [class~="bg-[#0D2942]"], [class~="bg-[#0D2942]/70"]) input:focus-visible,
+:is([class~="bg-[#07182B]"], [class~="bg-[#07182B]/60"], [class~="bg-[#07182B]/70"], [class~="bg-[#07182B]/80"], [class~="bg-[#07182B]/85"], [class~="bg-[#07182B]/90"], [class~="bg-[#07182B]/95"], [class~="bg-[#04111F]"], [class~="bg-[#0D2942]"], [class~="bg-[#0D2942]/70"]) textarea:focus-visible,
+:is([class~="bg-[#07182B]"], [class~="bg-[#07182B]/60"], [class~="bg-[#07182B]/70"], [class~="bg-[#07182B]/80"], [class~="bg-[#07182B]/85"], [class~="bg-[#07182B]/90"], [class~="bg-[#07182B]/95"], [class~="bg-[#04111F]"], [class~="bg-[#0D2942]"], [class~="bg-[#0D2942]/70"]) select:focus-visible {
+  outline-color: #EACF95 !important;
+}
+
+/* ── Arabic (right-to-left) ──────────────────────────────────────── */
+/* Use fonts with Arabic glyphs and stop tracked labels from breaking joined letters. */
+html[dir="rtl"] body {
+  font-family: 'Manrope', 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Arabic Typesetting', system-ui, sans-serif;
+}
+
+html[dir="rtl"] .font-serif {
+  font-family: 'Cormorant Garamond', 'Amiri', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, serif;
+}
+
+html[dir="rtl"] [class*="tracking-"] {
+  letter-spacing: 0 !important;
+}
+
+/* The flag icon sits on the inline start side in every direction. */
+.fi {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(234, 207, 149, 0.25);
+}
+
+/* ── Hero portrait role caption ─────────────────────────────────── */
+.role-shimmer {
+  background-size: 300% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: role-shimmer 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes role-shimmer {
+  0%,
+  100% {
+    background-position: 100% 50%;
+  }
+  45% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-shimmer {
+    animation: none;
+    background-position: 50% 50%;
+  }
 }

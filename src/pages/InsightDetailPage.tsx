@@ -10,6 +10,7 @@ interface Article {
   readTime: string;
   featured: boolean;
   image: string;
+  sourceUrl?: string;
 }
 
 interface InsightDetailPageProps {
@@ -28,14 +29,17 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
   };
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Hero */}
-      <section className="relative h-[440px] lg:h-[560px] overflow-hidden">
+      <section className="relative h-[440px] lg:h-[560px] overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src={article.image}
             alt={article.title}
-            className="w-full h-full object-cover"
+            width={1600}
+            height={900}
+            decoding="async"
+            className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07182B] via-[#07182B]/70 to-[#07182B]/40" />
         </div>
@@ -125,6 +129,20 @@ export default function InsightDetailPage({ article, onBack }: InsightDetailPage
               );
             })}
           </motion.article>
+
+          {article.sourceUrl && (
+            <p className="mt-10 text-sm text-gray-500">
+              Originally published on LinkedIn.{" "}
+              <a
+                href={article.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#07182B] underline underline-offset-4 hover:text-[#CDA65C] transition-colors"
+              >
+                Read it on LinkedIn
+              </a>
+            </p>
+          )}
 
           {/* Share */}
           <motion.div

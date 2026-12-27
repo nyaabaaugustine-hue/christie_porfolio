@@ -22,8 +22,7 @@ export default function AreasOfExpertise() {
         <img
           src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1777773928/backkk_mbfzyh.jpg"
           alt=""
-          className="w-full h-full object-cover opacity-40"
-        />
+          className="w-full h-full object-cover object-top opacity-40" loading="lazy" decoding="async" />
         <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/85 via-[#07182B]/60 to-[#07182B]/85" />
       </div>

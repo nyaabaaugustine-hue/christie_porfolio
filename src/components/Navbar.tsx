@@ -25,13 +25,13 @@ const navLinks: NavLink[] = [
     children: [
       { labelKey: "nav.home", page: "home" },
       { labelKey: "nav.about", page: "about" },
+      { labelKey: "nav.contact", page: "contact" },
     ],
   },
   { labelKey: "nav.leadership", page: "leadership" },
   { labelKey: "nav.board", page: "board" },
   { labelKey: "nav.speaking", page: "speaking" },
   { labelKey: "nav.insights", page: "insights" },
-  { labelKey: "nav.contact", page: "contact" },
 ];
 
 export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
@@ -79,7 +79,7 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isHomeSection = currentPage === "home" || currentPage === "about";
+  const isHomeSection = currentPage === "home" || currentPage === "about" || currentPage === "contact";
 
   return (
     <>
@@ -112,6 +112,9 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
                 src="/images/logo.png"
                 alt=""
                 aria-hidden="true"
+                width={44}
+                height={44}
+                decoding="async"
                 className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover object-top ring-1 ring-[#EACF95]/50"
               />
               <span className="flex flex-col leading-none text-left">
@@ -272,6 +275,9 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
               className="fixed right-0 top-0 bottom-0 w-[320px] max-w-[88vw] z-50 bg-[#07182B] border-l border-[#EACF95]/15 overflow-y-auto shadow-2xl lg:hidden"
             >
               <div className="flex items-center justify-between p-5 border-b border-[#EACF95]/15">
@@ -330,7 +336,7 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
                   </motion.div>
                 ))}
                 <hr className="border-[#EACF95]/15 my-4" />
-                <LanguageSwitcher />
+                <LanguageSwitcher align="start" />
                 <motion.button
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}

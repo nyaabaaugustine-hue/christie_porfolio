@@ -58,14 +58,18 @@ export default function TransformationProjectsPage({ onNavigate }: Transformatio
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* ── Hero ── */}
-      <section className="relative h-[380px] lg:h-[460px] overflow-hidden">
+      <section className="relative h-[380px] lg:h-[460px] overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src="/images/hero-banner.jpg"
-            alt="Transformation background"
-            className="w-full h-full object-cover object-center"
+            alt=""
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            decoding="async"
+            className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.16)]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/60 via-[#07182B]/75 to-[#07182B]/95" />
@@ -102,7 +106,7 @@ export default function TransformationProjectsPage({ onNavigate }: Transformatio
               { name: "Phoenix Enclave Development", tag: "Development" },
             ].map((item, i) => (
               <div key={i} className="bg-[#07182B] hover:bg-white/5 transition-colors duration-200 px-5 py-5 flex flex-col gap-3">
-                <span className="text-[9px] uppercase tracking-[0.25em] text-[#CDA65C]/70 font-semibold">{item.tag}</span>
+                <span className="text-[9px] uppercase tracking-[0.25em] text-[#EACF95] font-semibold">{item.tag}</span>
                 <div className="flex items-start gap-2.5">
                   <span className="text-[10px] font-bold text-white/20 mt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
                   <span className="text-white/75 text-sm leading-snug">{item.name}</span>
@@ -142,7 +146,7 @@ export default function TransformationProjectsPage({ onNavigate }: Transformatio
                         <div className="flex items-start gap-5 flex-1 min-w-0">
                           {/* Number Badge */}
                           <span className={`text-xs font-bold tracking-widest mt-1 shrink-0 ${
-                            isOpen ? "text-[#CDA65C]/60" : "text-gray-300"
+                            isOpen ? "text-[#EACF95]" : "text-gray-500"
                           }`}>
                             {String(index + 1).padStart(2, "0")}
                           </span>

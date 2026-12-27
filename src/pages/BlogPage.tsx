@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { Clock, ArrowRight } from "lucide-react";
 import { blogPosts } from "../data/blogPosts";
 
@@ -22,15 +23,30 @@ const item = {
 };
 
 export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPageProps) {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      setSubscribed(true);
+      setEmail("");
+    }
+  };
+
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Hero */}
-      <section className="relative h-[420px] lg:h-[500px] overflow-hidden">
+      <section className="relative h-[420px] lg:h-[500px] overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src="/images/hero-banner.jpg"
             alt=""
-            className="w-full h-full object-cover"
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            decoding="async"
+            className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/85 via-[#07182B]/65 to-[#07182B]/90" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.05)_1px,transparent_1px)] bg-[length:60px_60px]" />
@@ -78,6 +94,10 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
                   <img
                     src={post.image}
                     alt={post.title}
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
@@ -132,21 +152,31 @@ export default function BlogPage({ onNavigate: _onNavigate, onViewPost }: BlogPa
             <p className="text-white/50 text-sm lg:text-base leading-relaxed max-w-lg mx-auto mb-8">
               Receive thought leadership on business transformation, governance, and African enterprise directly in your inbox.
             </p>
-            <form onSubmit={(e) => e.preventDefault()} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-5 py-3.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder:text-white/40 text-sm focus:outline-none focus:border-[#CDA65C] transition-colors"
-              />
-              <motion.button
-                type="submit"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="px-8 py-3.5 bg-[#CDA65C] text-[#07182B] font-semibold rounded-xl text-sm hover:bg-[#EACF95] transition-colors"
-              >
-                Subscribe
-              </motion.button>
-            </form>
+            {subscribed ? (
+              <p role="status" className="text-sm font-medium text-[#EACF95]">
+                Thank you. You are on the list for updates.
+              </p>
+            ) : (
+              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  aria-label="Email address"
+                  required
+                  className="flex-1 px-5 py-3.5 bg-white/10 border border-white/20 rounded-xl text-white placeholder:text-white/60 text-sm focus:outline-none focus:border-[#CDA65C] transition-colors"
+                />
+                <motion.button
+                  type="submit"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="px-8 py-3.5 bg-[#CDA65C] text-[#07182B] font-semibold rounded-xl text-sm hover:bg-[#EACF95] transition-colors"
+                >
+                  Subscribe
+                </motion.button>
+              </form>
+            )}
           </motion.div>
         </div>
       </section>

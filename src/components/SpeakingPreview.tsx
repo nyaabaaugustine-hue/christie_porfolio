@@ -32,8 +32,7 @@ export default function SpeakingPreview({ onNavigate }: SpeakingPreviewProps) {
         <img
           src="/images/send-quote.jpg"
           alt=""
-          className="w-full h-full object-cover opacity-10"
-        />
+          className="w-full h-full object-cover object-top opacity-10" loading="lazy" decoding="async" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#07182B]/60 via-[#07182B]/40 to-[#07182B]/20" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.04)_1px,transparent_1px)] bg-[length:48px_48px]" />
       </div>

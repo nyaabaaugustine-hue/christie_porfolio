@@ -46,14 +46,17 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Hero */}
-      <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
+      <section className="relative h-[360px] lg:h-[440px] overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src="/images/send-quote.jpg"
             alt=""
-            className="w-full h-full object-cover object-center"
+            width={1600}
+            height={900}
+            decoding="async"
+            className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#07182B]/90 via-[#07182B]/60 to-[#07182B]/40" />
           <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.04)_1px,transparent_1px)] bg-[length:48px_48px]" />
@@ -137,8 +140,13 @@ export default function SpeakingPage({ onNavigate }: SpeakingPageProps) {
         <div className="absolute inset-0">
           <img
             src="/images/background-pattern.jpg"
-            alt="Topics background"
-            className="w-full h-full object-cover opacity-30"
+            alt=""
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top opacity-30"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
           <div className="absolute inset-0 bg-[#F4EFE6]/80" />

@@ -31,14 +31,14 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
   };
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Hero */}
-      <section className="relative h-[440px] lg:h-[560px] overflow-hidden">
+      <section className="relative h-[440px] lg:h-[560px] overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src={post.image}
             alt={post.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07182B] via-[#07182B]/70 to-[#07182B]/40" />
         </div>
@@ -131,6 +131,10 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
                   <img
                     src={img}
                     alt=""
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-48 lg:h-60 object-cover hover:scale-105 transition-transform duration-500"
                   />
                 </div>
@@ -201,6 +205,10 @@ export default function BlogPostPage({ postId, onBack, onNavigate: _onNavigate }
                     <img
                       src={related.image}
                       alt={related.title}
+                      width={800}
+                      height={500}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />

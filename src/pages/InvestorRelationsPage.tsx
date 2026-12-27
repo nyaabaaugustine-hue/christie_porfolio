@@ -35,13 +35,17 @@ export default function InvestorRelationsPage({ onNavigate }: InvestorRelationsP
   const [expandedPriority, setExpandedPriority] = useState<number | null>(null);
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Hero */}
-      <section className="relative h-[400px] lg:h-[500px] overflow-hidden">
+      <section className="relative h-[400px] lg:h-[500px] overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src="/images/hero-banner.jpg"
-            alt="Investor relations background"
+            alt=""
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            decoding="async"
             className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/80 via-[#07182B]/60 to-[#07182B]/90" />
@@ -68,7 +72,7 @@ export default function InvestorRelationsPage({ onNavigate }: InvestorRelationsP
             </p>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F4EFE6] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F4EFE6] dark:from-[#04111F] to-transparent" />
       </section>
 
       {/* Highlights */}

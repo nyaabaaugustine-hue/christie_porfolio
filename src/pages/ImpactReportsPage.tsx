@@ -21,13 +21,17 @@ export default function ImpactReportsPage({ onNavigate }: ImpactReportsPageProps
   };
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Hero */}
-      <section className="relative h-[400px] lg:h-[500px] overflow-hidden">
+      <section className="relative h-[400px] lg:h-[500px] overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src="/images/hero-banner.jpg"
-            alt="Impact reports background"
+            alt=""
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            decoding="async"
             className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#07182B]/80 via-[#07182B]/60 to-[#07182B]/90" />
@@ -53,7 +57,7 @@ export default function ImpactReportsPage({ onNavigate }: ImpactReportsPageProps
             </p>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F4EFE6] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#F4EFE6] dark:from-[#04111F] to-transparent" />
       </section>
 
       {/* Coming Soon */}
@@ -87,7 +91,7 @@ export default function ImpactReportsPage({ onNavigate }: ImpactReportsPageProps
                 Be the first to know when reports are published.
               </p>
               {subscribed ? (
-                <div className="bg-[#CDA65C]/10 border border-[#CDA65C]/30 rounded-xl p-4 text-center">
+                <div role="status" className="bg-[#CDA65C]/10 border border-[#CDA65C]/30 rounded-xl p-4 text-center">
                   <p className="text-[#07182B] font-medium text-sm">Thank you! We'll notify you when reports are available.</p>
                 </div>
               ) : (
@@ -97,6 +101,7 @@ export default function ImpactReportsPage({ onNavigate }: ImpactReportsPageProps
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
+                    aria-label="Email address"
                     required
                     className="flex-1 px-4 py-3 bg-[#F4EFE6] rounded-lg border border-transparent focus:border-[#CDA65C] focus:outline-none transition-colors text-sm"
                   />

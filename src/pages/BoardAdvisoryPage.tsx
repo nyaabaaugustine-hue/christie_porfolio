@@ -52,14 +52,18 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
   const { t } = useTranslation();
 
   return (
-    <main className="pt-20">
+    <main id="main-content" className="pt-20">
       {/* Hero Section */}
-      <section className="relative h-[360px] lg:h-[440px] overflow-hidden">
+      <section className="relative h-[360px] lg:h-[440px] overflow-hidden bg-[#07182B]">
         <div className="absolute inset-0">
           <img
             src="/images/hero-banner.jpg"
-            alt="Board advisory background"
-            className="w-full h-full object-cover"
+            alt=""
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            decoding="async"
+            className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.16)]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#07182B]/70 to-[#07182B]/90" />
@@ -202,9 +206,14 @@ export default function BoardAdvisoryPage({ onNavigate }: BoardAdvisoryPageProps
       <section className="py-16 lg:py-24 bg-[#07182B] relative overflow-hidden border-t border-[#CDA65C]/10">
         <div className="absolute inset-0">
           <img
-            src="/images/background-pattern.jpg"
+            src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781386861/1_tkjgte.png"
             alt=""
-            className="w-full h-full object-cover opacity-30"
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top opacity-25"
           />
           <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
           <div className="absolute inset-0 bg-[#07182B]/80" />

@@ -84,8 +84,8 @@ export default function Footer({ onNavigate }: FooterProps) {
               <p className="text-[#CDA65C] text-[11px] tracking-[0.25em] uppercase font-semibold mb-2">
                 Let's Work Together
               </p>
-              <h3 className="text-2xl lg:text-3xl font-serif text-white">
-                Interested in Board Opportunities,<br />Speaking Engagements, or Strategic Advisory?
+              <h3 className="text-2xl lg:text-3xl font-serif text-white text-balance max-w-2xl">
+                Interested in Board Opportunities, Speaking Engagements, or Strategic Advisory?
               </h3>
             </div>
             <motion.button
@@ -112,6 +112,10 @@ export default function Footer({ onNavigate }: FooterProps) {
                 src="/images/logo.png"
                 alt=""
                 aria-hidden="true"
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
                 className="w-12 h-12 rounded-full object-cover object-top ring-1 ring-[#EACF95]/50"
               />
               <span className="inline-flex flex-col items-start leading-none">
@@ -186,7 +190,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               </li>
             </ul>
             <div className="mt-8">
-              <LanguageSwitcher />
+              <LanguageSwitcher align="start" />
             </div>
           </div>
         </div>
@@ -202,7 +206,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             <button onClick={() => onNavigate("privacy")} className="text-[#7D8DA0] hover:text-[#EACF95] text-xs transition-colors">
               {t("footer.privacy")}
             </button>
-            <span className="text-[#7D8DA0]/40 text-[10px]">|</span>
+            <span aria-hidden="true" className="text-[#7D8DA0] text-[10px]">|</span>
             <button onClick={() => onNavigate("terms")} className="text-[#7D8DA0] hover:text-[#EACF95] text-xs transition-colors">
               {t("footer.terms")}
             </button>

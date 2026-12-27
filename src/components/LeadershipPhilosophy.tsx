@@ -33,18 +33,22 @@ export default function LeadershipPhilosophy() {
   const bgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   return (
-    <section ref={sectionRef} className="relative py-16 lg:py-24 xl:py-36 overflow-hidden">
+    <section ref={sectionRef} className="relative py-16 lg:py-24 xl:py-36 overflow-hidden bg-[#07182B]">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[#07182B]">
           <motion.img
-            src="/images/background-pattern.jpg"
+            src="https://res.cloudinary.com/dx1nrew3h/image/upload/v1798368019/Akua-Feyie_azfbyy.jpg"
             alt=""
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
             style={{ y: bgY }}
-            className="w-full h-full object-cover object-top opacity-[0.12]"
+            className="w-full h-full object-cover object-top opacity-40"
           />
-          <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#07182B] via-[#07182B]/70 to-[#07182B]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07182B] via-[#07182B]/75 to-[#07182B]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(205,166,92,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(205,166,92,0.04)_1px,transparent_1px)] bg-[length:48px_48px]" />
       </div>
 

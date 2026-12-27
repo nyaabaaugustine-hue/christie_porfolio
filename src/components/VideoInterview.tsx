@@ -102,8 +102,7 @@ export default function VideoInterview() {
                           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                           onError={(e) => {
                             (e.target as HTMLImageElement).style.display = "none";
-                          }}
-                        />
+                          }} loading="lazy" decoding="async" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 group-hover:via-black/10 transition-all duration-500" />
                         <div className="absolute inset-0 flex items-center justify-center">
                           <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-[#CDA65C]/90 flex items-center justify-center shadow-xl shadow-black/30 group-hover:scale-110 group-hover:bg-[#CDA65C] transition-all duration-500">
@@ -122,7 +121,7 @@ export default function VideoInterview() {
                   <Clock size={11} />
                   <span>Watch interview</span>
                   <span className="w-1 h-1 rounded-full bg-white/20" />
-                  <span className="text-[#CDA65C]/60">{isPlaying ? "Now playing" : "Click to play"}</span>
+                  <span className="text-[#EACF95]">{isPlaying ? "Now playing" : "Click to play"}</span>
                 </div>
               </motion.div>
             );
@@ -137,7 +136,7 @@ export default function VideoInterview() {
           className="flex items-center justify-center gap-4 mt-16"
         >
           <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#CDA65C]/30" />
-          <p className="text-[#CDA65C]/50 text-[10px] tracking-[0.35em] uppercase font-medium">
+          <p className="text-[#CDA65C] text-[10px] tracking-[0.35em] uppercase font-medium">
             In The Spotlight
           </p>
           <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#CDA65C]/30" />

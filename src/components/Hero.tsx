@@ -10,6 +10,41 @@ interface HeroProps {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+function AnimatedRole({ text }: { text: string }) {
+  const parts = text
+    .split("·")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const items = parts.length > 0 ? parts : [text];
+
+  return (
+    <span className="inline-flex flex-wrap items-center justify-end gap-x-1.5 gap-y-0.5">
+      {items.map((part, index) => (
+        <span key={`${part}-${index}`} className="inline-flex items-center gap-x-1.5">
+          {index > 0 && (
+            <motion.span
+              aria-hidden="true"
+              className="inline-block h-1 w-1 rounded-full bg-[#CDA65C]"
+              animate={{ scale: [1, 1.7, 1], opacity: [0.55, 1, 0.55] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: index * 0.5 }}
+            />
+          )}
+          <motion.span
+            initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ delay: 0.55 + index * 0.22, duration: 0.7, ease }}
+            className="inline-block"
+          >
+            <span className="role-shimmer bg-[linear-gradient(100deg,#9FB0C4_0%,#F6E7C8_40%,#CDA65C_55%,#F6E7C8_70%,#9FB0C4_100%)] bg-clip-text text-transparent">
+              {part}
+            </span>
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export default function Hero({ onNavigate }: HeroProps) {
   const { t } = useTranslation();
 
@@ -116,12 +151,15 @@ export default function Hero({ onNavigate }: HeroProps) {
               <img
                 src="/images/portrait-christiana.webp"
                 alt="Portrait of Christiana Akua Feyie Yeboaa Okyere, Group Chief Operating Officer"
+                width={800}
+                height={1000}
+                decoding="async"
                 className="w-full h-auto object-cover"
               />
               <figcaption className="flex items-baseline justify-between gap-3 px-5 py-4 bg-[#07182B]/95 border-t border-[#EACF95]/20">
                 <span className="font-serif text-2xl text-[#F4EFE6]">Christiana</span>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#B2BDCA] text-right">
-                  {t("hero.portraitRole", "Group COO · Growth Strategist")}
+                  <AnimatedRole text={t("hero.portraitRole", "Group COO · Growth Strategist")} />
                 </span>
               </figcaption>
             </figure>

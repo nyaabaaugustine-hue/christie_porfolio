@@ -39,9 +39,14 @@ export default function ExecutiveCTA({ onNavigate }: ExecutiveCTAProps) {
     <section ref={ref} className="relative py-28 lg:py-36 overflow-hidden bg-[#07182B]">
       <div className="absolute inset-0">
         <img
-          src="/images/partners.jpg"
-          alt="Connect background"
-          className="w-full h-full object-cover opacity-30"
+          src="https://res.cloudinary.com/dwsl2ktt2/image/upload/v1781386861/1_tkjgte.png"
+          alt=""
+          aria-hidden="true"
+          width={1600}
+          height={900}
+          className="w-full h-full object-cover object-top opacity-25"
+          loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-[rgba(0,0,0,0.15)]" />
         <div className="absolute inset-0 bg-[#07182B]/80" />
